@@ -1,7 +1,7 @@
 ---
 title: Marking Posts Published & Results
 sidebar_position: 4
-description: Mark a post that went out by hand as published by picking it from the brand's own posts or pasting its link, and read each post's Reach, Views, engagement rate and comments in the plan.
+description: Mark a post that went out by hand as published by picking it from the brand's own posts or pasting its link, and read each post's Result, Reach and other numbers in the plan.
 ---
 
 # Marking Posts Published & Results
@@ -18,6 +18,7 @@ description: Mark a post that went out by hand as published by picking it from t
 * The post was posted by hand on the platform.
 * Its account **can't post from frndOS yet**. Such a post's button reads **Mark as published**, and its check says **This one goes out by hand**.
 * frndOS couldn't confirm a send, and you found the post live on the account.
+* An approved post's day has passed and frndOS sent nothing. Its **Publish** cell asks **Went out? Mark as published** (see below).
 
 ## Step 1 — Open Mark as Published
 
@@ -25,6 +26,7 @@ Use any of these:
 
 * **In the post:** on the **Publish** tab, press **Mark as published** (under the send buttons). When the post's next step is **Publish now**, it's also in the menu beside that button.
 * **In the plan:** select one post and press **Mark as published…** in the selection bar.
+* **In its Publish cell:** an approved post whose whole day has passed (in the plan's time zone) with nothing gone out on any of its accounts shows **Went out? Mark as published**. Press it if the post went out by hand.
 * **On the Board:** move the post's card to **Published**.
 
 Posts are marked one at a time, because each one needs its own link.
@@ -53,18 +55,49 @@ A post frndOS sent itself can't be corrected this way. It stays as it went out.
 
 ## Results
 
-Once a post is published, frndOS fills its result columns from Insights:
+Once a post is published, frndOS fills its result columns from Insights. The plan starts with these:
 
 | Column | What it shows |
 |---|---|
+| **Result** | The one number the post's **Objective** is judged by, with its name beside it (see below) |
 | **Reach** | How many people saw it |
 | **Views** | Plays, for posts with a video (a picture's Views cell stays empty) |
 | **Eng. rate** | Its engagement rate |
 | **Comments** | How many comments it got |
 
-* **Numbers show up a few hours after it goes out.** Until Insights has the post, frndOS uses the platform's own numbers for posts it sent, then switches to Insights' so the plan matches the Insights page.
-* **A post on several accounts** shows its total: reach and comments added up, engagement rate weighted by reach. Hover an account's logo in the **Publish** cell to see that account's own numbers.
+They stay out of the plan until its first post is live, so a new plan isn't full of empty columns.
+
+### The Result column
+
+**Result** reads the number that matters for what the post is for:
+
+| Objective | Result shows |
+|---|---|
+| **Awareness** | Reach, or Views for a post with a video |
+| **Engagement** | Eng. rate |
+| **Traffic** or **Conversion** | Clicks, which only Facebook reports |
+| **Community** | Comments |
+
+A brand's own Objective labels count too, by the words in them: "Brand awareness" reads as Awareness, for example. A post with no Objective, or one frndOS can't match, has an empty Result. Change a post's Objective and its Result follows straight away.
+
+### Adding more numbers
+
+Need Saves or Shares as well? Add a column of its own:
+
+1. In the **Table**, press **Add column**.
+2. Under **Type**, pick **Metric**.
+3. Under **Number**, pick one: Reach, Views, Impressions, Eng. rate, Engagements, Likes, Comments, Shares, Saves, Clicks, or Result.
+4. Press **Add column**.
+
+It fills in for live posts, straight away where frndOS already has that number and otherwise at its next read. Metric columns are only offered on a Publish plan.
+
+### Reading the numbers
+
+* **Numbers are short in the cell** (18.2K, 4.3%). Hover a cell for the exact number and, where frndOS has it, when it was last read. On a post with several accounts, the hover also lists each account's own number.
+* **Numbers show up a few hours after it goes out.** Until Insights has the post, a post frndOS sent shows the posting service's own numbers (the hover says so), then switches to Insights' so the plan matches the Insights page.
+* **A post on several accounts** shows its total: counts added up, engagement rate weighted by reach. Hovering an account's logo in the **Publish** cell also shows that account's own numbers.
 * **Stories** are read every hour while they're up. Once a Story ends after 24 hours, its last numbers stay.
+* **Empty means not read yet**, or a number that platform doesn't report. It's never shown as 0. In an open post, such a field says **Not read yet**.
 * **Results can't be edited.** frndOS writes them; they're what happened after the post went out.
 
 ### Finding your best posts
@@ -85,7 +118,7 @@ Live posts stay as they went out. Where the platform allows it (Facebook today),
 ## FAQ
 
 **Q: Why are a post's result cells empty?**
-Insights reads a post a few hours after it goes out. A picture never has a **Views** number.
+Insights reads a post a few hours after it goes out. A picture never has a **Views** number, and only Facebook reports **Clicks**. An empty **Result** usually means the post has no **Objective**.
 
 **Q: I marked the wrong link. Can I fix it?**
 Yes. Open the post and use **Change the link** on its **Publish** tab.
