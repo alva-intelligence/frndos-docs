@@ -1,0 +1,155 @@
+---
+title: Publishing a Doc to a Website
+sidebar_position: 3
+description: Send a Doc to the brand's WordPress site or Shopify store as a blog post, as a draft, live or scheduled, then update that same post when the doc changes.
+---
+
+# Publishing a Doc to a Website
+
+**You can send a Doc straight to a website the brand has connected, as a post on its blog.** The post is made from the doc as it reads at that moment: its title, text, images and cover. No AI rewrites it. When you edit the doc later, you can update the same post instead of making a new one.
+
+## Before You Start
+
+1. ✅ **The brand has a website connected.** A WordPress site or a Shopify store, in Brand Settings → Channels. See [Brand Channels](../settings/channels).
+2. ✅ **You can edit the doc.** With **Can comment** or **Can view** access, the publish option doesn't show.
+3. ✅ **Your brand role lets you edit Publish.** Sending a post uses the same access as posting from a Publish plan. See [Publish Overview](../publish/overview#before-you-start).
+4. ✅ **You can open the brand's settings.** The dialog reads the brand's websites from Brand Settings → Channels.
+
+## Step 1 — Open Publish to Website
+
+Open the menu beside **Share** (**Doc options**) and choose **Publish to website…**. The **Publish to website** dialog reads _"Sends the doc as it reads now: title, text, images and cover."_
+
+### A doc with no brand
+
+Websites belong to a brand, so a doc with no brand asks first: _"Websites are connected per brand. Pick the brand this doc belongs to."_
+
+1. Pick the brand under **Brand**. Only brands you can work in are listed.
+2. The dialog shows that brand's websites, or **No website connected**, and notes that the brand's members will be able to find the doc.
+3. Click **Move to** followed by the brand's name. The doc moves into that brand, and the dialog carries on to Step 2.
+
+### A brand with no website
+
+If the brand has no connected website, the dialog says so. When you can change the brand's settings, **Connect a website** takes you to Brand Settings → Channels. Otherwise, ask a brand admin to connect one.
+
+If the brand's websites can't be loaded, it says _"Couldn't load the brand's websites. You may not have access to its settings."_
+
+## Step 2 — Pick the Website
+
+Under **Website**, the brand's site is shown by name. When the brand has more than one, pick one from the list (**Pick a website**).
+
+## Step 3 — Choose When It Goes Live
+
+Pick one under **When**:
+
+* **Draft** — _"Saved as a draft to review and publish on the site."_ The button reads **Save as draft**
+* **Publish now** — _"The post goes live on the site straight away."_ The button reads **Publish**
+* **Schedule…** — pick a day and a time, in your own time zone. The button reads **Schedule**
+
+**Schedule…** opens on tomorrow at 09:00, and times go in 15-minute steps. The time must be at least a minute from now and within the next year. The line under the picker repeats when the post goes live, in your time. The site publishes it at that time itself.
+
+At the bottom, the dialog previews the post: its title, its cover, and _"The cover becomes the post's featured image."_ (or _"No cover: the post has no featured image."_).
+
+## Step 4 — Send
+
+Click the button. The dialog then reads **Sent** and says what happened:
+
+| You'll see | What it means |
+|---|---|
+| **Published on** followed by the site, with **Open the post** | The post is live. The button opens it on the site |
+| **Saved as a draft on** followed by the site | Review and publish it on the site |
+| **Scheduled on** followed by the site and the date | It goes live then |
+
+Click **Done** to close it.
+
+## What Goes Into the Post
+
+* **Title:** the doc's title.
+* **Text and images:** the doc's body, without the title.
+* **Featured image:** the doc's cover. See [Cover](./docs#cover).
+
+The dialog doesn't set an excerpt or tags. An empty doc can't be sent: there's nothing to publish.
+
+If the site refuses the cover, the post still goes out, without a featured image.
+
+## Where the Doc Is Published
+
+Once a doc has a post on a website, a line above its title says where:
+
+| Line | Means |
+|---|---|
+| **On** followed by the site | Live. Click it to open the post |
+| **Draft on** followed by the site | A draft on the site |
+| **Scheduled on** followed by the site and the date | Goes live then |
+| **No longer on** followed by the site | The post was deleted on the site |
+
+When the doc has changed since it was sent, the line adds _edits not on the site yet_ and **Update post**. A post deleted on the site offers **Send again**.
+
+Everyone who can open the doc sees the line. Only people who can edit the doc get the buttons, and only while that site is connected.
+
+An article a [Publish plan](../publish/scheduling-and-publishing#posting-to-a-blog) posts from this doc shows on the line too, so you can update it from here.
+
+## Updating the Post
+
+Click **Update post** on the line, or open **Publish to website…** again and pick the site. When the doc already has a post on that site, the dialog offers two choices:
+
+* **Update the existing post** — _"Your edits replace what's on the site, in the same post."_ This is the default
+* **Send as a new post** — _"Another post on the site; the one there stays as it is."_
+
+Updating sends the doc's title, text, images and cover again. The excerpt and tags stay as the site has them. The post keeps its state unless you change it:
+
+| The post is | What you can do | Button |
+|---|---|---|
+| Live | It stays live with the new words. A live post can't be scheduled | **Update post** |
+| A draft | **Keep as draft**, **Publish now** or **Schedule…** | **Update post**, **Update and publish** or **Update and schedule** |
+| Scheduled | Keep its date, pick a new one under **Schedule…**, or **Publish now** | **Update post**, **Update and reschedule** or **Update and publish** |
+
+The dialog then reads **Updated**.
+
+A doc keeps one post per site. If you send a new post, the doc's line and **Update post** follow the new one from then on.
+
+If the post was deleted on the site, or the site doesn't let frndOS update posts, the dialog says why and switches to **Send as a new post**.
+
+## Linking a Doc to a Post Already on the Site
+
+If the article is already on the site (posted by hand, say), link the doc to it instead of sending a copy. When the doc has no post on the picked site, the dialog says _Already on_ the site, with **Link the post that's there** _so updates change it instead of making a new one._
+
+1. Click **Link the post that's there**. The site's posts are listed, each with its state: **Live**, **Draft**, or **Scheduled for** a date. **Show more** loads more.
+2. Pick the post. One marked **On another doc** belongs to another doc and can't be picked.
+3. Click **Link this post**.
+
+_"Nothing on the site changes until you update the post."_ From then on, **Update post** changes that post.
+
+> **Heads-up:** updating a linked post replaces its title, text and featured image with the doc's.
+
+## When Something Goes Wrong
+
+* **The site needs reconnecting.** Only connected sites are offered, so it isn't in the list, and the line above the title shows no buttons for it. A brand whose only site needs reconnecting reads as having no website. Reconnect it in [Brand Channels](../settings/channels#reconnecting-or-disconnecting-a-website).
+* **The site won't take a schedule.** Some sites don't let frndOS schedule a post. Save it as a draft or publish it now instead.
+* **The picked time has passed.** The picker says _"Pick a time at least a minute from now."_
+* **You don't have Publish access.** The dialog shows an error. Ask a workspace admin.
+
+## FAQ
+
+**Q: Does frnd rewrite the doc before it's sent?**
+No. The post is the doc as it reads, with no AI step.
+
+**Q: Does the doc have to be Approved?**
+No. The doc's status is a marker for your team and never blocks publishing.
+
+**Q: I edited the doc. Does the post change by itself?**
+No. The line above the title says _edits not on the site yet_. Click **Update post** to send the changes.
+
+**Q: Can I schedule a post that's already live?**
+No. Update it now, or send the doc as a new scheduled post.
+
+**Q: Can AskFRND send a doc for me?**
+Yes, with **Blog publishing** switched on. See [Publishing to a Blog from AskFRND](../askfrnd/publishing-to-a-blog).
+
+---
+
+## Related Articles
+
+- [Docs](./docs)
+- [Brand Channels](../settings/channels)
+- [Scheduling & Publishing Posts](../publish/scheduling-and-publishing)
+- [Publishing to a Blog from AskFRND](../askfrnd/publishing-to-a-blog)
