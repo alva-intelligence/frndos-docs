@@ -8,7 +8,7 @@ Sections follow the sidebar order (category `position`, then `sidebar_position`)
 
 **Types:** 📸 screenshot · ✍️ confirm from live UI · 🔒 third-party/iframe
 
-_Last updated: 2026-11-30_ (Publish re-verified on production: Apps/Modules sidebar path, Result and Metric columns, Choose account / Plan for a channel in the Channel cell, chat drafts on the brand's only account, Went out? Mark as published; Publish added to the sidebar lists in Navigating frndOS. Previous: 2026-11-23, new Publish pillar: overview, planning & approving, scheduling & publishing, marking published & results. Previous: 2026-11-16, blog post frndos-november-2026 added. November 2026, Changed section: trial/plan/read-only guide, rating prompts. Previous: 2026-10-19_ (October 2026 Part 5, from Changed onward: Files Copy link, Listening sources Brand/Critics tabs + role override + Ranked by, AskFRND images/videos/diagrams only from trusted places, KV Studio arrow-key nudge + Replace image keeps aspect, Project Room @frnd + Since you looked + Draft with frnd + credits, Research share/export/slides/next-step tasks + why a scorecard stopped, Social Listening translation + tracked keywords + relevance, Reports Google Sheets channel, selection bar wording. Previous: 2026-10-13_ (October 2026 Part 3, from Changed onward: Format icon column, Label Posts multi-account + Author + Group by, shared Group by panel, workspace menu + brand switcher menu, Playbook Create/Refresh + longer history, fixes for Lark plugins switching off, Safari motion export/playback, Gemini image models. Resolved: `show-modules-nav` and `label-posts-overlay` confirmed 100% in PostHog. Previous: 2026-10-08_ (blog post frndos-september-2026-part-2; October 2026 Part 2, New: Social Listening guide, Client Portal guide, sidebar with Modules + page-title brand switcher (and every guide's "open the brand" steps), AskFRND floating/docked/fullscreen panel with steps, Reply and Branch, KV Motion preset library + Tune panel + Animate all style packs, Project Room v2 (header details, tabs, milestones, Needs you, project chip), Research Overview v2 + answer-first scorecard + Competitor and Desk Studies guide. Fixed: Story kept on open, sheets mapping locks after save, low-credit alert counts Extra Credit, menus inside dialogs, Resize tile edits. Changed + Improved: calmer Tasks, scorecard band names, Brand Settings in the main app, Brand IQ Summary, Studies table, study notifications, 200-artboard approvals, deck slide strip. Also blog post frndos-october-2026-part-2: no recap video, help articles to refresh for Social Listening, client portal, sidebar, AskFRND, Brand IQ summary, KV Motion presets. Previous: 2026-10-06, October 2026 product update: Story writing mode, KV approval requests, scorecard parts/report/rubric, Calendar, Home v2, tool activation, workflow build in chat; blog post frndos-october-2026))
+_Last updated: 2026-12-01_ (Blog channels and Video check, now at 100%: new Brand Channels guide (Connect a channel, WordPress, Shopify), Posting to a Blog and Video Pre-flight in Publish scheduling, blog FAQ rewritten in Publish overview, new Video Check guide wired into Research; Navigating frndOS modules list and table now Insights, Radar, Research, Audience, Publish. Previous: 2026-11-30, Publish re-verified on production: Apps/Modules sidebar path, Result and Metric columns, Choose account / Plan for a channel in the Channel cell, chat drafts on the brand's only account, Went out? Mark as published; Publish added to the sidebar lists in Navigating frndOS. Previous: 2026-11-23, new Publish pillar: overview, planning & approving, scheduling & publishing, marking published & results. Previous: 2026-11-16, blog post frndos-november-2026 added. November 2026, Changed section: trial/plan/read-only guide, rating prompts. Previous: 2026-10-19_ (October 2026 Part 5, from Changed onward: Files Copy link, Listening sources Brand/Critics tabs + role override + Ranked by, AskFRND images/videos/diagrams only from trusted places, KV Studio arrow-key nudge + Replace image keeps aspect, Project Room @frnd + Since you looked + Draft with frnd + credits, Research share/export/slides/next-step tasks + why a scorecard stopped, Social Listening translation + tracked keywords + relevance, Reports Google Sheets channel, selection bar wording. Previous: 2026-10-13_ (October 2026 Part 3, from Changed onward: Format icon column, Label Posts multi-account + Author + Group by, shared Group by panel, workspace menu + brand switcher menu, Playbook Create/Refresh + longer history, fixes for Lark plugins switching off, Safari motion export/playback, Gemini image models. Resolved: `show-modules-nav` and `label-posts-overlay` confirmed 100% in PostHog. Previous: 2026-10-08_ (blog post frndos-september-2026-part-2; October 2026 Part 2, New: Social Listening guide, Client Portal guide, sidebar with Modules + page-title brand switcher (and every guide's "open the brand" steps), AskFRND floating/docked/fullscreen panel with steps, Reply and Branch, KV Motion preset library + Tune panel + Animate all style packs, Project Room v2 (header details, tabs, milestones, Needs you, project chip), Research Overview v2 + answer-first scorecard + Competitor and Desk Studies guide. Fixed: Story kept on open, sheets mapping locks after save, low-credit alert counts Extra Credit, menus inside dialogs, Resize tile edits. Changed + Improved: calmer Tasks, scorecard band names, Brand Settings in the main app, Brand IQ Summary, Studies table, study notifications, 200-artboard approvals, deck slide strip. Also blog post frndos-october-2026-part-2: no recap video, help articles to refresh for Social Listening, client portal, sidebar, AskFRND, Brand IQ summary, KV Motion presets. Previous: 2026-10-06, October 2026 product update: Story writing mode, KV approval requests, scorecard parts/report/rubric, Calendar, Home v2, tool activation, workflow build in chat; blog post frndos-october-2026))
 
 ## Getting Started
 
@@ -16,7 +16,7 @@ _Last updated: 2026-11-30_ (Publish re-verified on production: Apps/Modules side
 
 | Section | Type | What to do |
 |---|---|---|
-| The Sidebar | 📸 screenshot | add screenshot of the sidebar — Search + Create, New chat, Home / Tasks / Calendar with their indicators, Files, myFRND, Workflows, Modules (Insights, Research with Beta and N ready, Audience), Projects, Chats, and the Getting started / Brands / Settings block at the bottom → /img/guides-asset/<name>.jpeg |
+| The Sidebar | 📸 screenshot | add screenshot of the sidebar — Search + Create, New chat, Home / Tasks / Calendar with their indicators, Files, myFRND, Workflows, Apps (Insights, Radar, Research with Beta and N ready, Audience, Publish), Projects, Chats, and the Getting started / Brands / Settings block at the bottom → /img/guides-asset/<name>.jpeg |
 | Getting started | 📸 screenshot | add screenshot of the Getting started popover — progress ring, the four steps with the next one expanded, Hide this checklist → /img/guides-asset/<name>.jpeg |
 | Switching Brands | 📸 screenshot | add screenshot of the page-title brand switcher open — Search brands, Recent, Brand IQ / Brand settings / Manage brands / New brand — and of the Brands page → /img/guides-asset/<name>.jpeg |
 | The Workspace Menu | 📸 screenshot | add screenshot of the workspace menu open with the workspace list flyout — Search workspaces, a ticked workspace, Create or Join a workspace — and the Miscellaneous flyout → /img/guides-asset/<name>.jpeg |
@@ -366,6 +366,15 @@ _Last updated: 2026-11-30_ (Publish re-verified on production: Apps/Modules side
 | Turn next steps into tasks | 📸 screenshot | add screenshot of What to do next with a checkbox and an Assign pill, and of the assign popover (Search people, Due, Assign) → /img/guides-asset/<name>.jpeg |
 | Sharing and Exporting a Study | ✍️ confirm from live UI | slides auto-dock beside the study chat only when the compose was started from the study page (commit 27067d770); confirm that and what the chat shows after Slides ready |
 
+### `docs/research/video-check.mdx` — Video Check
+
+| Section | Type | What to do |
+|---|---|---|
+| Step 2 — Set It Up | 📸 screenshot | add screenshot of Check a video before it runs: The video drop zone, Where it will run chips, What it's for, the notes box and the Check the video footer → /img/guides-asset/<name>.jpeg |
+| The results | 📸 screenshot | add screenshot of the Video check results: score ring with band, the hook numbers, Moments, Platform checks table, Dimensions, Fixes, by expected lift → /img/guides-asset/<name>.jpeg |
+| The video and its tracks | 📸 screenshot | add screenshot of the Video panel with Safe zones on and the Attention / Emotion / Brand / Product / Captions / Scenes / Findings tracks → /img/guides-asset/<name>.jpeg |
+| Checking Again, Exporting and Sharing | ✍️ confirm from live UI | confirm the PNG export's menu label for video checks and whether the view-only share page offers the same options as a scorecard's (the share menu branches on method) |
+
 ## Publish
 
 ### `docs/publish/overview.mdx` — Publish Overview
@@ -374,7 +383,8 @@ _Last updated: 2026-11-30_ (Publish re-verified on production: Apps/Modules side
 |---|---|---|
 | The Plan | 📸 screenshot | add screenshot of a brand's Publish plan in Table: brand / Publish title, the view tabs (Table · Board · Gallery · Calendar · Approvals), and the Post / Date / Channel / Format / Creative / Caption / Publish columns → /img/guides-asset/<name>.jpeg |
 | Views | 📸 screenshot | add screenshot of the Board with status lanes and of the views menu open (Default view, Pipeline, Calendar, Social, Articles, Published) → /img/guides-asset/<name>.jpeg |
-| Connecting Your Accounts | ✍️ confirm from live UI | which platforms frndOS actually posts to on production depends on the api environment (Zernio platforms), which code can't show. Confirm the list (Instagram, Facebook, TikTok, YouTube) and add it if useful |
+| Connecting Your Accounts | ✍️ confirm from live UI | which platforms frndOS actually posts to on production depends on the api environment (Zernio platforms), which code can't show. Confirm the list (Instagram, Facebook, TikTok, YouTube) and add it if useful. Websites connect through the same service: if it's off, the dialog says "Connecting websites is unavailable right now" |
+| Connecting Your Accounts | 📸 screenshot | add screenshot of the No channels connected yet card with Connect a channel, and of the Posting to · Add channel line once something is connected → /img/guides-asset/<name>.jpeg |
 | Starting an Empty Plan | 📸 screenshot | add screenshot of the empty plan: Nothing planned yet, Plan the week with FRND, New post, and the No channels connected yet card → /img/guides-asset/<name>.jpeg |
 
 ### `docs/publish/planning-and-approving.mdx` — Planning & Approving Posts
@@ -395,7 +405,11 @@ _Last updated: 2026-11-30_ (Publish re-verified on production: Apps/Modules side
 | Step 2 — Read the Check | 📸 screenshot | add screenshot of a post's Publish tab check: When, Where with each account's time and its source (Its Thursday slot / Set for this post / Default time), What goes out, and Schedule for … / Publish now → /img/guides-asset/<name>.jpeg |
 | Scheduling several posts at once | 📸 screenshot | add screenshot of the selection bar's Schedule check, with the posts that go and the Won't go list → /img/guides-asset/<name>.jpeg |
 | Step 4 — Follow Each Account's Result | 📸 screenshot | add screenshot of a Publish cell after a send: account logos with result dots and a mixed summary (1 live · 2 scheduled) → /img/guides-asset/<name>.jpeg |
-| frndOS confirms scheduled posts went live | ✍️ confirm from live UI | the read-back and the "not scheduled" notice run only where Zernio is switched on in the api environment; confirm it is on in production |
+| frndOS confirms scheduled posts went live | ✍️ confirm from live UI | the read-back and the "not scheduled" notice run only where Zernio is switched on in the api environment; confirm it is on in production (the blog article read-back too) |
+| What the article is made from | 📸 screenshot | add screenshot of the Publish column settings with Time zone, Title from, Article from (optional) and Excerpt from (optional) → /img/guides-asset/<name>.jpeg |
+| Writing the article | 📸 screenshot | add screenshot of a blog-only post full screen on its article doc, and of This post has no article yet with Write with frnd / Blank doc / Pick a doc → /img/guides-asset/<name>.jpeg |
+| Video Pre-flight | 📸 screenshot | add screenshot of a post's check with Pre-flight · video check (score, band, checks, See study) and Fix N things first beside Schedule anyway → /img/guides-asset/<name>.jpeg |
+| Setting the lines (admins) | 📸 screenshot | add screenshot of Workspace Settings → General → Video pre-flight with the switch, Warn and Block sending → /img/guides-asset/<name>.jpeg |
 
 ### `docs/publish/marking-published-and-results.mdx` — Marking Posts Published & Results
 
@@ -640,7 +654,7 @@ _Last updated: 2026-11-30_ (Publish re-verified on production: Apps/Modules side
 
 | Section | Type | What to do |
 |---|---|---|
-| Brand Settings | 📸 screenshot | add screenshot of Brand Settings in the main app — Brands / Brand / Settings title, the side panel (General · Customizations: Insights tabs, Review rubric, Plugins · Access: Members) → /img/guides-asset/<name>.jpeg |
+| Brand Settings | 📸 screenshot | add screenshot of Brand Settings in the main app — Brands / Brand / Settings title, the side panel (General · Customizations: Insights tabs, Review rubric, Channels, Plugins · Access: Members) → /img/guides-asset/<name>.jpeg |
 
 ### `docs/settings/askfrnd-tools.mdx` — Setting the Workspace AskFRND Tools
 
@@ -681,6 +695,15 @@ _Last updated: 2026-11-30_ (Publish re-verified on production: Apps/Modules side
 | Where to Manage Them | 📸 screenshot | add screenshot of Workspace Settings → Plugins — connected list + Plugins/Connectors tabs → /img/guides-asset/<name>.jpeg |
 | Seeing Exactly What You're Granting | 📸 screenshot | add screenshot of a connector's detail view — the tool list with per-tool toggles → /img/guides-asset/<name>.jpeg |
 | It asks, in chips | 📸 screenshot | add screenshot of the account picker chips in a chat reply → /img/guides-asset/<name>.jpeg |
+
+### `docs/settings/channels.mdx` — Brand Channels
+
+| Section | Type | What to do |
+|---|---|---|
+| What the Page Lists | 📸 screenshot | add screenshot of Brand Settings → Channels: Social, Website and store with a Connected site, Ad accounts, Connect a channel → /img/guides-asset/<name>.jpeg |
+| Step 1 — Open Connect a Channel | 📸 screenshot | add screenshot of the Connect a channel dialog: Social tiles and Website and store tiles with Wix and Webflow marked Coming soon → /img/guides-asset/<name>.jpeg |
+| WordPress | 🔒 third-party/iframe | the WordPress.com sign-in after Sign in happens on WordPress; capture its screens from the live flow before describing them |
+| Shopify | 🔒 third-party/iframe | the Shopify sign-in and approval after Sign in on Shopify happen on Shopify; capture its screens from the live flow before describing them |
 
 ## Integrations
 
@@ -1014,9 +1037,8 @@ _Last updated: 2026-11-30_ (Publish re-verified on production: Apps/Modules side
 | Sharing a Study | ✍️ confirm from live UI | the exact permission needed to create a view-only link (code gates on `canWrite`) and whether a scorecard offers its own link rules (several live links, report share links) |
 | Run History and Score Again | ✍️ confirm from live UI | credit cost of Score again is not shown in the code read; the guide does not mention credits |
 | Comparing Two Scorecards | 📸 screenshot | add screenshot of the Compare with… sheet and the side-by-side page → /img/guides-asset/<name>.jpeg |
-| (not written) Video check | ⛔ flag off | `show-video-check` is at 0% in PostHog; method card, pretest, shared page and Compare for video checks are not documented |
 | (not written) Competitor ads | ⛔ flag off | `show-competitor-ads` is at 0%; positioning map, ad wall and CSV are not documented |
-| (not written) Write it up | ⛔ not on scorecards | `Write it up` is only in the video check and competitor ads export menu, so no scorecard guide mention |
+| (not written) Write it up | ⛔ not on scorecards | `Write it up` is only in the video check and competitor ads export menu, and only where Docs is on (`useDocsEnabled`, rollout not checked), so neither this guide nor video-check.mdx mentions it |
 | (not written) Study in Docs | ✍️ confirm from live UI | a doc can show a live Research study (`Live · Research`, `Open in Research`, doc Insert tab Research); only commit messages were read, UI wording not verified |
 
 ### (not written) Dashboards from chat (artifact dashboard)
