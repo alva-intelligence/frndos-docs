@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # What the frndOS MCP Server Can Do
 
-**Once your AI app is connected, it gets the whole AskFRND tool surface — not a cut-down copy of it.** The connect dialog sums it up as _"Every AskFRND capability, exposed to your AI: brand knowledge, audiences, KV generation, deck compose, workflows."_
+**Once your AI app is connected, it gets the whole AskFRND tool surface — not a cut-down copy of it.** The connect dialog sums it up as _"Every AskFRND capability, exposed to your AI: Brand IQ, audiences, KV generation, deck compose, workflows."_
 
 And the parity line spells out the difference: _"Same tools as AskFRND — plus agents, teams, and workflow runs. Same workspace, same billing, same permissions."_
 
@@ -18,7 +18,7 @@ The connect dialog groups it into three headlines:
 
 | Area | What it covers |
 |---|---|
-| **Brand intelligence** | _"Brand knowledge, directories, creative playbooks."_ |
+| **Brand intelligence** | _"Brand IQ, directories, creative playbooks."_ |
 | **Audience & insights** | _"CI overview, segments, personas, persons."_ |
 | **Create & generate** | _"KV files, artifacts, deck compose."_ |
 
@@ -26,7 +26,8 @@ The connect dialog groups it into three headlines:
 
 This is the list the approval screen shows you before you connect, under _"Through the MCP server, [your app] will be able to:"_
 
-- ✓ Read brand knowledge, insights, and reports (owned, paid, earned media, signals, overview)
+- ✓ Read Brand IQ, insights, and reports (owned, paid, earned media, signals, overview)
+- ✓ Edit Brand IQ: strategy, identity and tone of voice (every change is versioned and can be undone)
 - ✓ Read customer intelligence — segments, insights, and audience personas
 - ✓ List, create, and update agents and teams
 - ✓ Create and update campaign plans
@@ -34,6 +35,8 @@ This is the list the approval screen shows you before you connect, under _"Throu
 - ✓ Generate key visuals and compose decks
 - ✓ Browse creative playbooks and post-creative analyses
 - ✓ Only within workspaces you belong to, with your own permissions
+
+Publishing to a blog and posting to social accounts aren't on that list, but those tools come with the same connection. See [Publishing to a Blog](#publishing-to-a-blog).
 
 ## Area by Area
 
@@ -77,6 +80,25 @@ Read a brand's campaigns at every stage — drafts, plans awaiting approval, sch
 
 > **Heads-up:** a launched campaign plan can't be edited through the server, the same rule as the app.
 
+### Blog publishing
+
+| Tool | What it does |
+|---|---|
+| `list_blog_channels` | Lists the websites the brand has connected for articles, with each one's name and state. With none connected, it hands back the link to the brand's **Channels** settings |
+| `publish_article` | Creates an article on one of those websites, from a title and text or from one of your Docs. It's a **draft** unless you ask to publish or schedule it |
+| `update_article` | Updates the article a Doc was sent as, with the doc's current title, text, images and cover |
+
+How to use them, and what to check afterwards: [Publishing to a Blog](#publishing-to-a-blog).
+
+### Social posts
+
+| Tool | What it does |
+|---|---|
+| `list_social_channels` | Lists the brand's connected Instagram and Facebook accounts that posts can go to |
+| `publish_social_post` | Posts a caption with pictures or a video to one or more of those accounts. Unless you ask to publish or schedule, it's kept as a **draft** and nothing goes to Instagram or Facebook |
+
+An Instagram post needs at least one picture or video. TikTok and YouTube aren't offered here: those posts go out from a Publish plan, see [Scheduling & Publishing Posts](../publish/scheduling-and-publishing).
+
 ### Creative
 
 Saved creative playbooks and their patterns, plus completed per-post creative analyses.
@@ -106,7 +128,59 @@ Reading is free of both. Making or changing something is not:
 | **Active workspace subscription** | Creating an agent, updating an agent, creating a team, creating an artifact, composing a deck, generating a Key Visual, running a workflow, answering a paused workflow, creating or updating a campaign plan |
 | **Spendable credits** (on top of a subscription) | Generating a Key Visual, running a workflow |
 
+The blog and social posting tools need neither. They need Publish access for the brand instead, see [Publishing to a Blog](#publishing-to-a-blog).
+
 Credits are spent from the same pool as the rest of frndOS — see [Managing Credits](../workspace/managing-credits).
+
+## Publishing to a Blog
+
+**Your AI app can put an article on a brand's website: saved as a draft, published, or scheduled.** It works like [Publishing to a Blog from AskFRND](../askfrnd/publishing-to-a-blog), from the AI app you already use. The website is the brand's WordPress site or Shopify store.
+
+### Before You Start
+
+1. ✅ **The brand has a website connected.** See [Brand Channels](../settings/channels). Your AI app can't connect one for you.
+2. ✅ **Your brand role lets you edit Publish.** Seeing the brand's websites needs view access to Publish, and writing an article needs edit access, the same as posting from a Publish plan. See [Publish Overview](../publish/overview#before-you-start).
+3. ✅ **The Publish app is on** for your workspace. See [Apps](../settings/apps).
+
+There's nothing to switch on for the MCP server. The **Blog publishing** switch in **Chat Settings → Tools** decides what AskFRND does inside frndOS, and the MCP server doesn't check it.
+
+### Asking for an article
+
+Name the brand and say what you want, in your own words:
+
+| You ask | What happens |
+|---|---|
+| _"Write an article about our new collection for the brand's blog"_ | It's saved as a **draft** on the site. You review and publish it there |
+| _"Write it and publish it now"_ | It goes live on the site straight away |
+| _"Schedule it for next Monday at 9am"_ | It goes live then. The time must be at least a minute ahead and within the next year |
+| _"Send my doc Q4 Launch Recap to the blog"_ | The doc's title, text, images and cover go out, with the cover as the featured image |
+| _"I edited the doc, update the post"_ | The same article takes the doc's current title, text, images and cover |
+
+> **Heads-up:** frndOS tells your AI app to publish only when you ask for it. Leave publishing out of your request when you want to check the draft on the site first.
+
+When the brand has one website, your app uses it. When it has several, tell it which one, or let it list them first.
+
+**Featured image.** Your app can add one from a public `https` picture link, such as an image it just made: JPEG, PNG, GIF or WebP, up to 10 MB. The site copies the picture into its own library. If the picture can't be used, or the site refuses it, the article still goes out without one, and your app is told why so it can tell you.
+
+### Sending a Doc
+
+The doc must belong to the same brand, or have no brand, and you must be able to open it. An empty doc has nothing to publish. Fields you ask for separately, such as a different title, replace the doc's own.
+
+Once sent, the doc keeps track of the post as if you'd sent it from the doc itself, so you can also update it from the doc. See [Publishing a Doc to a Website](../docs-sheets/publishing-a-doc).
+
+### Updating an article
+
+Updating only works on an article a Doc was sent as. The article keeps its state (draft, live or scheduled) unless you ask to publish it or pick a new time. A live post can't be scheduled.
+
+If the doc was never sent to that website, or the site no longer has the article, your app is told to send it as a new article instead. The rules are the same as [Updating the Post](../docs-sheets/publishing-a-doc#updating-the-post) from the doc.
+
+### Checking the result
+
+Your AI app gets back whether the article was saved as a draft, published or scheduled, plus the article's link once it's live. Review a draft on the site itself, in its list of posts.
+
+If the brand has no website connected, your app is told to ask you to connect one in Brand Settings → Channels, with the link. If your role doesn't allow it, the refusal says to ask a workspace admin for Publish access.
+
+Other ways to get an article to the same site: a [Publish plan](../publish/scheduling-and-publishing#posting-to-a-blog), a [Doc](../docs-sheets/publishing-a-doc), [AskFRND](../askfrnd/publishing-to-a-blog) and a sheet's [Publish column](../docs-sheets/sheets#publishing-rows-from-a-sheet).
 
 ## What It Will Never Do
 
@@ -117,13 +191,13 @@ Credits are spent from the same pool as the rest of frndOS — see [Managing Cre
 ## FAQ
 
 **Q: Is this a smaller set of tools than AskFRND has?**
-No. The surface is mirrored one-to-one from AskFRND, with one extra tool for listing your workspaces. It currently covers **47** tools.
+No. The surface is mirrored one-to-one from AskFRND, plus a few tools of its own, such as listing your workspaces.
 
 **Q: Why does my AI app show a huge list of tools?**
 Because the whole surface is offered in one go, so clients that only read the first page of tools still see everything.
 
 **Q: Can I turn individual tools off for the MCP server?**
-The per-tool switches in **Chat Settings → Tools** and **myFRND → Tools** are documented in [How AskFrnd Uses Tools](../askfrnd/tools).
+No. The switches in **Chat Settings → Tools** and **myFRND → Tools** choose what AskFRND uses inside frndOS (see [How AskFrnd Uses Tools](../askfrnd/tools)), and the MCP server doesn't check them. What a call can do follows your workspace membership and role, your brand permissions, and the apps your workspace has on.
 
 **Q: A tool exists in frndOS but my AI app doesn't list it.**
 Reconnect or refresh the server in your AI app so it re-reads the tool list — new tools are added to frndOS regularly.
@@ -133,6 +207,8 @@ Reconnect or refresh the server in your AI app so it re-reads the tool list — 
 ## Related Articles
 
 - [Connecting Your AI App — the frndOS MCP Server](./frndos-mcp-server)
+- [Publishing to a Blog from AskFRND](../askfrnd/publishing-to-a-blog)
+- [Brand Channels](../settings/channels)
 - [How AskFrnd Uses Tools](../askfrnd/tools)
 - [myFRND — Making Your Assistant More Capable](../getting-started/myfrnd)
 - [Managing Credits](../workspace/managing-credits)
