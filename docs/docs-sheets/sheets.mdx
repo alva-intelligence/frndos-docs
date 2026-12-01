@@ -25,7 +25,7 @@ If making the sheet fails, a notice reads **Couldn't make the sheet**.
 
 ## Columns
 
-A sheet starts with a Name column. Click **+ Column** (or **Insert column left** and **Insert column right** from a header) to add one. Give it a name, pick a **Type**, and fill in its settings.
+A sheet starts with a Name column. Click **Add column** (or **Insert column left** and **Insert column right** from a header) to add one. Give it a name, pick a **Type**, and fill in its settings.
 
 | Type | What goes in it | Who fills it |
 |---|---|---|
@@ -39,6 +39,7 @@ A sheet starts with a Name column. Click **+ Column** (or **Insert column left**
 | **Copy** | Written by frnd from your prompt | frnd |
 | **Image** | A visual frnd makes from your prompt | frnd |
 | **Translate** | Another column, translated by frnd | frnd |
+| **Publish** | A button per row that posts it to a blog or a social account. See [Publishing Rows from a Sheet](#publishing-rows-from-a-sheet) | You press it |
 
 The column header shows its type. Its menu has **Edit field**, **Run this column**, **Rename**, **Sort A → Z**, **Sort Z → A**, **Filter by this field**, **Group by this field** (or **Ungroup**), **Hide field**, **Insert column left**, **Insert column right**, **Duplicate column** (same type and settings, with empty cells) and **Delete column**, which asks first.
 
@@ -85,6 +86,56 @@ While it runs, the toolbar shows **Generating** with a progress meter, for examp
 ## Rows and Status
 
 Each row has a status: **Draft**, **Drafting**, **Needs review**, **Approved**, **Scheduled**, **Published** or **Rejected**. In a row's menu, choose **Approve**, **Needs review** or **Reject**. **Space** approves the selected row.
+
+## Publishing Rows from a Sheet
+
+A **Publish** column puts a button on every row that posts the row to one of the brand's accounts: its website's blog, or an Instagram or Facebook account. No AI runs. The row's own words go out.
+
+Before you add one:
+
+* The sheet needs a brand. Without one, the form says to give the sheet a brand first.
+* The account must be connected to the brand. See [Brand Channels](../settings/channels).
+* To press the button, your brand role must let you edit Publish. See [Publish Overview](../publish/overview#before-you-start).
+
+A Publish plan doesn't offer this type: its posts go out from their own check. See [Scheduling & Publishing Posts](../publish/scheduling-and-publishing).
+
+### Setting up the column
+
+Click **Add column**, pick the **Publish** type, then choose the account under **Publish to**. If the brand has none connected, the form says to connect one in Brand Settings → Channels.
+
+For a blog:
+
+| Setting | What it takes |
+|---|---|
+| **Title from** | A Text, Copy, Translate or Select column |
+| **Article from** | One of those, or a **Doc** column |
+| **Excerpt from (optional)** | A Text, Copy, Translate or Select column, for the short summary the site shows with the article |
+
+When the article comes from a Doc column, the doc's cover becomes the article's featured image.
+
+For a social account:
+
+| Setting | What it takes |
+|---|---|
+| **Caption from** | A Text, Copy, Translate or Select column |
+| **Picture from** | An **Image** or **Asset** column. Instagram needs one; for Facebook it's optional |
+| **Add a link from (optional)** | A **Link** column, or the blog's Publish column, so the caption ends with the article's link |
+
+Then pick **When pressed**:
+
+* **Save as a draft** — for a blog, someone publishes it on the site. For a social account, it's kept as a draft in the scheduler
+* **Publish live** — it goes out at once
+
+### Pressing the button
+
+Each row's cell has a button: **Save draft** or **Publish**, as the column is set. To send several rows at once, select them and click **Publish** in the selection bar (with more than one Publish column, each has a button with the column's name). Rows already published are left out. One press sends up to 10 rows: with more selected, the button reads **Publish first 10**.
+
+The cell then shows what happened:
+
+* **Draft saved** or **Published**, linked to the post when there's a link.
+* A row that failed says why in the cell, such as an empty title or a missing picture, with **Retry**.
+
+A published row has no button, so it never posts twice. Pressing a blog row that's still a draft shows **Update draft**: it replaces the draft's title and article on the site with the row's current words. The excerpt stays as the site has it.
 
 ## Views
 
@@ -144,5 +195,7 @@ In **Files**, under **Sheets**.
 ## Related Articles
 
 - [Docs](./docs)
+- [Publishing a Doc to a Website](./publishing-a-doc)
+- [Brand Channels](../settings/channels)
 - [Files](../library/overview)
 - [Managing Workspace Credits](../workspace/managing-credits)
