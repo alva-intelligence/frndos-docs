@@ -1,7 +1,7 @@
 ---
 title: Scheduling & Publishing Posts
 sidebar_position: 3
-description: Schedule approved posts to go out on each account at its own time, or publish them now. Set the plan's time zone, check each account's result, and retry what failed.
+description: Schedule approved posts to go out on each account at its own time, or publish them now. Set the plan's time zone, post articles to the brand's blog, read the video pre-flight, check each account's result, and retry what failed.
 ---
 
 # Scheduling & Publishing Posts
@@ -54,6 +54,7 @@ The check shows everything that's about to happen:
 * **Where** — each account, with its time and where that time comes from
 * **What goes out** — the creative and caption as they'll be sent
 * **Approved by** — who approved it
+* **Pre-flight · video check** — for a post with a video, how its video checked out. See [Video Pre-flight](#video-pre-flight)
 
 Below that, it lists anything to know before sending:
 
@@ -117,6 +118,77 @@ Open the post. Its **Publish** tab shows **Scheduled**, with:
 
 > **Heads-up:** changing the image, video or caption takes the post off the schedule. It needs approval again before it goes back on.
 
+## Posting to a Blog
+
+A post that goes to the brand's website (a WordPress site or a Shopify store connected in [Brand Channels](../settings/channels)) goes out as an **article** on the site's blog. Approval, scheduling, the check and retries work as for any other account. What's different is below.
+
+### What the article is made from
+
+The plan's **Publish** column says which columns an article is made from. To change them, switch the plan to **Table**, click the **Publish** column's name (or choose **Settings** from its column menu) and set:
+
+| Setting | What it is | Starts as |
+|---|---|---|
+| **Title from** | The article's title | **Post** |
+| **Article from (optional)** | The article's words: a text column or a Doc column | **Article** |
+| **Excerpt from (optional)** | The short summary shown with the article on the site | **Caption** |
+
+The article's picture is its doc's cover. Without one, it's the post's **Creative**, or the still frame of a video.
+
+### Writing the article
+
+The plan's **Article** column holds each post's article as a Doc. It shows on any post that goes to a blog.
+
+* **Full screen, a post that only goes to a blog** opens on its article, ready to edit. With no doc yet it says **This post has no article yet**, with **Write with frnd**, **Blank doc** and **Pick a doc**.
+* **A post that goes to a blog and to social accounts** has an **Article · Blog** tab beside its accounts. On that tab the post's caption is called **Summary**: it's shown with the article, and it's the caption on any account that hasn't adapted it.
+* **On a post that only goes to a blog,** the caption is called **Excerpt** and is optional, and the post has no **Format**.
+
+If a post has an article but no blog account, the article tab says it won't go out until you add a blog account.
+
+### Scheduling an article
+
+An article goes out on the post's **Date**, at the blog account's time, like any account (see [When a Post Goes Out](#when-a-post-goes-out)). frndOS schedules it on the site itself. For a post that only goes to a blog, the check reads **Schedule this article** (or **Publish this article**), and **What goes out** shows the article's title and the doc as it is now.
+
+* **Unschedule** takes the article off the site's schedule too.
+* **Editing the article's doc** works like editing a caption: an approved or scheduled post goes back for approval.
+
+### frndOS confirms the article went live
+
+The site publishes a scheduled article itself. Once its time has passed, frndOS reads it back from the site:
+
+* **Live** — the blog account turns live with the article's link.
+* **Deleted on the site** — the account is marked **Failed**. Retry it, or post it by hand and use **Mark as published**.
+* **Not published a day later** — the account is marked **Failed** so someone checks the site. The same happens if the site couldn't be read all that day. If the article appears within the next week, frndOS still turns it live.
+
+### What can stop an article
+
+* **No title or no article.** The blog account fails and the check says what's missing. If the Publish column sends **Caption** as the title or the article, an empty caption stops it too.
+* **A video on a post that only goes to a blog.** It's refused with **A blog post takes a picture**. Add a picture instead.
+* **A video with no still frame yet.** The check warns that the article goes out with no picture.
+* **A disconnected site.** The plan shows **Reconnect**. Articles scheduled to it won't go out until it's back.
+
+## Video Pre-flight
+
+When a post's creative is a video, frndOS runs a [Video Check](../research/video-check) on it as soon as the video is picked. The post's check then shows **Pre-flight · video check** with the result, for the post's own TikTok, Instagram, YouTube and Facebook accounts.
+
+| You'll see | What it means |
+|---|---|
+| **Checking the video…** | The check is running, usually for a few minutes. You can schedule while it runs |
+| A score with its band | The video's overall score, each check with what it found, and the top **Fixes**. **See study** opens the full Video Check |
+| **checked on another post with this video** | The same video was already checked on another post, so that result is reused |
+| _The video check didn't finish._ | It doesn't hold the post |
+
+When the score is under the workspace's warning line, the button reads **Fix N things first** (it opens the study) beside **Schedule anyway**. When the workspace blocks low scores and the video scores under that line, sending is held and the check says why. A check that is still running, or one that failed, never holds a post. The last line of the section shows the workspace's lines.
+
+A check only starts for someone whose role includes **Video check** for the brand. Someone who can open Publish but not Video check results sees only how many things there are to fix. As in Research, the check's credits are recorded, not charged, and a reused check costs nothing new.
+
+### Setting the lines (admins)
+
+Owners and admins set this in **Workspace Settings → General**, under **Video pre-flight**:
+
+* The switch turns pre-flight on or off for the workspace. It starts on.
+* **Warn** — the score under which the check asks to fix things first. **Schedule anyway** stays. It starts at **Below 70**.
+* **Block sending** — the score under which scheduling and publishing now are held. It starts at **Never**, and is always lower than the warning line.
+
 ## Approved but Not Scheduled
 
 An approved post that nobody scheduled won't go out on its own. If it's planned for today or tomorrow, its check warns *it isn't scheduled, so it won't go out*, and its owner (or whoever approved it) is told once for that day.
@@ -130,6 +202,9 @@ No. Only approved posts go out. A post waiting for approval shows a disabled **P
 
 **Q: An account lost its connection. What happens to its posts?**
 The plan shows a warning with **Reconnect**. Posts scheduled to that account won't go out until it's back.
+
+**Q: Can one post go to the blog and to Instagram?**
+Yes. Add both accounts. The blog gets the article, Instagram gets the caption and creative, and each goes out at its own account's time. See [Posting to a Blog](#posting-to-a-blog).
 
 **Q: Some accounts say they can't post from frndOS yet. What do I do?**
 Post it on that platform yourself, then use **Mark as published** with the live link. See [Marking Posts Published & Results](./marking-published-and-results).
