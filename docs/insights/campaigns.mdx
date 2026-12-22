@@ -57,6 +57,16 @@ A campaign launched from a plan reports on the right sheet from day one: each co
 
 If an account in a saved report was disconnected later, it stays on the list marked **No longer connected**. Click it to remove it from the report.
 
+### Keeping Only This Campaign's Ads
+
+The paid channels have a filter step, **Keep only this campaign’s ads**. Set your conditions once, and **Applies to** decides which connections they cover: all of them, or the ones you pick.
+
+* **Need something different for some connections?** Click **Add a filter for some connections**
+* **Filters stack.** A connection in two filters keeps ads that match either one
+* **No filter** on a connection counts all of its ads
+* **By filter** and **By connection** show the same filters in two layouts
+* **What each connection keeps** shows the result per connection. **See which** lists the matching or left-out campaigns, so you can leave one out, or keep one, for that connection only
+
 ## What You'll See in a Campaign Report
 
 A campaign report typically includes:
@@ -65,6 +75,12 @@ A campaign report typically includes:
 - **Funnel breakdown** — awareness / consideration / conversion contribution
 - **Top-performing content** — best posts and ads in the campaign
 - **Timeline view** — performance over the campaign duration
+
+### How the totals are counted
+
+* **Shared ad accounts** — when two or more brands in a campaign read the same ad account, its spend and results count once in the paid totals, not once per brand
+* **Google Ads conversions** — Google counts conversions, not purchases. A platform table that includes them heads the column **Purchases / conversions**. Revenue and ROAS include Google's conversion value, while CPA isn't shown for Google
+* **Reach against plan** — reach is judged against its target like other volume KPIs: **On track**, **Near target** or **Off track**. It is never marked **Check target**, because daily reach added together can run far past a target for unique people
 
 ### AI summaries
 
@@ -85,6 +101,38 @@ Each campaign has a cover image, shown beside its name on the report and on its 
 | **Generate** | Describe the cover in **Prompt** (_"Describe the cover image you want…"_) and click **Generate**, then **Regenerate** if needed. Format guidance (3:2, no text overlays) is added for you |
 
 Click **Use this thumbnail** to save it. Only people who can edit the campaign can change it.
+
+### Campaign content
+
+Campaign dashboards can include a **Campaign content** card: a row of the campaign's posts, each with its own numbers. Filter it by **All**, **Paid**, **Owned** or **Earned**, and by brand. A paid post without a caption shows its ad name.
+
+## Sharing a Campaign
+
+Open **Share** on the campaign.
+
+### Share with people
+
+Choose **Share with people…** to add teammates or email addresses as **Can view** or **Can edit**, and to manage who already has access. Under **General access**, pick **Restricted** (only people and brands with access can open it) or **Anyone with the link** (anyone can view it). People you invite by email open the campaign through the public link, so frndOS asks you to turn the link on first.
+
+### Share with brands
+
+Choose **Share with brands…** to let other brand spaces in the workspace open the campaign read-only. Set each one to **Can view** or **No access**. Only the brand that owns the campaign can change this.
+
+## Email Updates
+
+Send a campaign's recaps and alerts by email. Open **Share → Email updates…**. You need edit access to the brand's campaigns, and the option isn't offered on a campaign shared into your brand.
+
+1. Add a teammate or any email address, or click **Add me**. Up to 50 recipients
+2. For each person, choose **Daily recap**, **Weekly recap**, **Alerts**, or all of them
+3. Under **When emails go out**, set the daily time, and the weekly day and time. Times are in WIB, from 08:00 to 20:00, and apply to everyone on the list
+4. Click **Save**
+
+**Send me a test** sends a daily, weekly, alert or final email to your own address.
+
+* **Final recap.** When the campaign ends, recipients get one last recap. After that no more emails go out unless you extend the campaign
+* **What's in it.** A recap carries a chart and the campaign's top posts
+* **People outside frndOS** get the campaign's public link in their emails while the link is on and the campaign is live. They can view it, not edit it
+* **Stopping.** Every email has a **Stop these emails** link. The list shows who stopped and when
 
 ## Campaign Timeline
 
@@ -136,6 +184,12 @@ Via tags you apply (e.g., `Campaign = Summer Launch`). Without tags, content can
 
 **Q: My report has a lot of groups. Are the totals complete?**
 Yes. Totals, charts and breakdowns are summed from all of the report's data, no longer cut at 200 rows, so the newest dates are no longer left out.
+
+**Q: Why is my multi-brand paid total lower than the brands added up?**
+Brands that share an ad account each see its full figures. The campaign total counts that account once.
+
+**Q: Someone on the email list stopped getting updates. Why?**
+Check their row under **Email updates…**. It says if they stopped the emails themselves.
 
 **Q: Can I export a campaign report?**
 Excel export is supported. Google Slides export is on the roadmap.
