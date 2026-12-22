@@ -103,6 +103,9 @@ plugins/llms-txt.js         # postBuild: emits /llms.txt + /llms-full.txt (AI-re
 
 `config/sidebar/index.json` is **legacy** — kept on disk as historical reference only, not wired in. Its paths are stale (`brand-settings/`, `creative-brief/`, `account-settings/` no longer exist). Do not edit it expecting effect; edit folder structure + `_category_.json` instead.
 
+### Sidebar category icons
+Each top-level `docs/<module>/_category_.json` carries `"className": "hc-icon-<folder>"`; the class is defined in `src/css/sidebar-icons.css` (Phosphor, MIT). A category without it gets the default icon, so a new one never breaks. Visual rules (frndUI v3 tokens, layout, swizzle list) are in `DESIGN.md`.
+
 ### Site config flows through JSON, not the .js file
 `docusaurus.config.js` reads `config/docusaurus/index.json` for title, navbar, footer, and logo. To change site chrome, edit the **JSON** (which TinaCMS also manages), not hardcoded values in the `.js`.
 
@@ -129,7 +132,7 @@ Docusaurus' mdx-loader resolves **absolute** image paths (`/img/...`) without `d
 Guard: `scripts/normalize-assets.js` walks `static/img/`, renames any unsafe segment to a build-safe slug (spaces → `-`, case & camelCase preserved), and rewrites the matching refs in `docs/` + `blog/`. It runs automatically via `predev` / `predev:local` / `prebuild` (npm pre-hooks) and is idempotent. To run manually: `npm run normalize-assets`. Keep asset names URL-safe to begin with and this is a no-op.
 
 ### Bilingual status (IMPORTANT — do not assume i18n works)
-The README describes a bilingual ID/EN setup with default locale `id`, but the **actual** `docusaurus.config.js` ships `locales: ["en"]`, `defaultLocale: "en"`, and there is **no `i18n/` folder**. The site is currently **English-only**. If asked to add Indonesian, the config and an `i18n/` tree must be created from scratch — don't presume existing scaffolding.
+The README describes a bilingual ID/EN setup with default locale `id`, but the **actual** `docusaurus.config.js` ships `locales: ["en"]`, `defaultLocale: "en"`, and `i18n/en/code.json` exists only for two paginator labels ("Older entries" / "Newer entries"); there is no other `i18n/` tree and no content is translated. Do not commit other `write-translations` output: it overrides navbar and footer labels that TinaCMS edits through JSON. The site is currently **English-only**. If asked to add Indonesian, the config and an `i18n/` tree must be created from scratch — don't presume existing scaffolding.
 
 ## Environment
 
