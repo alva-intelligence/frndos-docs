@@ -1448,39 +1448,59 @@ a[class*="tag_"]:hover {
 }
 
 /* ==========================================================================
- * 14. Footer — flush with the shell, quiet
+ * 14. Footer — one row: copyright left, links right. Column titles are hidden;
+ *    the links still come from config/docusaurus/index.json.
  * ========================================================================== */
 .footer.footer--dark {
   --ifm-footer-color: var(--text-secondary);
-  --ifm-footer-link-color: var(--text-secondary);
+  --ifm-footer-link-color: var(--text-primary);
   --ifm-footer-link-hover-color: var(--text-primary);
-  --ifm-footer-title-color: var(--text-primary);
-  --ifm-footer-padding-vertical: 32px;
+  padding: 20px 24px;
   background-color: var(--background-shell);
   border-top: 1px solid var(--stroke-subtle);
-  font-size: 13px;
-  letter-spacing: var(--tracking-13);
-}
-.footer__title {
   font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  margin-bottom: 8px;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
 }
-.footer__item {
-  margin: 4px 0;
+.footer > .container {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: none;
+  padding: 0;
+}
+.footer .footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+}
+.footer .footer__col,
+.footer .footer__items,
+.footer .footer__item {
+  display: contents;
+}
+.footer .footer__title {
+  display: none;
 }
 .footer__link-item {
-  font-size: 13px;
-  line-height: 1.4;
-  transition: color var(--motion-fast) var(--ease-out);
+  font-size: 12px;
+  line-height: 20px;
+  text-decoration: underline;
+  text-decoration-color: var(--stroke-strong);
+  text-underline-offset: 3px;
 }
 .footer__link-item:hover {
-  text-decoration: none;
+  text-decoration-color: var(--text-primary);
+}
+.footer__link-item svg {
+  display: none;
 }
 .footer__copyright {
   font-size: 12px;
-  color: var(--text-tertiary);
 }
 
 /* ==========================================================================
