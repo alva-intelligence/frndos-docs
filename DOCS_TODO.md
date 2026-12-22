@@ -8,7 +8,7 @@ Sections follow the sidebar order (category `position`, then `sidebar_position`)
 
 **Types:** 📸 screenshot · ✍️ confirm from live UI · 🔒 third-party/iframe
 
-_Last updated: 2026-12-01_ (Blog publishing from a Doc, AskFRND and a sheet's Publish column: new Publishing a Doc to a Website guide (draft / live / schedule, Update post, linking an existing post), new Publishing to a Blog from AskFRND guide and Blog publishing row in AskFrnd tools, Publish column section in Sheets, cross-links from Brand Channels and Posting to a Blog. Previous: 2026-12-01, Blog channels and Video check, now at 100%: new Brand Channels guide (Connect a channel, WordPress, Shopify), Posting to a Blog and Video Pre-flight in Publish scheduling, blog FAQ rewritten in Publish overview, new Video Check guide wired into Research; Navigating frndOS modules list and table now Insights, Radar, Research, Audience, Publish. Previous: 2026-11-30, Publish re-verified on production: Apps/Modules sidebar path, Result and Metric columns, Choose account / Plan for a channel in the Channel cell, chat drafts on the brand's only account, Went out? Mark as published; Publish added to the sidebar lists in Navigating frndOS. Previous: 2026-11-23, new Publish pillar: overview, planning & approving, scheduling & publishing, marking published & results. Previous: 2026-11-16, blog post frndos-november-2026 added. November 2026, Changed section: trial/plan/read-only guide, rating prompts. Previous: 2026-10-19_ (October 2026 Part 5, from Changed onward: Files Copy link, Listening sources Brand/Critics tabs + role override + Ranked by, AskFRND images/videos/diagrams only from trusted places, KV Studio arrow-key nudge + Replace image keeps aspect, Project Room @frnd + Since you looked + Draft with frnd + credits, Research share/export/slides/next-step tasks + why a scorecard stopped, Social Listening translation + tracked keywords + relevance, Reports Google Sheets channel, selection bar wording. Previous: 2026-10-13_ (October 2026 Part 3, from Changed onward: Format icon column, Label Posts multi-account + Author + Group by, shared Group by panel, workspace menu + brand switcher menu, Playbook Create/Refresh + longer history, fixes for Lark plugins switching off, Safari motion export/playback, Gemini image models. Resolved: `show-modules-nav` and `label-posts-overlay` confirmed 100% in PostHog. Previous: 2026-10-08_ (blog post frndos-september-2026-part-2; October 2026 Part 2, New: Social Listening guide, Client Portal guide, sidebar with Modules + page-title brand switcher (and every guide's "open the brand" steps), AskFRND floating/docked/fullscreen panel with steps, Reply and Branch, KV Motion preset library + Tune panel + Animate all style packs, Project Room v2 (header details, tabs, milestones, Needs you, project chip), Research Overview v2 + answer-first scorecard + Competitor and Desk Studies guide. Fixed: Story kept on open, sheets mapping locks after save, low-credit alert counts Extra Credit, menus inside dialogs, Resize tile edits. Changed + Improved: calmer Tasks, scorecard band names, Brand Settings in the main app, Brand IQ Summary, Studies table, study notifications, 200-artboard approvals, deck slide strip. Also blog post frndos-october-2026-part-2: no recap video, help articles to refresh for Social Listening, client portal, sidebar, AskFRND, Brand IQ summary, KV Motion presets. Previous: 2026-10-06, October 2026 product update: Story writing mode, KV approval requests, scorecard parts/report/rubric, Calendar, Home v2, tool activation, workflow build in chat; blog post frndos-october-2026))
+_Last updated: 2026-12-22_ (Late December 2026, New: new design appearance modes, ATL page and hidden ATL tab. Added rows. Late December 2026, New: Brands, channels and decks (website palette, one ad login, Make Core, permissions, template start options, content post columns). Added rows. Late December 2026, New: Radar Trends guide, Industry week line and rules, Listening PDF report, voices search, inactive topics. Added screenshot rows. Late December 2026, New: Campaigns (Applies to filter, content card, Share with people/brands, Email updates). Added screenshot rows. Late December 2026, New: AskFRND steering, thinking rows, Social Search and Social Profiling. Added: screenshots for steering and the profile card. Late December 2026 product update, Changed + Improved + Fixed: chat turns with no answer aren't charged, model declined notice, campaign totals, return to page after expired session. No new gaps. Previous: 2026-11-16_, blog post frndos-november-2026 added. November 2026, Changed section: trial/plan/read-only guide, rating prompts. Previous: 2026-10-19_ (October 2026 Part 5, from Changed onward: Files Copy link, Listening sources Brand/Critics tabs + role override + Ranked by, AskFRND images/videos/diagrams only from trusted places, KV Studio arrow-key nudge + Replace image keeps aspect, Project Room @frnd + Since you looked + Draft with frnd + credits, Research share/export/slides/next-step tasks + why a scorecard stopped, Social Listening translation + tracked keywords + relevance, Reports Google Sheets channel, selection bar wording. Previous: 2026-10-13_ (October 2026 Part 3, from Changed onward: Format icon column, Label Posts multi-account + Author + Group by, shared Group by panel, workspace menu + brand switcher menu, Playbook Create/Refresh + longer history, fixes for Lark plugins switching off, Safari motion export/playback, Gemini image models. Resolved: `show-modules-nav` and `label-posts-overlay` confirmed 100% in PostHog. Previous: 2026-10-08_ (blog post frndos-september-2026-part-2; October 2026 Part 2, New: Social Listening guide, Client Portal guide, sidebar with Modules + page-title brand switcher (and every guide's "open the brand" steps), AskFRND floating/docked/fullscreen panel with steps, Reply and Branch, KV Motion preset library + Tune panel + Animate all style packs, Project Room v2 (header details, tabs, milestones, Needs you, project chip), Research Overview v2 + answer-first scorecard + Competitor and Desk Studies guide. Fixed: Story kept on open, sheets mapping locks after save, low-credit alert counts Extra Credit, menus inside dialogs, Resize tile edits. Changed + Improved: calmer Tasks, scorecard band names, Brand Settings in the main app, Brand IQ Summary, Studies table, study notifications, 200-artboard approvals, deck slide strip. Also blog post frndos-october-2026-part-2: no recap video, help articles to refresh for Social Listening, client portal, sidebar, AskFRND, Brand IQ summary, KV Motion presets. Previous: 2026-10-06, October 2026 product update: Story writing mode, KV approval requests, scorecard parts/report/rubric, Calendar, Home v2, tool activation, workflow build in chat; blog post frndos-october-2026)) Previous: 2026-12-01_, Blog publishing from a Doc, AskFRND and a sheet's Publish column: new Publishing a Doc to a Website guide (draft / live / schedule, Update post, linking an existing post), new Publishing to a Blog from AskFRND guide and Blog publishing row in AskFrnd tools, Publish column section in Sheets, cross-links from Brand Channels and Posting to a Blog. Previous: 2026-12-01, Blog channels and Video check, now at 100%: new Brand Channels guide (Connect a channel, WordPress, Shopify), Posting to a Blog and Video Pre-flight in Publish scheduling, blog FAQ rewritten in Publish overview, new Video Check guide wired into Research; Navigating frndOS modules list and table now Insights, Radar, Research, Audience, Publish. Previous: 2026-11-30, Publish re-verified on production: Apps/Modules sidebar path, Result and Metric columns, Choose account / Plan for a channel in the Channel cell, chat drafts on the brand's only account, Went out? Mark as published; Publish added to the sidebar lists in Navigating frndOS. Previous: 2026-11-23, new Publish pillar: overview, planning & approving, scheduling & publishing, marking published & results. Previous: 2026-11-16, blog post frndos-november-2026 added. November 2026, Changed section: trial/plan/read-only guide, rating prompts. Previous: 2026-10-19_ (October 2026 Part 5, from Changed onward: Files Copy link, Listening sources Brand/Critics tabs + role override + Ranked by, AskFRND images/videos/diagrams only from trusted places, KV Studio arrow-key nudge + Replace image keeps aspect, Project Room @frnd + Since you looked + Draft with frnd + credits, Research share/export/slides/next-step tasks + why a scorecard stopped, Social Listening translation + tracked keywords + relevance, Reports Google Sheets channel, selection bar wording. Previous: 2026-10-13_ (October 2026 Part 3, from Changed onward: Format icon column, Label Posts multi-account + Author + Group by, shared Group by panel, workspace menu + brand switcher menu, Playbook Create/Refresh + longer history, fixes for Lark plugins switching off, Safari motion export/playback, Gemini image models. Resolved: `show-modules-nav` and `label-posts-overlay` confirmed 100% in PostHog. Previous: 2026-10-08_ (blog post frndos-september-2026-part-2; October 2026 Part 2, New: Social Listening guide, Client Portal guide, sidebar with Modules + page-title brand switcher (and every guide's "open the brand" steps), AskFRND floating/docked/fullscreen panel with steps, Reply and Branch, KV Motion preset library + Tune panel + Animate all style packs, Project Room v2 (header details, tabs, milestones, Needs you, project chip), Research Overview v2 + answer-first scorecard + Competitor and Desk Studies guide. Fixed: Story kept on open, sheets mapping locks after save, low-credit alert counts Extra Credit, menus inside dialogs, Resize tile edits. Changed + Improved: calmer Tasks, scorecard band names, Brand Settings in the main app, Brand IQ Summary, Studies table, study notifications, 200-artboard approvals, deck slide strip. Also blog post frndos-october-2026-part-2: no recap video, help articles to refresh for Social Listening, client portal, sidebar, AskFRND, Brand IQ summary, KV Motion presets. Previous: 2026-10-06, October 2026 product update: Story writing mode, KV approval requests, scorecard parts/report/rubric, Calendar, Home v2, tool activation, workflow build in chat; blog post frndos-october-2026)))
 
 ## Getting Started
 
@@ -41,6 +41,12 @@ _Last updated: 2026-12-01_ (Blog publishing from a Doc, AskFRND and a sheet's Pu
 | Opening myFRND | 📸 screenshot | add screenshot of the myFRND page — heading with Experiment badge, five tabs (Discover · Plugins · Skills · Agents · Tools), Use in your AI apps button, Get started strip → /img/guides-asset/<name>.jpeg |
 | Tools — What AskFRND May Use | 📸 screenshot | add screenshot of the Tools tab — "Your workspace sets the defaults · N changed by you" line, a row with the Changed tag, Reset to workspace button → /img/guides-asset/<name>.jpeg |
 | Plugins — Connecting Your Tools | ✍️ confirm from live UI | confirm the full category chip list shown in your workspace — chips appear only for categories with a count (Productivity, Creative, Data & Research, Communication, CRM, Engineering are possible) |
+
+### `docs/getting-started/navigating-frndos.mdx` — New design
+
+| Section | Type | What to do |
+|---|---|---|
+| Appearance | 📸 screenshot | add screenshot of the Appearance dialog with Show more open → /img/guides-asset/<name>.jpeg |
 
 ## Brand Setup & Brand IQ
 
@@ -94,6 +100,12 @@ _Last updated: 2026-12-01_ (Blog publishing from a Doc, AskFRND and a sheet's Pu
 |---|---|---|
 | Where Templates Live | 📸 screenshot | add screenshot of Brand IQ → Templates — template grid + New template button → /img/guides-asset/<name>.jpeg |
 | Creating a Brand Template | 📸 screenshot | add screenshot of the Start with your brand chooser — Accent swatches, Fonts pairings, live layout grid → /img/guides-asset/<name>.jpeg |
+
+### `docs/brand-setup/brand-identity.mdx` — Brand Identity
+
+| Section | Type | What to do |
+|---|---|---|
+| Colours From Your Website | ✍️ confirm from live UI | create a brand with a website and confirm the palette is applied and Undo shows |
 
 ## Creative Tools
 
@@ -229,6 +241,9 @@ _Last updated: 2026-12-01_ (Blog publishing from a Doc, AskFRND and a sheet's Pu
 
 | Section | Type | What to do |
 |---|---|---|
+| Keeping Only This Campaign's Ads | 📸 screenshot | add screenshot of the Paid filter step with Applies to → /img/guides-asset/<name>.jpeg |
+| Sharing a Campaign | 📸 screenshot | add screenshot of the Share dialog, people and brands → /img/guides-asset/<name>.jpeg |
+| Email Updates | ✍️ confirm from live UI | send a test on production and confirm the email arrives, then add a screenshot of the Email updates pop up |
 | Narrowing a Report to Google Sheets | 📸 screenshot | add screenshot of the owned channels step with a Google Sheets card selected, and of the Google Sheets group with its Sheet field (Select sheets…) → /img/guides-asset/<name>.jpeg |
 | Narrowing a Report to Google Sheets | ✍️ confirm from live UI | a Google Sheets card is selectable only after the connector's first sync (api `report_selectable`); confirm the greyed-out reason a new sheet shows before it syncs, and add it to the article |
 
@@ -263,6 +278,18 @@ _Last updated: 2026-12-01_ (Blog publishing from a Doc, AskFRND and a sheet's Pu
 | Translating Mentions | ✍️ confirm from live UI | no PostHog flag gates translation; it is a per-brand setting (default off) plus a server switch. Confirm in prod that Translate shows once a brand turns it on, and what a translated line looks like in the email and Lark reports |
 | Correcting an account's role | ✍️ confirm from live UI | confirm the role menu beside a source row is visible to a user with write access, and that Clear override appears only after a correction |
 
+### `docs/insights/connecting-paid-media.mdx` — Connecting Paid Media
+
+| Section | Type | What to do |
+|---|---|---|
+| One Login for Several Ad Accounts | ✍️ confirm from live UI | confirm which workspaces get the newer connector in production |
+
+### `docs/insights/overview.mdx` — Insights Overview
+
+| Section | Type | What to do |
+|---|---|---|
+| Reading the ATL Page | ✍️ confirm from live UI | check the four parts on a brand with ATL data and add a screenshot |
+
 ## Audience
 
 ### `docs/audience/overview.mdx` — Audience Overview
@@ -294,6 +321,12 @@ _Last updated: 2026-12-01_ (Blog publishing from a Doc, AskFRND and a sheet's Pu
 | Reading a Segment Card | 📸 screenshot | add screenshot of the Segments tab — the card grid with a Contacts, a Followers and a Mixed card, one showing a persona and one showing No persona yet → /img/guides-asset/<name>.jpeg |
 | What Changed in the Last Rebuild | 📸 screenshot | add screenshot of the change summary line above the cards, showing new · changed · merged with its trigger and timestamp → /img/guides-asset/<name>.jpeg |
 | Personas | ✍️ confirm from live UI | confirm what the Personas inner tab actually renders (card layout, whether a persona can be generated or edited from there, and the chat/role-play entry point). This guide describes it only at the level the segments page reveals. |
+
+### `docs/radar/trends.mdx` — Radar Trends
+
+| Section | Type | What to do |
+|---|---|---|
+| Today's Pick | 📸 screenshot | add screenshot of the Trends tab with Today's pick and cards → /img/guides-asset/<name>.jpeg |
 
 ## Research
 
@@ -427,6 +460,7 @@ _Last updated: 2026-12-01_ (Blog publishing from a Doc, AskFRND and a sheet's Pu
 
 | Section | Type | What to do |
 |---|---|---|
+| Steering an Answer While It's Being Written | 📸 screenshot | add screenshot of a waiting steering message above the composer → /img/guides-asset/<name>.jpeg |
 | Queueing Follow-Ups While AskFrnd Is Answering {#queueing-follow-ups-while-askfrnd-is-answering} | 📸 screenshot | add screenshot of the AskFRND composer with one or two queued chips above it → /img/guides-asset/<name>.jpeg |
 | Rich Answers | 📸 screenshot | add screenshot of an AskFRND answer with a rich card — e.g. a chart or KPI row with action buttons under it → /img/guides-asset/<name>.jpeg |
 | Floating, Docked or Full Screen | 📸 screenshot | add screenshot of the AskFRND panel docked beside a page with the More options menu open (Dock to side / Float / Fullscreen, Generated files, Chat settings) → /img/guides-asset/<name>.jpeg |
@@ -453,6 +487,7 @@ _Last updated: 2026-12-01_ (Blog publishing from a Doc, AskFRND and a sheet's Pu
 
 | Section | Type | What to do |
 |---|---|---|
+| Profiling a Person | 📸 screenshot | add screenshot of a profile card (use a public figure) → /img/guides-asset/<name>.jpeg |
 | Choosing Which Tools AskFrnd Uses | ✍️ confirm from live UI | confirm the exact way to open Chat Settings from the AskFrnd panel (button/menu location) and add a screenshot of the Tools tab → /img/guides-asset/<name>.jpeg |
 | Turning a Tool On From the Chat | 📸 screenshot | add screenshot of the tool activation card — "Turn on Brand Data to continue" with its reason and Turn on & continue, and a two-tool card with checkboxes → /img/guides-asset/<name>.jpeg |
 
