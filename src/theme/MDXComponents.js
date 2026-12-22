@@ -1,4 +1,5 @@
 import React from "react";
+import { useLocation } from "@docusaurus/router";
 import MDXComponents from "@theme-original/MDXComponents";
 import CodeBlock from "@theme-original/CodeBlock";
 import Details from "@theme/Details";
@@ -20,16 +21,24 @@ const textLength = (node) =>
     0
   );
 
-const TableCell = ({ className, ...props }) => (
-  <td
-    {...props}
-    className={
-      textLength(props.children) <= TABLE_LABEL_MAX_LENGTH
-        ? [className, "hc-table-label"].filter(Boolean).join(" ")
-        : className
-    }
-  />
-);
+// Docs only: the blog feeds are built from the rendered post HTML, which must
+// not change with the site skin.
+const TableCell = ({ className, ...props }) => {
+  const isDocsPage = useLocation().pathname.startsWith("/docs/");
+  const isLabel =
+    isDocsPage && textLength(props.children) <= TABLE_LABEL_MAX_LENGTH;
+
+  return (
+    <td
+      {...props}
+      className={
+        isLabel
+          ? [className, "hc-table-label"].filter(Boolean).join(" ")
+          : className
+      }
+    />
+  );
+};
 
 export default {
   ...MDXComponents,
