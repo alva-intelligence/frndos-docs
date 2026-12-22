@@ -1,5 +1,6 @@
 {
   "label": "Files",
+  "className": "hc-icon-library",
   "position": 8,
   "link": {
     "type": "generated-index",

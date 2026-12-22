@@ -1,5 +1,6 @@
 {
   "label": "Docs and Sheets",
+  "className": "hc-icon-docs-sheets",
   "position": 8.5,
   "link": {
     "type": "generated-index",

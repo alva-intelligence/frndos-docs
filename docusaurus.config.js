@@ -175,6 +175,8 @@ const config = {
         indexBlog: true,
         highlightSearchTermsOnTargetPage: true,
         explicitSearchResultPath: true,
+        searchBarShortcutHint: false,
+        searchBarPosition: "right",
       },
     ],
   ],
@@ -206,7 +208,7 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       colorMode: {
-        defaultMode: "dark",
+        defaultMode: "light",
         respectPrefersColorScheme: false,
       },
       navbar: {

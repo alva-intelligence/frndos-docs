@@ -1,147 +1,135 @@
 /**
- * Global CSS. Infima base + frndOS design system, aligned with frnd-web
- * after-login (SidebarShell, SidebarMenuItem, PageHeading, PageSearch,
- * MarkdownRenderer).
- *
- * Raw + semantic tokens live in tokens.css; @font-face in fonts.css.
- * Theme mapping: Docusaurus `dark` = Midnight, `light` = Daylight.
- * Most rules below are theme-agnostic: they read --app-* tokens, which flip
- * per mode in tokens.css. Only add a [data-theme] branch when a value cannot
- * be expressed as a token.
+ * Help Center skin on top of Infima. Theme-aware frndUI v3 tokens live in
+ * tokens.css; @font-face declarations live in fonts.css.
  */
 @import "./tokens.css";
 @import "./fonts.css";
+@import "./sidebar-icons.css";
 
 /* ==========================================================================
  * 1. Infima variable mapping
  * ========================================================================== */
-:root {
-  --ifm-font-family-base: var(--frnd-font-body);
-  --ifm-heading-font-family: var(--frnd-font-display);
-  --ifm-font-family-monospace: var(--frnd-font-mono);
+html:root {
+  --ifm-font-family-base: var(--font-text);
+  --ifm-heading-font-family: var(--font-text);
+  --ifm-font-family-monospace: var(--font-code);
   --ifm-heading-font-weight: 600;
   --ifm-font-weight-bold: 600;
   --ifm-font-weight-semibold: 500;
-  --ifm-font-size-base: 15px;
-  --ifm-line-height-base: 1.6;
-  --ifm-global-radius: var(--frnd-radius-sm);
+  --ifm-font-size-base: 14px;
+  --ifm-line-height-base: 1.4286;
+  --ifm-global-radius: var(--radius-6);
   --ifm-code-font-size: 0.875em;
-  --ifm-transition-fast: 150ms;
-  --ifm-transition-slow: var(--frnd-duration-smooth);
-  --ifm-transition-timing-default: var(--frnd-ease-swift);
+  --ifm-transition-fast: var(--motion-fast);
+  --ifm-transition-slow: var(--motion-slow);
+  --ifm-transition-timing-default: var(--ease-out);
 
-  /* Shell geometry — frnd-web SidebarShell: 240px panel, 8px gutter,
-   * 16px card radius. Navbar 56px (frnd-web chrome row).
-   * --doc-sidebar-width is set on `html:root` below: the theme's own CSS
-   * module declares it on :root and loads after this file. */
-  --ifm-navbar-height: 56px;
+  /* html:root overrides the doc sidebar width set by the classic theme. */
+  --ifm-navbar-height: 48px;
   --ifm-navbar-padding-horizontal: 16px;
   --ifm-navbar-padding-vertical: 0;
-  --ifm-navbar-item-padding-horizontal: 12px;
+  --ifm-navbar-item-padding-horizontal: 4px;
   --ifm-navbar-item-padding-vertical: 0;
-  --frnd-shell-gutter: 8px;
-  --frnd-shell-radius: 16px;
 
-  /* Menu — SidebarMenuItem: 32px row, px-2, 12px radius */
+  /* Menu — SidebarMenuItem: 32px row, 8px inset and radius */
   --ifm-menu-link-padding-horizontal: 8px;
   --ifm-menu-link-padding-vertical: 6px;
 
   --ifm-toc-padding-vertical: 0;
   --ifm-toc-padding-horizontal: 0;
 
-  --ifm-pagination-nav-border-radius: var(--frnd-radius-md);
-  --ifm-card-border-radius: var(--frnd-radius-md);
-  --ifm-alert-border-radius: var(--frnd-radius-sm);
+  --ifm-pagination-nav-border-radius: var(--radius-12);
+  --ifm-card-border-radius: var(--radius-16);
+  --ifm-alert-border-radius: var(--radius-6);
   --ifm-code-border-radius: 6px;
 
   /* Sidebar caret — Phosphor CaretDown (regular, MIT). Dark-filled; Infima
    * inverts it via --ifm-menu-link-sublist-icon-filter in dark mode. */
-  --ifm-menu-link-sublist-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16px" height="16px" fill="rgba(0,0,0,0.5)"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>');
+  --ifm-menu-link-sublist-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16px" height="16px" fill="black"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>');
 
   /* Search magnifier — Phosphor MagnifyingGlass (regular, MIT). */
   --ifm-navbar-search-input-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16px" height="16px" fill="%23767676"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>');
-}
 
-html:root {
-  --doc-sidebar-width: 240px;
-}
+  --doc-sidebar-width: 272px;
 
-/* Per-mode Infima colors, all sourced from --app-* tokens. */
-[data-theme="dark"],
-[data-theme="light"] {
-  --ifm-color-primary: var(--app-link);
-  --ifm-link-color: var(--app-link);
-  --ifm-link-hover-color: var(--app-link-hover);
+  /* Semantic colors resolve against the active theme. */
+  --ifm-color-primary: var(--text-primary);
+  --ifm-color-primary-contrast-background: var(--background-sunken);
+  --ifm-color-primary-contrast-foreground: var(--text-primary);
+  --ifm-link-color: var(--text-primary);
+  --ifm-link-hover-color: var(--text-primary);
   --ifm-link-hover-decoration: none;
 
-  --ifm-background-color: var(--app-shell-bg);
-  --ifm-background-surface-color: var(--app-shell-bg);
-  --ifm-font-color-base: var(--app-text);
-  --ifm-heading-color: var(--app-text);
-  --ifm-color-content: var(--app-text);
-  --ifm-color-content-secondary: var(--app-text-subtle);
+  --ifm-background-color: var(--background-shell);
+  --ifm-background-surface-color: var(--background-shell);
+  --ifm-font-color-base: var(--text-primary);
+  --ifm-heading-color: var(--text-primary);
+  --ifm-color-content: var(--text-primary);
+  --ifm-color-content-secondary: var(--text-secondary);
 
-  --ifm-color-emphasis-100: var(--app-surface-default);
-  --ifm-color-emphasis-200: var(--app-surface-raised);
-  --ifm-color-emphasis-300: var(--app-border-default);
-  --ifm-color-emphasis-500: var(--app-border-strong);
-  --ifm-toc-border-color: var(--app-border-subtle);
-  --ifm-hr-background-color: var(--app-border-default);
-  --ifm-table-border-color: var(--app-border-default);
+  --ifm-color-emphasis-100: var(--background-sunken);
+  --ifm-color-emphasis-200: var(--background-sunken);
+  --ifm-color-emphasis-300: var(--stroke-default);
+  --ifm-color-emphasis-500: var(--stroke-strong);
+  --ifm-toc-border-color: var(--stroke-subtle);
+  --ifm-hr-background-color: var(--stroke-default);
+  --ifm-table-border-color: var(--stroke-default);
   --ifm-table-stripe-background: transparent;
-  --ifm-table-head-background: var(--app-surface-default);
+  --ifm-table-head-background: transparent;
 
-  --ifm-navbar-background-color: var(--app-shell-bg);
-  --ifm-navbar-link-color: var(--app-text-subtle);
-  --ifm-navbar-link-hover-color: var(--app-text);
+  --ifm-navbar-background-color: var(--background-default);
+  --ifm-navbar-link-color: var(--text-secondary);
+  --ifm-navbar-link-hover-color: var(--text-primary);
   --ifm-navbar-shadow: none;
-  --ifm-navbar-search-input-background-color: rgb(var(--theme-white-rgb) / 0.04);
-  --ifm-navbar-search-input-color: var(--app-text);
-  --ifm-navbar-search-input-placeholder-color: var(--app-text-subtlest);
+  --ifm-navbar-search-input-background-color: var(--background-sunken);
+  --ifm-navbar-search-input-color: var(--text-primary);
+  --ifm-navbar-search-input-placeholder-color: var(--text-tertiary);
 
-  --ifm-menu-color: var(--app-text-subtle);
-  --ifm-menu-color-active: var(--app-text);
-  --ifm-menu-color-background-hover: rgb(var(--theme-white-rgb) / 0.05);
-  --ifm-menu-color-background-active: var(--app-row-active-bg);
+  --ifm-menu-color: var(--text-secondary);
+  --ifm-menu-color-active: var(--text-primary);
+  --ifm-menu-color-background-hover: var(--background-sunken);
+  --ifm-menu-color-background-active: var(--background-sunken);
 
-  --ifm-toc-link-color: var(--app-text-subtle);
-  --ifm-footer-background-color: var(--app-shell-bg);
+  --ifm-toc-link-color: var(--text-secondary);
+  --ifm-footer-background-color: var(--background-shell);
 
-  --ifm-code-background: rgb(var(--theme-white-rgb) / 0.08);
-  --ifm-hover-overlay: rgb(var(--theme-white-rgb) / 0.05);
+  --ifm-code-background: var(--background-sunken);
+  --ifm-hover-overlay: var(--background-sunken);
   --ifm-global-shadow-lw: none;
-  --ifm-global-shadow-md: var(--app-popover-shadow);
-  --ifm-global-shadow-tl: var(--app-popover-shadow);
-  --docusaurus-highlighted-code-line-bg: rgb(var(--theme-white-rgb) / 0.08);
+  --ifm-global-shadow-md: none;
+  --ifm-global-shadow-tl: none;
+  --docusaurus-highlighted-code-line-bg: var(--stroke-default);
 }
-[data-theme="dark"] {
-  --ifm-menu-link-sublist-icon-filter: invert(100%) sepia(0%) saturate(0%)
-    brightness(140%);
-}
-
 html {
-  background-color: var(--app-shell-bg);
+  background-color: var(--background-shell);
 }
 body {
-  color: var(--app-text);
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-14);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 /* ==========================================================================
- * 2. Navbar — flush with the shell, like frnd-web's top chrome
+ * 2. Navbar — flat 48px bar: logo left, tabs centred, search and menus right
+ *    (columns come from src/theme/Navbar/Content)
  * ========================================================================== */
 .navbar {
-  border-bottom: none;
+  border-bottom: 1px solid var(--stroke-subtle);
   box-shadow: none;
+}
+@media (min-width: 997px) {
+  .navbar {
+    padding-left: 52px;
+  }
 }
 .navbar__brand {
   align-items: center;
-  margin-right: 16px;
+  margin-right: 0;
 }
 .navbar__logo {
   height: 20px;
-  margin-right: 8px;
+  margin-right: 10px;
   display: flex;
   align-items: center;
 }
@@ -150,319 +138,696 @@ body {
   width: auto;
   object-fit: contain;
 }
-/* Product name — PageHeader title scale (textSmMedium, -0.14px). */
 .navbar__title {
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  letter-spacing: -0.14px;
-  color: var(--app-text);
+  letter-spacing: var(--tracking-14);
+  color: var(--text-primary);
 }
-/* Nav links as 32px pills — SegmentedTabs / sidebar pill geometry. */
-.navbar__item.navbar__link {
+
+/* Tabs — full bar height; the underline is as wide as the label. */
+.navbar__tabs {
+  flex: none;
+  align-self: stretch;
+  gap: 16px;
+}
+.navbar__tabs .navbar__link {
+  display: inline-flex;
   align-items: center;
-  height: 32px;
-  padding: 0 12px;
-  margin: 0 2px;
-  border-radius: var(--frnd-radius-sm);
-  font-size: 13px;
+  align-self: stretch;
+  padding: 0;
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
+  color: var(--text-secondary);
+  transition: color var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out);
+}
+.navbar__tabs .navbar__link:hover {
+  color: var(--text-primary);
+}
+.navbar__tabs .navbar__link--active {
+  border-bottom-color: var(--stroke-focus);
+  color: var(--stroke-focus);
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.14px;
-  transition: background-color 150ms var(--frnd-ease-swift),
-    color 150ms var(--frnd-ease-swift);
+}
+.navbar__tabs .navbar__link:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-8);
+}
+@media (max-width: 996px) {
+  .navbar__tabs {
+    display: none;
+  }
+}
+
+/* Right-hand actions: search, llms.txt, theme toggle — 8px apart. */
+.navbar__items--right {
+  gap: 8px;
+}
+.navbar__items--right > .navbar__item {
+  padding: 0;
 }
 @media (min-width: 997px) {
-  .navbar__item.navbar__link {
+  .navbar__items--right .dropdown > .navbar__link {
     display: inline-flex;
   }
 }
-.navbar__item.navbar__link:hover {
-  background-color: rgb(var(--theme-white-rgb) / 0.05);
+.navbar__items--right .dropdown > .navbar__link {
+  height: 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 0 14px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
+  color: var(--text-secondary);
+  transition: background-color var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out);
 }
-.navbar__item.navbar__link--active {
-  background-color: var(--app-row-active-bg);
-  color: var(--app-text);
+/* Caret — Phosphor CaretDown in place of Infima's CSS triangle. */
+.navbar__items--right .dropdown > .navbar__link::after {
+  position: static;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 0;
+  transform: none;
+  background-color: currentColor;
+  mask: var(--ifm-menu-link-sublist-icon) center / 16px no-repeat;
+}
+.navbar__items--right .dropdown > .navbar__link:hover {
+  background-color: var(--background-sunken);
+  color: var(--text-primary);
+}
+.navbar .dropdown__menu {
+  min-width: 200px;
+  padding: 4px;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-12);
+  background-color: var(--background-floating);
+  box-shadow: var(--shadow-floating);
+}
+.navbar .dropdown__link {
+  margin-top: 0;
+  padding: 6px 8px;
+  border-radius: var(--radius-8);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
+  color: var(--text-secondary);
+}
+.navbar .dropdown__link:hover,
+.navbar .dropdown__link--active {
+  background-color: var(--background-sunken);
+  color: var(--text-primary);
 }
 
-/* Color-mode toggle — 32px icon button (Button `icon` small). */
+/* Color-mode toggle — 28px icon button, 16px glyph. */
 [class*="colorModeToggle"] button {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--frnd-radius-xs);
-  color: var(--app-icon-subtle);
-  transition: background-color 150ms var(--frnd-ease-swift);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  transition: background-color var(--motion-fast) var(--ease-out);
 }
 [class*="colorModeToggle"] button:hover {
-  background-color: rgb(var(--theme-white-rgb) / 0.08);
+  background-color: var(--background-sunken);
+  color: var(--text-primary);
 }
 [class*="colorModeToggle"] svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
-/* Search — v2 PageSearch: 34px pill, white/4 fill, white/8 hairline. */
+/* Search — 240x32 sunken pill, no shortcut hint. */
+.navbar__items--right [class*="navbarSearchContainer_"],
+.navbar__items--right .navbar__search {
+  margin: 0;
+  padding: 0;
+}
 .navbar__search-input {
-  height: 34px;
+  height: 32px;
   width: 240px;
   max-width: 100%;
-  padding: 0 64px 0 36px;
-  border: 1px solid rgb(var(--theme-white-rgb) / 0.08);
-  border-radius: var(--frnd-radius-full);
-  background-position: 14px center;
-  background-size: 15px 15px;
-  font-family: var(--frnd-font-body);
+  padding: 0 12px 0 32px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-position: 12px center;
+  background-size: 14px 14px;
+  font-family: var(--font-text);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
+}
+.navbar__search-input:focus-visible {
+  outline-offset: 2px;
+}
+
+/* Search dropdown — 420px floating panel, 52px rows. */
+.navbar__search [class*="dropdownMenu_"][class*="dropdownMenu_"] {
+  --search-local-modal-width: 420px;
+  --search-local-modal-width-sm: 340px;
+  --search-local-modal-background: var(--background-raised);
+  --search-local-modal-shadow: 0 0 0 1px var(--stroke-default),
+    0 2px 4px -2px rgb(11 11 15 / 0.12), 0 12px 28px -12px rgb(11 11 15 / 0.24);
+  --search-local-hit-background: transparent;
+  --search-local-hit-shadow: none;
+  --search-local-hit-color: var(--text-primary);
+  --search-local-muted-color: var(--text-tertiary);
+  --search-local-highlight-color: var(--background-sunken);
+  --search-local-hit-active-color: var(--text-primary);
+  --search-local-hit-height: 52px;
+  --search-local-spacing: 6px;
+  max-width: calc(100vw - 16px);
+  margin-top: 4px;
+  border-radius: var(--radius-12);
+}
+.navbar__search [class*="suggestion_"][class*="suggestion_"][class*="suggestion_"][class*="suggestion_"] {
+  gap: 10px;
+  margin-bottom: 0;
+  padding: 0 10px;
+  border-radius: var(--radius-8);
+}
+.navbar__search [class*="suggestion_"][class*="cursor_"] {
+  background-color: var(--background-sunken) !important;
+}
+.navbar__search [class*="hitTree_"] {
+  display: none;
+}
+/* One file glyph for every hit. */
+.navbar__search [class*="hitIcon_"] {
+  width: 16px;
+  height: 16px;
+  color: var(--text-tertiary);
+  background-color: currentColor;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><path d='M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z'/></svg>") center / contain no-repeat;
+}
+.navbar__search [class*="hitIcon_"] svg {
+  display: none;
+}
+.navbar__search [class*="hitWrapper_"] {
+  margin: 0;
+  font-weight: 400;
+}
+.navbar__search [class*="hitTitle_"] {
   font-size: 14px;
   line-height: 20px;
-  transition: border-color 200ms ease-out;
 }
-.navbar__search-input:hover {
-  border-color: rgb(var(--theme-white-rgb) / 0.12);
+.navbar__search [class*="hitPath_"] {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary) !important;
 }
-.navbar__search-input:focus {
-  outline: none;
-  border-color: rgb(var(--theme-white-rgb) / 0.2);
+/* Return key on the highlighted row. */
+.navbar__search [class*="hitAction_"] {
+  display: none;
 }
-[class*="searchHint_"] {
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
+.navbar__search [class*="cursor_"] [class*="hitAction_"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: none !important;
-  box-shadow: none !important;
-  border-radius: 6px;
-  background-color: rgb(var(--theme-white-rgb) / 0.06) !important;
-  color: var(--app-text-subtlest) !important;
-  font-family: var(--frnd-font-body);
-  font-size: 11px;
-  line-height: 1;
+  width: 22px;
+  height: 20px;
+  border-radius: var(--radius-6);
+  background: var(--background-default);
+  box-shadow: inset 0 0 0 1px var(--stroke-default),
+    inset 0 -1px 0 var(--stroke-strong);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.navbar__search [class*="cursor_"] [class*="hitAction_"]::before {
+  content: "↵";
+}
+.navbar__search [class*="hitAction_"] svg {
+  display: none;
+}
+.navbar__search [class*="hitFooter_"] {
+  margin-top: 6px;
+  border-top: 1px solid var(--stroke-subtle);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+}
+.navbar__search [class*="hitFooter_"] a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 4px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.navbar__search [class*="hitFooter_"] a::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><path d='M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z'/></svg>") center / contain no-repeat;
+}
+.navbar__search [class*="noResults_"] {
+  padding: 16px 0;
+  color: var(--text-secondary);
+}
+.navbar__search [class*="noResultsIcon_"] {
+  width: 76px;
+  height: 81px;
+  margin: 0 auto 8px;
+  background: url("/img/frnd-face-help-sad.svg") center / contain no-repeat;
+}
+.navbar__search [class*="noResultsIcon_"] svg {
+  display: none;
 }
 
-/* Search dropdown — frndos popover surface + SidebarMenuItem rows. */
-.navbar__search [class*="dropdownMenu_"] {
-  --search-local-modal-background: var(--app-popover-bg);
-  --search-local-modal-shadow: var(--app-popover-shadow);
-  --search-local-hit-background: transparent;
-  --search-local-hit-shadow: none;
-  --search-local-hit-color: var(--app-text);
-  --search-local-muted-color: var(--app-text-subtlest);
-  --search-local-highlight-color: var(--app-text);
-  --search-local-hit-active-color: var(--app-text);
-  --search-local-hit-height: 48px;
-  --search-local-spacing: 8px;
-  border: 1px solid var(--app-border-default);
-  border-radius: var(--frnd-radius-sm);
-}
-.navbar__search [class*="suggestion_"] {
-  border-radius: var(--frnd-radius-sm);
-  transition: background-color 150ms var(--frnd-ease-swift);
-}
-.navbar__search [class*="suggestion_"][class*="cursor_"] {
-  background-color: var(--app-row-active-bg) !important;
-}
-.navbar__search [class*="suggestion_"] mark {
+/* Matches: ink and heavier, never filled or blue — dropdown, /search results,
+ * and the target page (mark.js). */
+mark,
+.navbar__search [class*="suggestion_"] mark,
+.navbar__search [class*="suggestion_"][class*="cursor_"] mark {
+  padding: 0;
+  background: none;
   font-weight: 600;
-  text-decoration: none !important;
+  color: var(--text-primary);
+  text-decoration: none;
 }
 
-/* Mobile sidebar drawer (navbar toggle) */
+/* /search page — no card: a centred 720px column. */
+[class*="plugin-@easyops-cn"] .main-wrapper > .container {
+  width: 100%;
+  max-width: 752px;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 16px 16px 48px;
+}
+@media (min-width: 997px) {
+  [class*="plugin-@easyops-cn"] .main-wrapper > .container {
+    padding-top: 32px;
+  }
+}
+[class*="plugin-@easyops-cn"] .main-wrapper h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: var(--tracking-24);
+}
+[class*="plugin-@easyops-cn"] .main-wrapper .row {
+  margin: 16px 0 20px;
+}
+[class*="plugin-@easyops-cn"] .main-wrapper .row > .col {
+  padding: 0;
+}
+.main-wrapper [class*="searchQueryInput_"],
+.main-wrapper [class*="searchContextInput_"] {
+  display: block;
+  height: 40px;
+  margin: 0;
+  padding: 0 12px 0 44px;
+  border: 0;
+  border-radius: var(--radius-16);
+  background: var(--background-sunken) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%235B6070'><path d='M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z'/></svg>") 12px center / 20px no-repeat;
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .main-wrapper [class*="searchQueryInput_"] {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23B4B4B4'><path d='M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z'/></svg>");
+}
+.main-wrapper [class*="searchQueryInput_"]::placeholder {
+  color: var(--text-tertiary);
+}
+[class*="plugin-@easyops-cn"] .main-wrapper > .container > p {
+  margin: 0 0 4px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+/* Empty state: the plugin renders the message, then an empty section. */
+[class*="plugin-@easyops-cn"] .main-wrapper > .container > p:has(+ section:empty) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: center;
+  color: var(--text-primary);
+}
+[class*="plugin-@easyops-cn"] .main-wrapper > .container > p:has(+ section:empty)::before {
+  content: "";
+  width: 101px;
+  height: 108px;
+  margin-bottom: 16px;
+  background: url("/img/frnd-face-help-sad.svg") center / contain no-repeat;
+}
+[class*="plugin-@easyops-cn"] .main-wrapper > .container > p:has(+ section:empty)::after {
+  content: "Try another word, or browse the Guides.";
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--text-secondary);
+}
+.main-wrapper [class*="searchResultItem_"] {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--stroke-subtle);
+  overflow-wrap: anywhere;
+}
+.main-wrapper [class*="searchResultItem_"] > h2 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: var(--tracking-16);
+}
+.main-wrapper [class*="searchResultItem_"] > h2 a {
+  color: var(--text-primary);
+}
+.main-wrapper [class*="searchResultItemPath_"] {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
+  color: var(--text-secondary);
+}
+.main-wrapper [class*="searchResultItemSummary_"] {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 22px;
+  color: var(--text-secondary);
+}
+
+/* Mobile sidebar drawer (navbar toggle) — 312px: header, links, Guides tree. */
 .navbar-sidebar {
-  background-color: var(--app-shell-bg);
+  width: min(100vw, 312px);
+  background-color: var(--background-shell);
+  box-shadow: 0 12px 28px -12px rgb(11 11 15 / 0.4);
+  transition-timing-function: var(--ease-out);
+}
+.navbar-sidebar__brand {
+  gap: 8px;
+  height: 48px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--stroke-subtle);
+  box-shadow: none;
+}
+.navbar-sidebar__brand .navbar__brand {
+  flex: 1;
+}
+/* !important beats the margin-right--md utility on the toggle. */
+.navbar-sidebar__brand [class*="toggle_"] {
+  margin: 0 !important;
+}
+.navbar-sidebar__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+}
+.navbar-sidebar__close svg {
+  width: 16px;
+  height: 16px;
+}
+.navbar-sidebar__items .menu {
+  padding: 12px 8px;
+}
+.navbar-sidebar__items .navbar-sidebar__item:first-child {
+  padding: 8px;
+  border-bottom: 1px solid var(--stroke-subtle);
+}
+.navbar-sidebar__item:first-child .menu__list-item {
+  margin: 0;
+}
+.navbar-sidebar__item:first-child .menu__link::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 1px 12px 0 0;
+  vertical-align: top;
+  background-color: currentColor;
+  mask: var(--hc-nav-icon, url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><path d='M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z'/></svg>")) center / contain no-repeat;
+}
+.navbar-sidebar__item:first-child .menu__link[href="/blog"] {
+  --hc-nav-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><path d='M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z'/></svg>");
+}
+.navbar-sidebar__item:first-child .menu__link--sublist {
+  --hc-nav-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><path d='M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z'/></svg>");
+}
+.navbar-sidebar__item:first-child .menu__link--sublist::after {
+  content: none;
+}
+.navbar-sidebar__item:first-child .menu__link--active {
+  background: var(--background-default);
+  box-shadow: 0 0 0 1px var(--stroke-subtle), 0 1px 2px rgb(28 40 66 / 0.08);
+  color: var(--text-primary);
+}
+.navbar-sidebar__item:first-child .menu__list .menu__list .menu__link {
+  padding-left: 40px;
+}
+.navbar-sidebar__item:first-child .menu__list .menu__list .menu__link::before {
+  content: none;
+}
+.navbar-sidebar__back {
+  display: none;
+}
+.navbar-sidebar__backdrop {
+  background-color: var(--background-overlay);
+  transition-timing-function: var(--ease-out);
+}
+[data-theme="light"] .navbar-sidebar__backdrop {
+  background-color: rgb(11 11 15 / 0.4);
 }
 
 /* ==========================================================================
- * 3. Shell — sidebar on the frame, content in an elevated card
- *    (frnd-web SidebarShell, sidebar-open state)
+ * 3. Shell — flat Guides surface beside the sidebar
  * ========================================================================== */
 .main-wrapper {
-  background-color: var(--app-shell-bg);
+  background-color: var(--background-default);
 }
 
 @media (min-width: 997px) {
-  /* Docs pages: card sits right of the sidebar with an 8px gutter. */
-  [class*="docRoot_"] {
-    padding: 0 var(--frnd-shell-gutter) var(--frnd-shell-gutter) 0;
-  }
   .theme-doc-sidebar-container {
-    border-right: none !important;
-    background-color: var(--app-shell-bg);
+    border-right: 1px solid var(--stroke-subtle) !important;
+    background-color: var(--background-shell);
   }
   [class*="docMainContainer_"] {
-    background-color: var(--app-card-bg);
-    border-radius: var(--frnd-shell-radius);
-    box-shadow: var(--app-card-shadow);
-    min-height: calc(100vh - var(--ifm-navbar-height) - var(--frnd-shell-gutter));
-  }
-
-  /* Blog + search + plain pages: whole content row inside the card. */
-  .blog-wrapper .main-wrapper,
-  .plugin-pages .main-wrapper,
-  [class*="plugin-@easyops-cn"] .main-wrapper {
-    padding: 0 var(--frnd-shell-gutter) var(--frnd-shell-gutter);
-  }
-  .blog-wrapper .main-wrapper > .container,
-  .plugin-pages .main-wrapper > .container,
-  [class*="plugin-@easyops-cn"] .main-wrapper > .container {
-    max-width: none;
-    margin: 0 !important;
-    padding: 40px 48px;
-    background-color: var(--app-card-bg);
-    border-radius: var(--frnd-shell-radius);
-    box-shadow: var(--app-card-shadow);
-    min-height: calc(100vh - var(--ifm-navbar-height) - var(--frnd-shell-gutter));
+    background-color: var(--background-default);
+    min-width: 0;
   }
 }
 
-/* Content column padding inside the card — frnd-web page inset. */
+/* Article (720) and TOC (200), 48px apart, centred as one group. */
 [class*="docMainContainer_"] > .container {
-  padding-top: 32px !important;
-  padding-bottom: 48px !important;
+  max-width: none;
+  padding: 16px 16px 48px !important;
+}
+[class*="docMainContainer_"] [class*="docItemCol_"] {
+  min-width: 0;
 }
 @media (min-width: 997px) {
   [class*="docMainContainer_"] > .container {
-    padding-left: 48px;
-    padding-right: 48px;
+    padding: 32px 40px 48px !important;
+  }
+  [class*="docMainContainer_"] > .container > .row {
+    flex-wrap: nowrap;
+    justify-content: center;
+    column-gap: 48px;
+    margin: 0;
+  }
+  [class*="docMainContainer_"] [class*="docItemCol_"] {
+    flex: 0 1 720px;
+    max-width: 720px !important;
+    padding: 0;
+  }
+  [class*="docItemCol_"] + .col--3 {
+    flex: 0 0 200px;
+    max-width: 200px;
+    padding: 0;
+  }
+  [class*="generatedIndexPage_"] {
+    max-width: 968px;
+    margin: 0 auto;
+  }
+  [class*="generatedIndexPage_"] > * {
+    max-width: 720px;
   }
 }
 
 /* ==========================================================================
- * 4. Sidebar — SidebarSection + SidebarMenuItem
+ * 4. Sidebar — 32px rows, 2px apart, one line each
  * ========================================================================== */
-.theme-doc-sidebar-menu {
-  font-weight: 400;
-}
 @media (min-width: 997px) {
-  /* Section padding p-2 (8px all round). */
+  /* !important: the theme module pads the scrolling menu with !important. */
   .theme-doc-sidebar-container .menu.thin-scrollbar {
-    padding: 8px !important;
+    padding: 12px 9px 12px 8px !important;
+    scrollbar-gutter: auto;
   }
 }
 .menu {
-  font-weight: 400;
-}
-.menu__list-item:not(:first-child) {
-  margin-top: 0;
-}
-.menu__list .menu__list {
-  margin-top: 0;
-  /* Nested label lands under parent label (pl-10 minus row's own px-2). */
-  padding-left: 12px;
-}
-
-.menu__link,
-.menu__caret {
-  border-radius: var(--frnd-radius-sm);
-  transition: background-color 150ms var(--frnd-ease-swift),
-    color 150ms var(--frnd-ease-swift);
-}
-.menu__link {
-  min-height: 32px;
-  font-size: 13px;
-  line-height: 1.4;
-  letter-spacing: -0.14px;
-  color: var(--app-text-subtle);
-}
-.menu__link:hover {
-  color: var(--app-text);
-}
-.menu__link:active {
-  transform: scale(0.99);
-}
-.menu__link--active,
-.menu__link--active:hover {
-  color: var(--app-text);
   font-weight: 500;
 }
-/* Category header row whose child is active: "open" — white label, no fill
- * (SidebarMenuItem parentActive). */
-.menu__link--sublist.menu__link--active {
-  background: none;
+.menu__list-item:not(:first-child),
+.menu__list .menu__list {
+  margin-top: 2px;
 }
-.menu__list-item-collapsible {
-  border-radius: var(--frnd-radius-sm);
+.menu__list .menu__list {
+  padding-left: 0;
 }
-.menu__list-item-collapsible--active {
-  background: none;
+
+.menu__link {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 32px;
+  padding: 7px 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-radius: var(--radius-12);
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
+  color: var(--text-secondary);
+  transition: background-color var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out);
 }
+.menu__list .menu__list .menu__link {
+  padding-left: 48px;
+}
+.menu__link:hover,
+.menu__list-item-collapsible .menu__link:hover {
+  background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+  color: var(--text-primary);
+}
+/* A category that only holds the current page keeps the idle look. */
+.menu__link--active:not([aria-current="page"]) {
+  color: var(--text-secondary);
+}
+.menu__link[aria-current="page"],
+.menu__list-item-collapsible .menu__link[aria-current="page"] {
+  background: var(--background-default);
+  box-shadow: 0 0 0 1px var(--stroke-subtle), 0 1px 2px rgb(28 40 66 / 0.08);
+  color: var(--text-primary);
+}
+.menu__list-item-collapsible,
+.menu__list-item-collapsible--active,
 .menu__list-item-collapsible:hover {
-  background: rgb(var(--theme-white-rgb) / 0.05);
+  position: relative;
+  background: none;
 }
-/* Caret: 12px, subtle, rotates — SidebarSection header caret. */
+
+/* Caret: 12px at the right edge, right when closed and down when open. */
+.menu__list-item-collapsible > .menu__link {
+  padding-right: 28px;
+}
 .menu__caret {
-  padding: 0 8px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  justify-content: flex-end;
+  width: 32px;
+  height: 32px;
+  padding: 0 12px 0 0;
+  border-radius: var(--radius-12);
 }
 .menu__caret:before,
 .menu__link--sublist-caret:after {
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
-  background-size: 12px 12px;
-  background-position: center;
-  opacity: 0.6;
-  transition: transform 200ms var(--frnd-ease-swift);
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+  background: var(--text-tertiary);
+  mask: var(--ifm-menu-link-sublist-icon) center / 12px no-repeat;
+  filter: none;
+  transition: transform var(--motion-fast) var(--ease-out);
 }
 .menu__caret:hover {
   background: none;
 }
-.menu__list-item--collapsed .menu__link--sublist:after,
-.menu__list-item--collapsed .menu__caret:before {
-  transform: rotateZ(0deg);
-}
 .menu__caret:before,
 .menu__link--sublist-caret:after {
-  transform: rotate(180deg);
+  transform: rotate(0deg);
+}
+.menu__list-item--collapsed .menu__link--sublist:after,
+.menu__list-item--collapsed .menu__caret:before {
+  transform: rotate(-90deg);
 }
 
 /* Sidebar collapse button at the bottom */
 .theme-doc-sidebar-container button[class*="collapseSidebarButton"] {
   background-color: transparent;
-  border-top: 1px solid var(--app-border-subtle);
+  border-top: 1px solid var(--stroke-subtle);
 }
 
 /* ==========================================================================
- * 5. Breadcrumbs — quiet, text-only (PageHeader chrome)
+ * 5. Breadcrumbs — plain text: house, then "/" between levels
  * ========================================================================== */
-.theme-doc-breadcrumbs {
+nav.theme-doc-breadcrumbs {
   margin-bottom: 16px;
 }
+.theme-doc-breadcrumbs .breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+.breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
 .breadcrumbs__item:not(:last-child):after {
-  opacity: 0.4;
-  margin: 0 2px;
+  content: "/";
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  filter: none;
+  opacity: 1;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-secondary);
 }
 .breadcrumbs__link {
-  padding: 4px 8px;
-  border-radius: var(--frnd-radius-xs);
+  padding: 0;
+  border-radius: var(--radius-4);
   font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  color: var(--app-text-subtle);
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
+  color: var(--text-secondary);
   background: none !important;
-  transition: background-color 150ms var(--frnd-ease-swift),
-    color 150ms var(--frnd-ease-swift);
 }
 a.breadcrumbs__link:hover {
-  color: var(--app-text);
-  background-color: rgb(var(--theme-white-rgb) / 0.05) !important;
+  color: var(--text-primary);
 }
 .breadcrumbs__item--active .breadcrumbs__link {
-  color: var(--app-text);
+  color: var(--text-primary);
 }
-.breadcrumbs__item:first-child .breadcrumbs__link {
-  padding: 4px 6px;
-}
-[class*="breadcrumbHomeIcon_"] {
+.theme-doc-breadcrumbs [class*="breadcrumbHomeIcon_"] {
+  display: block;
   width: 14px;
   height: 14px;
   top: 0;
-  vertical-align: -2px;
 }
 
 /* ==========================================================================
- * 6. Article typography — docs-tuned app scale
- *    H1 30/38 (displaySm) · H2 20/30 (textXlMedium) · H3 16/24 (textMdMedium)
- *    Body 15/24 — frnd-web MarkdownRenderer (.bubble-chat p / li)
+ * 6. Article typography — v3 scale (12/18 13/18 14/20 16/24 18/28 20/30 24/32)
+ *    H1 24/32 · H2 20/30 · H3 16/24 · body 14/22 (v3 multi-line body)
  * ========================================================================== */
 .markdown {
   --ifm-h1-vertical-rhythm-top: 0;
@@ -471,10 +836,10 @@ a.breadcrumbs__link:hover {
   --ifm-heading-vertical-rhythm-top: 0;
   --ifm-h1-vertical-rhythm-bottom: 0;
   --ifm-heading-vertical-rhythm-bottom: 0;
-  font-size: 15px;
-  line-height: 24px;
-  letter-spacing: 0.012em;
-  color: var(--app-text);
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: var(--tracking-14);
+  color: var(--text-primary);
 }
 h1,
 h2,
@@ -482,18 +847,18 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--frnd-font-display);
-  color: var(--app-text);
+  font-family: var(--font-text);
+  color: var(--text-primary);
 }
 .markdown h1,
 .markdown h1:first-child,
 header > h1,
 [class*="generatedIndexPage_"] h1 {
-  --ifm-h1-font-size: 30px;
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 38px;
-  letter-spacing: -0.02em;
+  --ifm-h1-font-size: 24px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: var(--tracking-24);
   margin: 0 0 12px;
 }
 .markdown > h2 {
@@ -501,16 +866,16 @@ header > h1,
   font-size: 20px;
   font-weight: 500;
   line-height: 30px;
-  letter-spacing: -0.01em;
-  margin: 40px 0 12px;
+  letter-spacing: var(--tracking-20);
+  margin: 32px 0 12px;
 }
 .markdown > h3 {
   --ifm-h3-font-size: 16px;
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
-  letter-spacing: -0.01em;
-  margin: 28px 0 8px;
+  letter-spacing: var(--tracking-16);
+  margin: 24px 0 8px;
 }
 .markdown > h4,
 .markdown > h5,
@@ -518,32 +883,31 @@ header > h1,
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  letter-spacing: 0;
+  letter-spacing: var(--tracking-14);
   margin: 24px 0 8px;
 }
-/* First paragraph after the H1 reads as the page description
- * (PageHeading: description takes the secondary text token). */
+/* First paragraph after the H1 reads as the page description. */
 .markdown > header + p,
 .markdown > h1 + p,
+.markdown > h1 + .theme-doc-toc-mobile + p,
 [class*="generatedIndexPage_"] header > p {
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--app-text-subtle);
+  color: var(--text-secondary);
 }
 .markdown > p,
 .markdown > ul,
 .markdown > ol,
 .markdown > pre,
-.markdown > table,
-.markdown > blockquote,
 .markdown > .theme-admonition,
 .markdown > div[class*="codeBlockContainer"] {
   margin-top: 0;
   margin-bottom: 16px;
 }
+.markdown > p {
+  margin-bottom: 12px;
+}
 .markdown strong {
-  font-weight: 600;
-  color: var(--app-text);
+  font-weight: 500;
+  color: inherit;
 }
 .markdown ul,
 .markdown ol {
@@ -557,25 +921,31 @@ header > h1,
   margin-top: 6px;
 }
 .markdown li::marker {
-  color: var(--app-text-subtlest);
+  color: var(--text-tertiary);
 }
 
-/* Links in prose — accent + soft underline on hover */
+/* Links in prose — ink, underlined */
 .markdown a {
-  color: var(--app-link);
-  text-decoration: none;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--stroke-strong);
   text-underline-offset: 3px;
-  transition: color 150ms var(--frnd-ease-swift);
+  transition: text-decoration-color var(--motion-fast) var(--ease-out);
 }
 .markdown a:hover {
-  color: var(--app-link-hover);
-  text-decoration: underline;
-  text-decoration-color: rgb(var(--theme-white-rgb) / 0.3);
+  color: var(--text-primary);
+  text-decoration-color: var(--text-primary);
+}
+
+/* Dates and times in columns or changing in place */
+time {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Heading anchor hash */
 .hash-link {
-  color: var(--app-text-subtlest);
+  color: var(--text-tertiary);
 }
 
 /* Horizontal rule — one hairline */
@@ -583,76 +953,107 @@ header > h1,
   height: 1px;
   border: 0;
   margin: 32px 0;
-  background-color: var(--app-border-default);
+  background-color: var(--stroke-default);
 }
 
-/* Blockquote */
-/* MarkdownRenderer blockquote: rounded-2xl bg-white/5 px-4 py-3 — a filled
- * block, no left rule. */
+/* Blockquote — sunken block, no left rule */
 .markdown blockquote {
+  margin: 16px 0;
   padding: 12px 16px;
   border: none;
-  border-radius: var(--frnd-radius-md);
-  background-color: rgb(var(--theme-white-rgb) / 0.05);
-  color: var(--app-text);
+  border-radius: var(--radius-16);
+  background-color: var(--background-sunken);
+  color: var(--text-primary);
 }
 .markdown blockquote > :last-child {
   margin-bottom: 0;
 }
 
-/* Images — rounded like frnd-web cards */
+/* Images */
 .markdown img {
-  border-radius: var(--frnd-radius-sm);
+  border-radius: var(--radius-8);
 }
 
-/* Tables — frnd-web data table: header on surface, row hairlines */
+/* Tables — no frame, no header fill, one hairline per row */
 .markdown table {
   display: table;
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--app-border-default);
-  border-radius: var(--frnd-radius-sm);
-  overflow: hidden;
+  margin: 8px 0 16px;
+  border: 0;
+  border-collapse: collapse;
   font-size: 14px;
   line-height: 20px;
+  font-variant-numeric: tabular-nums;
 }
+.markdown table tr,
 .markdown table thead tr {
-  border-bottom: none;
+  border: 0;
+  background-color: transparent;
 }
 .markdown table th,
 .markdown table td {
-  padding: 10px 14px;
-  border: none;
-  border-bottom: 1px solid var(--app-border-default);
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--stroke-subtle);
   text-align: left;
   vertical-align: top;
 }
 .markdown table th {
-  background-color: rgb(var(--theme-white-rgb) / 0.05);
+  padding: 8px 12px;
+  border-bottom-color: var(--stroke-default);
   font-size: 12px;
   font-weight: 500;
-  line-height: 18px;
-  color: var(--app-text-subtle);
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
+  color: var(--text-secondary);
 }
-.markdown table tr {
-  background-color: transparent;
-  border-top: none;
+.markdown table td:first-child {
+  font-weight: 500;
 }
-.markdown table tbody tr:last-child td {
-  border-bottom: none;
+/* Only short labels stay on one line (MDXComponents sets the class), so a long
+ * first cell can never push the page sideways. */
+.markdown table td.hc-table-label:first-child {
+  white-space: nowrap;
 }
-.markdown table tbody tr:hover td {
-  background-color: rgb(var(--theme-white-rgb) / 0.02);
+.markdown kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: var(--radius-6);
+  background: var(--background-default);
+  box-shadow: inset 0 0 0 1px var(--stroke-default),
+    inset 0 -1px 0 var(--stroke-strong);
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-secondary);
 }
 
 /* Details / collapsible */
 .markdown details {
-  --ifm-alert-background-color: rgb(var(--theme-white-rgb) / 0.03);
-  --ifm-alert-border-color: var(--app-border-default);
-  border: 1px solid var(--app-border-default);
-  border-radius: var(--frnd-radius-sm);
+  --ifm-alert-background-color: var(--background-default);
+  --ifm-alert-border-color: var(--stroke-default);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-12);
   box-shadow: none;
+}
+
+/* Tabs */
+.tabs {
+  font-weight: 500;
+}
+.tabs__item {
+  border-radius: var(--radius-8) var(--radius-8) 0 0;
+  transition: background-color var(--motion-fast) var(--ease-out);
+}
+.tabs__item--active {
+  border-bottom-color: var(--text-primary);
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -661,110 +1062,118 @@ header > h1,
 .table-of-contents {
   font-size: 12px;
   line-height: 18px;
+  letter-spacing: var(--tracking-12);
+  padding: 0 0 0 16px;
+  border-left: 1px solid var(--stroke-subtle);
+}
+.table-of-contents ul {
   padding-left: 12px;
-  border-left: 1px solid var(--app-border-subtle);
-  /* rail separator in SidebarShell: bg-white/[0.05] */
 }
 .table-of-contents li {
-  margin: 6px 0;
+  margin: 10px 0 0;
+}
+.table-of-contents > li:first-child {
+  margin-top: 0;
 }
 .table-of-contents__link {
-  color: var(--app-text-subtlest);
-  transition: color 150ms var(--frnd-ease-swift);
+  color: var(--text-secondary);
+  transition: color var(--motion-fast) var(--ease-out);
 }
 .table-of-contents__link:hover,
 .table-of-contents__link--active {
-  color: var(--app-text);
+  color: var(--text-primary);
 }
 .table-of-contents__link--active {
   font-weight: 500;
 }
 .theme-doc-toc-desktop {
   top: calc(var(--ifm-navbar-height) + 32px);
+  max-height: calc(100vh - var(--ifm-navbar-height) - 32px);
 }
 
 /* ==========================================================================
  * 8. Code
  * ========================================================================== */
-/* Inline — .bubble-chat inline-code: rounded-md, px-1.5 py-0.5, mono 0.875em */
 :not(pre) > code {
   padding: 2px 6px;
   border: none;
-  border-radius: 6px;
-  background-color: rgb(var(--theme-white-rgb) / 0.08);
-  color: var(--app-code-inline);
-  font-family: var(--frnd-font-mono);
+  border-radius: var(--radius-6);
+  background-color: var(--background-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-code);
   font-size: 0.875em;
   word-break: break-word;
   vertical-align: baseline;
 }
-/* Block — .bubble-chat code-block: white/5 film, border none */
 div[class*="codeBlockContainer"] {
-  border: none;
-  border-radius: var(--frnd-radius-sm);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-12);
   box-shadow: none;
 }
 pre,
 .prism-code,
 div[class*="codeBlockContainer"] {
-  background-color: rgb(var(--theme-white-rgb) / 0.05) !important;
+  background-color: var(--background-sunken) !important;
 }
 pre,
 .prism-code {
-  font-family: var(--frnd-font-mono);
+  font-family: var(--font-code);
   font-size: 13px;
   line-height: 20px;
+  letter-spacing: 0;
 }
 
-/* Prism tune → palet frnd (dark) */
-[data-theme="dark"] .token.comment,
-[data-theme="dark"] .token.prolog,
-[data-theme="dark"] .token.doctype,
-[data-theme="dark"] .token.cdata {
-  color: var(--frnd-on-surface-dim);
+/* Prism tokens follow the v3 tokens in both themes (Prism sets inline colors). */
+.token.plain {
+  color: var(--text-primary) !important;
 }
-[data-theme="dark"] .token.keyword,
-[data-theme="dark"] .token.tag,
-[data-theme="dark"] .token.operator {
-  color: var(--frnd-primary-hover);
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--text-tertiary) !important;
 }
-[data-theme="dark"] .token.string,
-[data-theme="dark"] .token.char,
-[data-theme="dark"] .token.attr-value,
-[data-theme="dark"] .token.inserted {
-  color: var(--frnd-positive);
+.token.keyword,
+.token.tag,
+.token.operator,
+.token.function,
+.token.class-name {
+  color: var(--text-primary) !important;
 }
-[data-theme="dark"] .token.function,
-[data-theme="dark"] .token.class-name {
-  color: var(--frnd-tertiary-soft);
+.token.string,
+.token.char,
+.token.attr-value,
+.token.inserted {
+  color: var(--text-positive) !important;
 }
-[data-theme="dark"] .token.number,
-[data-theme="dark"] .token.boolean,
-[data-theme="dark"] .token.constant {
-  color: var(--frnd-warning);
+.token.deleted {
+  color: var(--text-negative) !important;
+}
+.token.number,
+.token.boolean,
+.token.constant {
+  color: var(--text-warning) !important;
 }
 
 /* ==========================================================================
- * 9. Admonitions — AlertBanner "calm" family: tinted film + inset ring,
- *    13px medium title, 14px body
+ * 9. Admonitions — neutral ring, status tint from the Library status tokens
  * ========================================================================== */
 .theme-admonition {
   border: none;
-  border-radius: var(--frnd-radius-sm);
+  border-radius: var(--radius-12);
   padding: 12px 16px;
-  /* AlertBanner calm: ring-1 ring-inset ring-white/10. Tint carries the
-   * semantic; the ring stays neutral like the app. */
-  box-shadow: inset 0 0 0 1px var(--app-border-default);
+  box-shadow: inset 0 0 0 1px var(--stroke-default);
   font-size: 14px;
   line-height: 20px;
-  color: var(--app-text);
+  letter-spacing: var(--tracking-14);
+  color: var(--text-primary);
 }
 .theme-admonition [class*="admonitionHeading_"] {
   margin-bottom: 4px;
   font-size: 13px;
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.13px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
   text-transform: none;
 }
 .theme-admonition [class*="admonitionIcon_"] svg {
@@ -774,76 +1183,65 @@ pre,
 .theme-admonition [class*="admonitionContent_"] p:last-child {
   margin-bottom: 0;
 }
-.alert--secondary {
-  --ifm-alert-background-color: rgb(var(--theme-white-rgb) / 0.04);
-  --ifm-alert-foreground-color: var(--app-text);
-}
+.alert--secondary,
 .alert--info {
-  --ifm-alert-background-color: rgb(58 127 247 / 0.1);
-  --ifm-alert-foreground-color: var(--app-text);
+  --ifm-alert-background-color: var(--background-sunken);
+  --ifm-alert-foreground-color: var(--text-primary);
 }
 .alert--success {
-  --ifm-alert-background-color: rgb(14 187 139 / 0.1);
-  --ifm-alert-foreground-color: var(--app-text);
+  --ifm-alert-background-color: var(--background-positive-subtle);
+  --ifm-alert-foreground-color: var(--text-primary);
 }
 .alert--warning {
-  --ifm-alert-background-color: rgb(251 205 40 / 0.1);
-  --ifm-alert-foreground-color: var(--app-text);
+  --ifm-alert-background-color: var(--background-warning-subtle);
+  --ifm-alert-foreground-color: var(--text-primary);
 }
 .alert--danger {
-  --ifm-alert-background-color: rgb(231 65 54 / 0.1);
-  --ifm-alert-foreground-color: var(--app-text);
+  --ifm-alert-background-color: var(--background-negative-subtle);
+  --ifm-alert-foreground-color: var(--text-primary);
 }
-.alert--info [class*="admonitionIcon_"] svg { fill: #4e9ef8; }
-.alert--success [class*="admonitionIcon_"] svg { fill: var(--frnd-positive); }
-.alert--warning [class*="admonitionIcon_"] svg { fill: #e0a800; }
-.alert--danger [class*="admonitionIcon_"] svg { fill: var(--frnd-negative); }
+.alert--secondary [class*="admonitionIcon_"] svg,
+.alert--info [class*="admonitionIcon_"] svg {
+  fill: var(--text-secondary);
+}
+.alert--success [class*="admonitionIcon_"] svg { fill: var(--text-positive); }
+.alert--warning [class*="admonitionIcon_"] svg { fill: var(--text-warning); }
+.alert--danger [class*="admonitionIcon_"] svg { fill: var(--text-negative); }
 
 /* ==========================================================================
- * 10. Cards (category index) — in-page content card: white film + hairline
+ * 10. Cards (category index) — default surface + hairline, no shadow
  * ========================================================================== */
 .card,
 [class*="cardContainer_"] {
-  background-color: rgb(var(--theme-white-rgb) / 0.03);
-  border: 1px solid var(--app-border-default);
-  border-radius: var(--frnd-radius-md);
+  background-color: var(--background-default);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-12);
   box-shadow: none;
-  transition: background-color 150ms var(--frnd-ease-swift),
-    border-color 150ms var(--frnd-ease-swift);
+  transition: border-color var(--motion-fast) var(--ease-out);
 }
 [class*="cardContainer_"].padding--lg {
   padding: 16px !important;
 }
 /* `.card` prefix: beats the theme module's `.cardContainer_x:hover`
- * (border-color: primary), which loads after this file. */
+ * (border-color: primary, shadow), which loads after this file. */
 .card[class*="cardContainer_"]:hover {
-  background-color: rgb(var(--theme-white-rgb) / 0.06);
-  border-color: var(--app-border-strong);
-  box-shadow: var(--app-card-elevation);
-}
-/* Daylight: white card + ink hairline + barely-there lift (theme-light.css
- * "Elevated cards"). Hover keeps white and only firms the edge. */
-[data-theme="light"] .card,
-[data-theme="light"] [class*="cardContainer_"],
-[data-theme="light"] .pagination-nav__link {
-  background-color: #ffffff;
-  box-shadow: var(--app-card-elevation);
-}
-[data-theme="light"] .card[class*="cardContainer_"]:hover,
-[data-theme="light"] .pagination-nav__link:hover {
-  background-color: #ffffff;
+  background-color: var(--background-default);
+  border-color: var(--stroke-strong);
+  box-shadow: none;
 }
 .card [class*="cardTitle_"] {
   margin-bottom: 4px;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: var(--app-text);
+  letter-spacing: var(--tracking-14);
+  color: var(--text-primary);
 }
 .card [class*="cardDescription_"] {
   font-size: 12px;
   line-height: 18px;
-  color: var(--app-text-subtle);
+  letter-spacing: var(--tracking-12);
+  color: var(--text-secondary);
 }
 /* Grid gap 12px instead of Infima's margin-bottom--lg (2rem). */
 [class*="generatedIndexPage_"] section.row {
@@ -855,114 +1253,192 @@ pre,
 }
 
 /* ==========================================================================
- * 11. Buttons — v2 Button: pill, 40px medium, 14px medium label
+ * 11. Buttons — v3 pill; secondary (sunken + hairline) is the one in use
  * ========================================================================== */
 .button {
-  height: 40px;
+  height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 24px;
-  border-radius: 32px;
-  font-size: 14px;
+  padding: 0 16px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.4;
-  transition: background-color 150ms var(--frnd-ease-swift),
-    transform 150ms var(--frnd-ease-swift);
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
+  transition: background-color var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out);
 }
 .button:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 .button--primary {
-  --ifm-button-background-color: rgb(var(--theme-white-rgb));
-  --ifm-button-border-color: rgb(var(--theme-white-rgb));
-  --ifm-button-color: var(--app-shell-bg);
-  color: var(--app-shell-bg);
-}
-.button--primary:hover {
-  --ifm-button-background-color: rgb(var(--theme-white-rgb) / 0.8);
-  --ifm-button-border-color: transparent;
+  --ifm-button-background-color: var(--primary-500);
+  --ifm-button-border-color: var(--primary-600);
+  --ifm-button-color: #fff;
+  --ifm-button-hover-overlay: rgb(0 0 0 / 0.08);
+  color: #fff;
 }
 .button--secondary {
-  --ifm-button-background-color: rgb(var(--theme-white-rgb) / 0.1);
-  --ifm-button-border-color: transparent;
-  --ifm-button-color: var(--app-text);
-  color: var(--app-text);
+  --ifm-button-background-color: var(--background-sunken);
+  --ifm-button-border-color: var(--stroke-default);
+  --ifm-button-color: var(--text-primary);
+  color: var(--text-primary);
 }
 .button--secondary:hover {
-  --ifm-button-background-color: rgb(var(--theme-white-rgb) / 0.15);
+  --ifm-button-border-color: var(--stroke-strong);
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
- * 12. Doc paginator (prev/next) — content card
+ * 12. Doc paginator (prev/next)
  * ========================================================================== */
 .pagination-nav {
-  margin-top: 48px;
-  gap: 12px;
+  margin-top: 32px;
+  gap: 16px;
 }
 .pagination-nav__link {
-  padding: 14px 16px;
-  border: 1px solid var(--app-border-default);
-  border-radius: var(--frnd-radius-md);
-  background-color: rgb(var(--theme-white-rgb) / 0.03);
-  transition: background-color 150ms var(--frnd-ease-swift),
-    border-color 150ms var(--frnd-ease-swift);
+  padding: 12px 16px;
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--radius-16);
+  background-color: var(--background-default);
+  line-height: 20px;
+  transition: background-color var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out);
 }
 .pagination-nav__link:hover {
-  background-color: rgb(var(--theme-white-rgb) / 0.06);
-  border-color: var(--app-border-strong);
+  background-color: var(--background-sunken);
+  border-color: var(--stroke-strong);
 }
 .pagination-nav__sublabel {
-  margin-bottom: 4px;
+  margin-bottom: 0;
   font-size: 12px;
   font-weight: 400;
-  line-height: 18px;
-  color: var(--app-text-subtlest);
+  line-height: 20px;
+  color: var(--text-secondary);
 }
 .pagination-nav__label {
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: var(--app-text);
+  color: var(--text-primary);
+}
+
+/* A post pages back in time: the older post sits on the left. */
+@media (min-width: 997px) {
+  .blog-post-page .pagination-nav__link {
+    grid-row: 1;
+  }
+  .blog-post-page .pagination-nav__link--next {
+    grid-column: 1;
+    text-align: left;
+  }
+  .blog-post-page .pagination-nav__link--prev {
+    grid-column: 2;
+    text-align: right;
+  }
 }
 
 /* Doc footer meta (edit link, last updated) */
 .theme-doc-footer {
   margin-top: 32px;
   font-size: 12px;
-  color: var(--app-text-subtlest);
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
+  color: var(--text-secondary);
 }
 
 /* Back-to-top — floating icon button */
 .theme-back-to-top-button {
   width: 40px;
   height: 40px;
-  border-radius: var(--frnd-radius-full);
-  background-color: var(--app-surface-raised);
-  box-shadow: var(--app-popover-shadow);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-full);
+  background-color: var(--background-sunken);
 }
 .theme-back-to-top-button:hover {
-  background-color: var(--app-surface-overlay);
+  background-color: var(--background-shell);
 }
 .theme-back-to-top-button:after {
-  background-color: var(--app-text);
+  background-color: var(--text-primary);
 }
 
 @media (max-width: 996px) {
+  .navbar {
+    padding: 0 8px;
+  }
+  .navbar__toggle {
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    padding: 6px;
+    color: var(--text-secondary);
+  }
+  .navbar__toggle svg {
+    width: 16px;
+    height: 16px;
+  }
+  .navbar__items--right [class*="navbarSearchContainer_"] {
+    right: 8px;
+  }
   .navbar__search-input {
     width: 180px;
-    padding-right: 12px;
   }
-  [class*="searchHintContainer_"] {
+  .navbar [class*="navbarSearchContainer_"]:focus-within {
+    inset: var(--ifm-navbar-height) 0 auto;
+    padding: 8px var(--ifm-navbar-padding-horizontal);
+    background-color: var(--background-shell);
+    border-bottom: 1px solid var(--stroke-subtle);
+  }
+  [class*="navbarSearchContainer_"]:focus-within .navbar__search,
+  [class*="navbarSearchContainer_"]:focus-within .navbar__search-input {
+    width: 100%;
+  }
+  [class*="navbarSearchContainer_"]:focus-within .navbar__search {
+    margin: 0;
+  }
+  [class*="navbarSearchContainer_"]:focus-within [class*="searchBar_"] {
+    display: block !important;
+    margin: 0;
+  }
+  [class*="navbarSearchContainer_"]:focus-within [class*="searchBar_"] [class*="dropdownMenu_"] {
+    width: 100%;
+  }
+  nav.pagination-nav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  /* The mobile breadcrumb stops at the parent; the title names the page. */
+  .breadcrumbs__item--active,
+  .breadcrumbs__item:nth-last-child(2)::after {
     display: none;
+  }
+  .breadcrumbs__item:nth-last-child(2)::after {
+    content: none;
+  }
+  .markdown table td.hc-table-label:first-child {
+    white-space: normal;
+  }
+  nav.pagination-nav .pagination-nav__link--next {
+    grid-column: auto;
+    text-align: left;
+  }
+  .markdown table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
   }
 }
 @media (max-width: 576px) {
   .navbar__search-input:not(:focus) {
-    width: 34px;
+    width: 28px;
+    height: 28px;
     padding: 0;
+    background-color: transparent;
     background-position: center;
+    background-size: 16px 16px;
     color: transparent;
   }
   .navbar__search-input:not(:focus)::placeholder {
@@ -970,169 +1446,456 @@ pre,
   }
 }
 
-/* Mobile TOC dropdown */
+/* Mobile TOC — a 40px sunken row under the title. */
+.theme-doc-toc-mobile,
+.markdown .theme-doc-toc-mobile {
+  margin: 0 0 16px;
+  border-radius: var(--radius-12);
+  background-color: var(--background-sunken);
+}
+article:has(.markdown .theme-doc-toc-mobile) > .theme-doc-toc-mobile {
+  display: none;
+}
+@media (min-width: 997px) {
+  .markdown .theme-doc-toc-mobile {
+    display: none;
+  }
+}
 .theme-doc-toc-mobile button {
-  font-size: 13px;
+  height: 40px;
+  padding: 0 12px;
+  color: var(--text-primary);
+  font-size: 14px;
   font-weight: 500;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
 }
 .theme-doc-toc-mobile button::after {
-  background-size: 12px 12px !important;
-  opacity: 0.6;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: var(--ifm-menu-link-sublist-icon) center / contain no-repeat;
+  filter: none;
+  transform: none;
+  transition: transform var(--motion-fast) var(--ease-out);
 }
-.theme-doc-toc-mobile {
-  border-radius: var(--frnd-radius-sm);
-  background-color: rgb(var(--theme-white-rgb) / 0.03);
-  border: 1px solid var(--app-border-default);
+.theme-doc-toc-mobile button[class*="tocCollapsibleButtonExpanded_"]::after {
+  transform: rotate(180deg);
 }
 
 /* ==========================================================================
- * 13. Blog (What's New)
+ * 13. Blog (What's New) — layout from src/theme/BlogLayout
  * ========================================================================== */
-.blog-wrapper aside nav [class*="sidebarItemTitle_"] {
-  font-size: 11px;
+.hc-blog {
+  display: flex;
+  flex: 1 0 auto;
+  min-height: calc(100vh - var(--ifm-navbar-height));
+  background-color: var(--background-default);
+}
+.hc-blog__content {
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  gap: 48px;
+  min-width: 0;
+  padding: 16px 16px 48px;
+}
+.hc-blog__article {
+  flex: 0 1 720px;
+  min-width: 0;
+}
+.hc-blog__toc {
+  flex: 0 0 200px;
+}
+@media (min-width: 997px) {
+  .hc-blog__content {
+    padding: 32px 40px 48px;
+  }
+}
+@media (max-width: 996px) {
+  .hc-blog__toc {
+    display: none;
+  }
+}
+
+/* Recent posts — same rows as the Guides sidebar. */
+.hc-blog > aside.col--3 {
+  flex: 0 0 272px;
+  max-width: 272px;
+  padding: 0;
+  background-color: var(--background-shell);
+  border-right: 1px solid var(--stroke-subtle);
+}
+@media (max-width: 996px) {
+  .hc-blog > aside.col--3 {
+    display: none;
+  }
+}
+.hc-blog > aside nav {
+  top: var(--ifm-navbar-height);
+  max-height: calc(100vh - var(--ifm-navbar-height));
+  padding: 12px 8px;
+}
+.hc-blog > aside nav [class*="sidebarItemTitle_"] {
+  height: 24px;
+  margin-bottom: 2px !important;
+  padding: 3px 12px;
+  font-size: 12px;
   font-weight: 500;
-  line-height: 1.4;
-  color: var(--app-text-subtle);
-  margin-bottom: 8px !important;
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
+  color: var(--text-tertiary);
 }
-.blog-wrapper aside nav [class*="sidebarItemLink_"] {
+.hc-blog > aside nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hc-blog > aside nav [class*="sidebarItem_"] {
+  margin: 0;
+}
+.hc-blog > aside nav [class*="sidebarItemLink_"] {
   display: block;
-  padding: 6px 8px;
-  border-radius: var(--frnd-radius-sm);
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--app-text-subtle);
-  transition: background-color 150ms var(--frnd-ease-swift),
-    color 150ms var(--frnd-ease-swift);
+  min-height: 32px;
+  padding: 7px 12px 7px 40px;
+  border-radius: var(--radius-12);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
+  color: var(--text-secondary);
 }
-.blog-wrapper aside nav [class*="sidebarItemLink_"]:hover {
-  background-color: rgb(var(--theme-white-rgb) / 0.05);
-  color: var(--app-text);
+.hc-blog > aside nav [class*="sidebarItemLink_"]:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 4%, transparent);
+  color: var(--text-primary);
   text-decoration: none;
 }
-.blog-wrapper aside nav [class*="sidebarItemLinkActive_"] {
-  background-color: var(--app-row-active-bg);
-  color: var(--app-text) !important;
-  font-weight: 500;
+.hc-blog > aside nav [class*="sidebarItemLinkActive_"] {
+  background-color: var(--background-default);
+  box-shadow: 0 0 0 1px var(--stroke-subtle), 0 1px 2px rgb(28 40 66 / 0.08);
+  color: var(--text-primary) !important;
 }
-.blog-wrapper aside nav [class*="sidebarItem_"] {
-  margin-top: 0 !important;
-}
-.blog-wrapper article header h2,
-.blog-wrapper article header h1 {
+
+/* Post header: title, then one meta row. */
+.hc-blog__article article header h2,
+.hc-blog__article article header h1 {
+  margin: 0 0 12px;
   font-size: 24px;
   font-weight: 600;
   line-height: 32px;
-  letter-spacing: -0.01em;
-  margin-bottom: 8px;
+  letter-spacing: var(--tracking-24);
 }
-.blog-post-page article header h1 {
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 38px;
-  letter-spacing: -0.02em;
+.hc-blog__article article header h2 a {
+  color: var(--text-primary);
 }
-.blog-wrapper article header h2 a {
-  color: var(--app-text);
-}
-.blog-wrapper article header h2 a:hover {
-  color: var(--app-text-subtle);
+.hc-blog__article article header h2 a:hover {
+  color: var(--text-secondary);
   text-decoration: none;
 }
-.blog-wrapper article header time,
-.blog-wrapper article header [class*="container_"] {
+.hc-post-meta,
+.hc-post-meta__author,
+.hc-post-meta__author-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hc-post-meta {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
   font-size: 12px;
-  line-height: 18px;
-  color: var(--app-text-subtlest);
+  line-height: 20px;
+  color: var(--text-secondary);
 }
-.blog-list-page article + article {
-  padding-top: 32px;
-  border-top: 1px solid var(--app-border-subtle);
+.hc-post-meta time,
+.hc-post-meta__reading-time {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
 }
-.avatar__name {
-  font-size: 13px;
+.hc-post-meta__author-link,
+.hc-post-meta__author-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.hc-post-meta__avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+@media (max-width: 576px) {
+  .hc-post-meta__author {
+    display: none;
+  }
+}
+
+/* The lead media: video, or an image when the post opens with one. */
+.hc-blog__article .markdown > figure:first-child,
+.hc-blog__article .markdown > p:first-child > img:only-child {
+  display: block;
+  width: 100%;
+  margin: 0 0 20px;
+}
+.hc-blog__article .markdown > figure video,
+.hc-blog__article .markdown > figure iframe,
+.hc-blog__article .markdown > p:first-child > img:only-child {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--radius-16);
+  object-fit: cover;
+}
+.hc-blog__article .markdown > hr {
+  margin: 44px 0 32px;
+}
+@media (max-width: 576px) {
+  .hc-blog__article .markdown > figure:first-child,
+  .hc-blog__article .markdown > p:first-child > img:only-child {
+    margin-bottom: 12px;
+  }
+}
+
+/* List and tag pages: each post stops at its first divider or section heading. */
+:is(.blog-list-page, .blog-tags-post-list-page) .markdown > hr,
+:is(.blog-list-page, .blog-tags-post-list-page) .markdown > hr ~ *,
+:is(.blog-list-page, .blog-tags-post-list-page) .markdown > h2,
+:is(.blog-list-page, .blog-tags-post-list-page) .markdown > h2 ~ *,
+:is(.blog-list-page, .blog-tags-post-list-page) .markdown > h1,
+:is(.blog-list-page, .blog-tags-post-list-page) .markdown > figure figcaption {
+  display: none;
+}
+:is(.blog-list-page, .blog-tags-post-list-page) .hc-blog__article > article {
+  margin-bottom: 32px !important;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--stroke-subtle);
+}
+
+/* Footer: tag Badges left, "Read more" right. */
+.hc-post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+}
+.hc-post-footer__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hc-post-footer__tags li {
+  margin: 0;
+}
+.hc-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--background-subtle);
+  box-shadow: inset 0 0 0 1px var(--stroke-default);
+  font-size: 12px;
   font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-12);
+  white-space: nowrap;
+  color: var(--text-secondary);
 }
-.avatar__name a {
-  color: var(--app-text);
+.hc-badge:hover {
+  color: var(--text-primary);
+  text-decoration: none;
 }
-.avatar__subtitle {
-  font-size: 12px;
-  color: var(--app-text-subtlest);
-}
-.avatar__photo {
-  width: 32px;
+.hc-button-secondary {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
   height: 32px;
+  padding: 0 12px 0 14px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    180deg,
+    var(--background-raised) 48%,
+    var(--background-surface)
+  );
+  box-shadow: inset 0 1px 0 var(--background-raised),
+    0 0 0 1px var(--stroke-strong), 0 3px 4px -1px rgb(11 11 15 / 0.1);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
+  white-space: nowrap;
+  color: var(--text-primary);
 }
-/* Tags — Chip */
+.hc-button-secondary::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><path d='M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z'/></svg>")
+    center / contain no-repeat;
+}
+.hc-button-secondary:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+  filter: brightness(1.03);
+}
+
+/* The .markdown clearfix stops margin collapsing, so the list page's footer
+ * only adds what the last paragraph's 12px leaves of the 16px gap. */
+:is(.blog-list-page, .blog-tags-post-list-page) .hc-blog__article .hc-post-footer {
+  margin-top: 4px;
+}
+
+/* Tag index pages. */
 a[class*="tag_"] {
-  border: 1px solid var(--app-border-default);
-  border-radius: var(--frnd-radius-full);
-  background-color: rgb(var(--theme-white-rgb) / 0.04);
+  padding: 2px 8px;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-full);
+  background-color: var(--background-subtle);
   font-size: 12px;
   font-weight: 500;
-  color: var(--app-text-subtle);
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
+  color: var(--text-secondary);
 }
 a[class*="tag_"]:hover {
-  border-color: var(--app-border-strong);
-  color: var(--app-text);
+  color: var(--text-primary);
   text-decoration: none;
-}
-/* Blog "Read more" + pagination */
-.blog-wrapper footer a[aria-label^="Read more"] {
-  font-size: 13px;
-  font-weight: 500;
 }
 
 /* ==========================================================================
- * 14. Footer — flush with the shell, quiet
+ * 14. Footer — one row: copyright left, links right. Column titles are hidden;
+ *    the links still come from config/docusaurus/index.json.
  * ========================================================================== */
-.footer {
-  --ifm-footer-color: var(--app-text-subtle);
-  --ifm-footer-link-color: var(--app-text-subtle);
-  --ifm-footer-link-hover-color: var(--app-text);
-  --ifm-footer-title-color: var(--app-text);
-  --ifm-footer-padding-vertical: 32px;
-  background-color: var(--app-shell-bg) !important;
-  border-top: none;
-  font-size: 13px;
-}
-.footer__title {
+.footer.footer--dark {
+  --ifm-footer-color: var(--text-secondary);
+  --ifm-footer-link-color: var(--text-primary);
+  --ifm-footer-link-hover-color: var(--text-primary);
+  padding: 20px 24px;
+  background-color: var(--background-shell);
+  border-top: 1px solid var(--stroke-subtle);
   font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  margin-bottom: 8px;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
 }
-.footer__item {
-  margin: 4px 0;
+.footer > .container {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: none;
+  padding: 0;
+}
+.footer .footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+}
+.footer .footer__col,
+.footer .footer__items,
+.footer .footer__item {
+  display: contents;
+}
+.footer .footer__title {
+  display: none;
 }
 .footer__link-item {
-  font-size: 13px;
-  line-height: 1.4;
-  transition: color 150ms var(--frnd-ease-swift);
+  font-size: 12px;
+  line-height: 20px;
+  text-decoration: underline;
+  text-decoration-color: var(--stroke-strong);
+  text-underline-offset: 3px;
 }
 .footer__link-item:hover {
-  text-decoration: none;
+  text-decoration-color: var(--text-primary);
+}
+.footer__link-item svg {
+  display: none;
 }
 .footer__copyright {
   font-size: 12px;
-  color: var(--app-text-subtlest);
 }
 
 /* ==========================================================================
- * 15. Focus ring — frnd-web outline-white/40
+ * 15. Focus and reduced motion
  * ========================================================================== */
-a:focus-visible,
-button:focus-visible,
-.menu__link:focus-visible,
-.navbar__search-input:focus-visible {
-  outline: 2px solid rgb(var(--theme-white-rgb) / 0.4);
+:focus-visible {
+  outline: 2px solid var(--stroke-focus);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .menu__link:active,
+  html:root {
+    --motion-fast: 0ms;
+    --motion-slow: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .menu__caret::before,
+  .menu__link--sublist-caret::after,
+  .theme-doc-toc-mobile button::after,
+  .navbar-sidebar,
+  .navbar-sidebar__backdrop {
+    transition-duration: 0ms !important;
+  }
   .button:active {
     transform: none;
+  }
+}
+
+/* Review fixes: surfaces that would otherwise share one colour. */
+.hero--primary {
+  --ifm-hero-background-color: var(--background-shell);
+  --ifm-hero-text-color: var(--text-primary);
+}
+.markdown blockquote code,
+.markdown th code,
+.alert--info code,
+.alert--secondary code {
+  background-color: var(--background-default);
+}
+.markdown a.hash-link {
+  color: var(--text-tertiary);
+  text-decoration: none;
+}
+
+/* The design shows the lead video without a caption; keep it for screen readers. */
+.hc-blog__article .markdown > figure:first-child figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Only the lead video is cropped to the frame; inline uploads keep their shape. */
+.hc-blog__article .markdown > figure:not(:first-child) video {
+  object-fit: contain;
+}
+
+/* Narrow desktop: the article column is under 720px, so wide tables scroll. */
+@media (min-width: 997px) and (max-width: 1319px) {
+  .markdown table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* Help Center frnd face: hide the topbar one on phones, where the logo needs the room. */
+@media (max-width: 576px) {
+  .navbar__items a[aria-label="Help Center home"] {
+    display: none;
   }
 }

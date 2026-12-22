@@ -1,0 +1,26 @@
+{
+  "theme.blog.paginator.olderEntries": {
+    "message": "Older entries",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Newer entries",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.SearchBar.label": {
+    "message": "Search guides",
+    "description": "Placeholder and label of the topbar search field"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "Search results for “{query}”",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Newer post",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Older post",
+    "description": "The blog post button label to navigate to the older/next post"
+  }
+}

@@ -1,5 +1,6 @@
 {
   "label": "Radar",
+  "className": "hc-icon-radar",
   "position": 5.5,
   "link": {
     "type": "generated-index",

@@ -1,5 +1,6 @@
 {
   "label": "Workspace & Members",
+  "className": "hc-icon-workspace",
   "position": 14,
   "link": {
     "type": "generated-index",

@@ -1,5 +1,6 @@
 {
   "label": "Publish",
+  "className": "hc-icon-publish",
   "position": 7.5,
   "link": {
     "type": "generated-index",
