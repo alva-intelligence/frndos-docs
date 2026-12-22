@@ -46,3 +46,4 @@ Nilai awal adalah titik mulai, bukan bukti bahwa semua commit sebelumnya sudah t
 | Tanggal | Jenis | Hasil | Rentang / alasan |
 |---|---|---|---|
 | 2026-12-22 | docs | tetap | Hanya menambah className ikon pada _category_.json; tidak ada konten dan tidak ada commit sumber yang dibaca. |
+| 2026-12-22 | docs | tetap | hanya memindahkan kategori Growth ke bawah Publish di sidebar; tidak ada konten dan tidak ada commit sumber yang dibaca |
