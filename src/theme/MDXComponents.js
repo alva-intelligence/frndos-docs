@@ -1,5 +1,8 @@
 import React from "react";
 import { useLocation } from "@docusaurus/router";
+import useIsBrowser from "@docusaurus/useIsBrowser";
+import { useDoc } from "@docusaurus/theme-common/internal";
+import DocItemTOCMobile from "@theme-original/DocItem/TOC/Mobile";
 import MDXComponents from "@theme-original/MDXComponents";
 import CodeBlock from "@theme-original/CodeBlock";
 import Details from "@theme/Details";
@@ -40,8 +43,33 @@ const TableCell = ({ className, ...props }) => {
   );
 };
 
+const DocTocUnderTitle = () => {
+  const { toc, frontMatter } = useDoc();
+
+  return !frontMatter.hide_table_of_contents && toc.length > 0 ? (
+    <DocItemTOCMobile />
+  ) : null;
+};
+
+// The v3 mobile frame puts "On this page" under the title, and the title is part
+// of the MDX body. Client only, so the search index does not pick it up; until
+// then the theme's own copy above the article stays (custom.css).
+const PageTitle = (props) => {
+  const isBrowser = useIsBrowser();
+  const isDocsPage = useLocation().pathname.startsWith("/docs/");
+  const Title = MDXComponents.h1;
+
+  return (
+    <>
+      <Title {...props} />
+      {isBrowser && isDocsPage && <DocTocUnderTitle />}
+    </>
+  );
+};
+
 export default {
   ...MDXComponents,
+  h1: PageTitle,
   td: TableCell,
   Details: Details,
   CodeBlock: CodeBlock,
