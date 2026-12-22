@@ -103,15 +103,16 @@ Shadows (`--shadow-floating`) appear only on the search dropdown, the llms.txt m
 
 | Part | Desktop (>= 997px) |
 | --- | --- |
-| Topbar | 48px; logo left, tabs (Guides, What's New) centred, search pill + llms.txt menu + theme button right |
-| Sidebar | 272px on `--background-shell`, no right border |
-| Article column | 720px of content, `--background-default`, 1px `--stroke-subtle` divider, no card, no radius |
-| TOC | 200px with a 1px left line |
-| Search pill | 32px high, fully rounded |
+| Topbar | 48px on `--background-default`; logo left, tabs (Guides, What's New) centred with a blue label and underline on the active one; 240px search, llms.txt menu, theme button right |
+| Sidebar | 272px on `--background-shell`, 1px `--stroke-subtle` right border, padding 12px 8px |
+| Article and TOC | 720px article, 48px gap, 200px TOC with a 1px left line, centred as one group on `--background-default` |
+| What's New | Same sidebar width (recent posts) and the same 720 + 200 group |
+| Search page | Centred 720px column, no card |
+| Footer | One 61px row: copyright left, links right |
 
-Below 997px (Docusaurus breakpoint is 996): tabs hide, the sidebar becomes the drawer, "On this page" is collapsible and closed by default, the prev/next cards stack, and a focused search field opens full width below the topbar.
+Below 997px (Docusaurus breakpoint is 996): tabs hide, the sidebar becomes a 312px drawer, "On this page" is a 40px row under the title (closed by default), the breadcrumb stops at the parent, the prev/next cards stack, and a focused search field opens full width below the topbar.
 
-Sidebar rows are 32px with `--radius-8`, a 16px mask icon on the left and a 12px caret on the right. The active row is ink on `--background-sunken` at weight 500. The caret turns in 150ms; reduced motion turns it off.
+Sidebar rows are 32px, 2px apart, 12px/500, one line with an ellipsis, `--radius-12`. Icons sit at x 20, labels at x 48, sub rows at x 56. The 12px caret is on the right (points right when closed, down when open). The active row is `--background-default` with a hairline shadow.
 
 ## Category icons (`hc-icon-*`)
 
@@ -121,22 +122,23 @@ Each top-level folder in `docs/` gets one sidebar icon through the `className` k
 { "label": "Studio", "position": 3, "className": "hc-icon-studio" }
 ```
 
-- Docusaurus puts the class on the category `<li>`. In `src/css/sidebar-icons.css`, `.hc-icon-<folder>` sets `--hc-cat-icon` and a shared rule masks that image onto the row.
+- Docusaurus puts the class on the category `<li>`. In `src/css/sidebar-icons.css`, `.hc-icon-<folder>` sets `--hc-cat-icon` (a Phosphor glyph masked in the text colour) or, for frndOS apps (Creative Tools, Insights, Radar, Audience, Research, Publish, Growth), `--hc-cat-tile` (the coloured 20px AppIcon tile as an inline SVG).
 - A category without the class (for example one a TinaCMS author just created) falls back to `--hc-cat-icon-default` (book). It never shows an empty gap.
-- Icons are Phosphor Regular (MIT). The licence text is at the top of `sidebar-icons.css`. No AppIcon asset is committed; the repo is public and permission is not given.
+- Glyphs are Phosphor Regular (MIT); the licence text is at the top of `sidebar-icons.css`. The app tiles come from the approved design frame. This repository is public: confirm the AppIcons may be published before pushing.
 - New module folder checklist: add the folder and `_category_.json`, add the `frndOS Module` option in `tina/config.jsx`, then add `.hc-icon-<folder>` to `sidebar-icons.css` (optional; the default icon works).
 - Changing a `_category_.json` is a `docs/` change and needs a new row in `DOCS_BASELINE.md`.
 
 ## Components
 
-- Prose links: ink, underlined (`text-underline-offset: 2px`, `--stroke-strong`), hover to full ink.
+- Prose links: ink, underlined (`text-underline-offset: 3px`, `--stroke-strong`), hover to full ink.
 - Inline code: `--background-sunken`, no pink. Code blocks use v3 token colours in both themes.
 - Admonitions: neutral ring, status tint from the status tokens, no accent blue icon.
-- Cards and blockquotes: default or sunken surface, 1px stroke, hover strengthens the stroke, no shadow.
+- Cards and blockquotes: default or sunken surface, hover strengthens the stroke, no shadow. Blockquotes and pager cards use `--radius-16`.
+- Tables: no frame or header fill, one hairline per row. A short first-column cell (32 characters or fewer, docs only) stays on one line.
 - Buttons: `.button--secondary` is the v3 secondary button treatment.
-- Tags: pills on `--background-sunken`.
+- Tags: 20px badges on `--background-subtle` with a `--stroke-default` ring.
 - Footer: flat, `--background-shell`, `--text-secondary` links. `config/docusaurus/index.json` keeps `footer.style: "dark"`, so the skin overrides `.footer.footer--dark`; do not change the JSON.
-- Search: the plugin's CSS variables (`--search-local-*`) are mapped to tokens; the dropdown is `--background-floating` with `--shadow-floating`. Matches are ink, weight 600, no fill. Do not swizzle `SearchBar` or `SearchPage`.
+- Search: the plugin's CSS variables (`--search-local-*`) are mapped to tokens; the dropdown is a 420px `--background-raised` panel with 52px rows. Matches are ink, weight 600, no fill. Do not swizzle `SearchBar` or `SearchPage`.
 - MediaEmbed: black frame with a 1px stroke.
 
 ## Swizzled components
@@ -145,12 +147,18 @@ Only swizzle when CSS cannot do it. Current swizzles:
 
 | Component | Why |
 | --- | --- |
-| `PaginatorNavLink` | Phosphor caret instead of the `«` and `»` glyphs |
-| `Navbar/Content` | Three-column grid so the tabs sit in the centre (`navbar__tabs`) |
+| `PaginatorNavLink` | Text-only cards, no `«` / `»` arrows |
+| `Navbar/Content` | Three-column grid so the tabs sit in the centre (`navbar__tabs`); right side reads search, llms.txt, theme |
+| `BlogLayout` | 272px sidebar plus the centred 720 + 200 group instead of the Infima grid |
+| `BlogPostItem/Header` | One meta row: date, read time, small avatar and author |
+| `BlogPostItem/Footer` | Tag badges and "Read more" on list and tag pages |
+| `BlogListPaginator` | "Older entries / Next page" card |
 | `Navbar/MobileSidebar/Layout` | One scrolling list in the drawer: links on top, Guides tree below. The stock drawer slides between two panels |
 | `Icon/*` | Existing Phosphor replacements for stock theme icons |
 
-No `BlogPostItem/Footer` swizzle exists. No news post has a truncate marker (it breaks the Tina parser), so the "Read more" button is styled but never shown.
+`src/theme/MDXComponents.js` also wraps `h1` (mobile "On this page" under the title) and `td` (short table labels), both on docs pages only so the blog feeds stay byte-identical.
+
+List and tag pages show each post's intro only: `custom.css` hides everything from the first `***` or `##` heading. A post without either shows in full.
 
 ## Motion
 
@@ -158,7 +166,7 @@ Transitions use 150–220ms with `--ease-out`. Under `prefers-reduced-motion: re
 
 ## Translations
 
-`i18n/en/code.json` holds only the two paginator labels ("Older entries", "Newer entries"). The site is English-only. Search text keeps the plugin defaults. Do not run `write-translations` and commit its other output; it overrides navbar and footer labels that TinaCMS edits through JSON.
+`i18n/en/code.json` holds only the two paginator labels ("Older entries", "Newer entries"). The site is English-only. Search text keeps the plugin defaults. The empty-state hint is CSS `content` in `custom.css`, and the two pager labels "Previous page" / "Next page" use the defaults in `BlogListPaginator`. Do not run `write-translations` and commit its other output; it overrides navbar and footer labels that TinaCMS edits through JSON.
 
 ## Do
 
@@ -170,6 +178,6 @@ Transitions use 150–220ms with `--ease-out`. Under `prefers-reduced-motion: re
 ## Don't
 
 - Don't add blue for emphasis, or a shadow on a card.
-- Don't add a PP Mori file or `@font-face`, or an AppIcon asset.
-- Don't change `docusaurus.config.js` feed items, `plugins/llms-txt.js`, `config/docusaurus/index.json` shape, or the search plugin options for styling reasons.
+- Don't add a PP Mori file or `@font-face`.
+- Don't change `docusaurus.config.js` feed items, `plugins/llms-txt.js`, `config/docusaurus/index.json` shape, or the search plugin options for styling reasons (`searchBarShortcutHint: false` and `searchBarPosition: "right"` are set for the design).
 - Don't restore the old `--frnd-*` and `--app-*` token names.
