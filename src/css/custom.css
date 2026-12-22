@@ -1327,6 +1327,21 @@ pre,
   color: var(--text-primary);
 }
 
+/* A post pages back in time: the older post sits on the left. */
+@media (min-width: 997px) {
+  .blog-post-page .pagination-nav__link {
+    grid-row: 1;
+  }
+  .blog-post-page .pagination-nav__link--next {
+    grid-column: 1;
+    text-align: left;
+  }
+  .blog-post-page .pagination-nav__link--prev {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
 /* Doc footer meta (edit link, last updated) */
 .theme-doc-footer {
   margin-top: 32px;
@@ -1409,6 +1424,7 @@ pre,
   }
   nav.pagination-nav .pagination-nav__link--next {
     grid-column: auto;
+    text-align: left;
   }
   .markdown table {
     display: block;
