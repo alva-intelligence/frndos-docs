@@ -447,9 +447,8 @@ a.breadcrumbs__link:hover {
 }
 
 /* ==========================================================================
- * 6. Article typography — docs-tuned app scale
- *    H1 30/38 (displaySm) · H2 20/30 (textXlMedium) · H3 16/24 (textMdMedium)
- *    Body 15/24 — frnd-web MarkdownRenderer (.bubble-chat p / li)
+ * 6. Article typography — v3 scale (12/18 13/18 14/20 16/24 18/28 20/30 24/32)
+ *    H1 24/32 · H2 20/30 · H3 16/24 · body 14/22 (v3 multi-line body)
  * ========================================================================== */
 .markdown {
   --ifm-h1-vertical-rhythm-top: 0;
@@ -458,9 +457,9 @@ a.breadcrumbs__link:hover {
   --ifm-heading-vertical-rhythm-top: 0;
   --ifm-h1-vertical-rhythm-bottom: 0;
   --ifm-heading-vertical-rhythm-bottom: 0;
-  font-size: 15px;
-  line-height: 24px;
-  letter-spacing: 0.012em;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: var(--tracking-14);
   color: var(--text-primary);
 }
 h1,
@@ -476,11 +475,11 @@ h6 {
 .markdown h1:first-child,
 header > h1,
 [class*="generatedIndexPage_"] h1 {
-  --ifm-h1-font-size: 30px;
-  font-size: 30px;
+  --ifm-h1-font-size: 24px;
+  font-size: 24px;
   font-weight: 500;
-  line-height: 38px;
-  letter-spacing: -0.02em;
+  line-height: 32px;
+  letter-spacing: var(--tracking-24);
   margin: 0 0 12px;
 }
 .markdown > h2 {
@@ -488,7 +487,7 @@ header > h1,
   font-size: 20px;
   font-weight: 500;
   line-height: 30px;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-20);
   margin: 40px 0 12px;
 }
 .markdown > h3 {
@@ -496,7 +495,7 @@ header > h1,
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-16);
   margin: 28px 0 8px;
 }
 .markdown > h4,
@@ -505,16 +504,16 @@ header > h1,
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  letter-spacing: 0;
+  letter-spacing: var(--tracking-14);
   margin: 24px 0 8px;
 }
-/* First paragraph after the H1 reads as the page description
- * (PageHeading: description takes the secondary text token). */
+/* First paragraph after the H1 reads as the page description. */
 .markdown > header + p,
 .markdown > h1 + p,
 [class*="generatedIndexPage_"] header > p {
   font-size: 16px;
   line-height: 24px;
+  letter-spacing: var(--tracking-16);
   color: var(--text-secondary);
 }
 .markdown > p,
@@ -547,17 +546,23 @@ header > h1,
   color: var(--text-tertiary);
 }
 
-/* Links in prose — accent + soft underline on hover */
+/* Links in prose — ink, underlined */
 .markdown a {
-  color: var(--text-primary);
-  text-decoration: none;
-  text-underline-offset: 3px;
-  transition: color var(--motion-fast) var(--ease-out);
-}
-.markdown a:hover {
   color: var(--text-primary);
   text-decoration: underline;
   text-decoration-color: var(--stroke-strong);
+  text-underline-offset: 2px;
+  transition: text-decoration-color var(--motion-fast) var(--ease-out);
+}
+.markdown a:hover {
+  color: var(--text-primary);
+  text-decoration-color: var(--text-primary);
+}
+
+/* Dates and times in columns or changing in place */
+time {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Heading anchor hash */
@@ -573,13 +578,11 @@ header > h1,
   background-color: var(--stroke-default);
 }
 
-/* Blockquote */
-/* MarkdownRenderer blockquote: rounded-2xl bg-white/5 px-4 py-3 — a filled
- * block, no left rule. */
+/* Blockquote — sunken block, no left rule */
 .markdown blockquote {
   padding: 12px 16px;
   border: none;
-  border-radius: var(--radius-16);
+  border-radius: var(--radius-12);
   background-color: var(--background-sunken);
   color: var(--text-primary);
 }
@@ -587,22 +590,24 @@ header > h1,
   margin-bottom: 0;
 }
 
-/* Images — rounded like frnd-web cards */
+/* Images */
 .markdown img {
-  border-radius: var(--radius-6);
+  border-radius: var(--radius-8);
 }
 
-/* Tables — frnd-web data table: header on surface, row hairlines */
+/* Tables — header on sunken, row hairlines */
 .markdown table {
   display: table;
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   border: 1px solid var(--stroke-default);
-  border-radius: var(--radius-6);
+  border-radius: var(--radius-12);
   overflow: hidden;
   font-size: 14px;
   line-height: 20px;
+  letter-spacing: var(--tracking-14);
+  font-variant-numeric: tabular-nums;
 }
 .markdown table thead tr {
   border-bottom: none;
@@ -620,6 +625,7 @@ header > h1,
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
+  letter-spacing: var(--tracking-12);
   color: var(--text-secondary);
 }
 .markdown table tr {
@@ -638,8 +644,21 @@ header > h1,
   --ifm-alert-background-color: var(--background-default);
   --ifm-alert-border-color: var(--stroke-default);
   border: 1px solid var(--stroke-default);
-  border-radius: var(--radius-6);
+  border-radius: var(--radius-12);
   box-shadow: none;
+}
+
+/* Tabs */
+.tabs {
+  font-weight: 500;
+}
+.tabs__item {
+  border-radius: var(--radius-8) var(--radius-8) 0 0;
+  transition: background-color var(--motion-fast) var(--ease-out);
+}
+.tabs__item--active {
+  border-bottom-color: var(--text-primary);
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -673,11 +692,10 @@ header > h1,
 /* ==========================================================================
  * 8. Code
  * ========================================================================== */
-/* Inline — .bubble-chat inline-code: rounded-md, px-1.5 py-0.5, mono 0.875em */
 :not(pre) > code {
   padding: 2px 6px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-6);
   background-color: var(--background-sunken);
   color: var(--text-primary);
   font-family: var(--font-code);
@@ -685,10 +703,9 @@ header > h1,
   word-break: break-word;
   vertical-align: baseline;
 }
-/* Block — .bubble-chat code-block: white/5 film, border none */
 div[class*="codeBlockContainer"] {
-  border: none;
-  border-radius: var(--radius-6);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-12);
   box-shadow: none;
 }
 pre,
@@ -701,57 +718,61 @@ pre,
   font-family: var(--font-code);
   font-size: 13px;
   line-height: 20px;
+  letter-spacing: 0;
 }
 
-/* Prism tune → palet frnd (dark) */
-[data-theme="dark"] .token.comment,
-[data-theme="dark"] .token.prolog,
-[data-theme="dark"] .token.doctype,
-[data-theme="dark"] .token.cdata {
-  color: var(--text-tertiary);
+/* Prism tokens follow the v3 tokens in both themes (Prism sets inline colors). */
+.token.plain {
+  color: var(--text-primary) !important;
 }
-[data-theme="dark"] .token.keyword,
-[data-theme="dark"] .token.tag,
-[data-theme="dark"] .token.operator {
-  color: var(--text-primary);
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--text-tertiary) !important;
 }
-[data-theme="dark"] .token.string,
-[data-theme="dark"] .token.char,
-[data-theme="dark"] .token.attr-value,
-[data-theme="dark"] .token.inserted {
-  color: var(--text-positive);
+.token.keyword,
+.token.tag,
+.token.operator,
+.token.function,
+.token.class-name {
+  color: var(--text-primary) !important;
+  font-weight: 600;
 }
-[data-theme="dark"] .token.function,
-[data-theme="dark"] .token.class-name {
-  color: var(--text-primary);
+.token.string,
+.token.char,
+.token.attr-value,
+.token.inserted {
+  color: var(--text-positive) !important;
 }
-[data-theme="dark"] .token.number,
-[data-theme="dark"] .token.boolean,
-[data-theme="dark"] .token.constant {
-  color: var(--text-warning);
+.token.deleted {
+  color: var(--text-negative) !important;
+}
+.token.number,
+.token.boolean,
+.token.constant {
+  color: var(--text-warning) !important;
 }
 
 /* ==========================================================================
- * 9. Admonitions — AlertBanner "calm" family: tinted film + inset ring,
- *    13px medium title, 14px body
+ * 9. Admonitions — neutral ring, status tint from the Library status tokens
  * ========================================================================== */
 .theme-admonition {
   border: none;
-  border-radius: var(--radius-6);
+  border-radius: var(--radius-12);
   padding: 12px 16px;
-  /* AlertBanner calm: ring-1 ring-inset ring-white/10. Tint carries the
-   * semantic; the ring stays neutral like the app. */
   box-shadow: inset 0 0 0 1px var(--stroke-default);
   font-size: 14px;
   line-height: 20px;
+  letter-spacing: var(--tracking-14);
   color: var(--text-primary);
 }
 .theme-admonition [class*="admonitionHeading_"] {
   margin-bottom: 4px;
   font-size: 13px;
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.13px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
   text-transform: none;
 }
 .theme-admonition [class*="admonitionIcon_"] svg {
@@ -761,73 +782,64 @@ pre,
 .theme-admonition [class*="admonitionContent_"] p:last-child {
   margin-bottom: 0;
 }
-.alert--secondary {
+.alert--secondary,
+.alert--info {
   --ifm-alert-background-color: var(--background-sunken);
   --ifm-alert-foreground-color: var(--text-primary);
 }
-.alert--info {
-  --ifm-alert-background-color: rgb(58 127 247 / 0.1);
-  --ifm-alert-foreground-color: var(--text-primary);
-}
 .alert--success {
-  --ifm-alert-background-color: rgb(14 187 139 / 0.1);
+  --ifm-alert-background-color: var(--background-positive-subtle);
   --ifm-alert-foreground-color: var(--text-primary);
 }
 .alert--warning {
-  --ifm-alert-background-color: rgb(251 205 40 / 0.1);
+  --ifm-alert-background-color: var(--background-warning-subtle);
   --ifm-alert-foreground-color: var(--text-primary);
 }
 .alert--danger {
-  --ifm-alert-background-color: rgb(231 65 54 / 0.1);
+  --ifm-alert-background-color: var(--background-negative-subtle);
   --ifm-alert-foreground-color: var(--text-primary);
 }
-.alert--info [class*="admonitionIcon_"] svg { fill: #4e9ef8; }
+.alert--secondary [class*="admonitionIcon_"] svg,
+.alert--info [class*="admonitionIcon_"] svg {
+  fill: var(--text-secondary);
+}
 .alert--success [class*="admonitionIcon_"] svg { fill: var(--text-positive); }
-.alert--warning [class*="admonitionIcon_"] svg { fill: #e0a800; }
+.alert--warning [class*="admonitionIcon_"] svg { fill: var(--text-warning); }
 .alert--danger [class*="admonitionIcon_"] svg { fill: var(--text-negative); }
 
 /* ==========================================================================
- * 10. Cards (category index) — in-page content card: white film + hairline
+ * 10. Cards (category index) — default surface + hairline, no shadow
  * ========================================================================== */
 .card,
 [class*="cardContainer_"] {
   background-color: var(--background-default);
   border: 1px solid var(--stroke-default);
-  border-radius: var(--radius-16);
+  border-radius: var(--radius-12);
   box-shadow: none;
-  transition: background-color var(--motion-fast) var(--ease-out),
-    border-color var(--motion-fast) var(--ease-out);
+  transition: border-color var(--motion-fast) var(--ease-out);
 }
 [class*="cardContainer_"].padding--lg {
   padding: 16px !important;
 }
 /* `.card` prefix: beats the theme module's `.cardContainer_x:hover`
- * (border-color: primary), which loads after this file. */
+ * (border-color: primary, shadow), which loads after this file. */
 .card[class*="cardContainer_"]:hover {
-  background-color: var(--background-sunken);
+  background-color: var(--background-default);
   border-color: var(--stroke-strong);
-}
-/* Daylight: white card + ink hairline + barely-there lift (theme-light.css
- * "Elevated cards"). Hover keeps white and only firms the edge. */
-[data-theme="light"] .card,
-[data-theme="light"] [class*="cardContainer_"],
-[data-theme="light"] .pagination-nav__link {
-  background-color: #ffffff;
-}
-[data-theme="light"] .card[class*="cardContainer_"]:hover,
-[data-theme="light"] .pagination-nav__link:hover {
-  background-color: #ffffff;
+  box-shadow: none;
 }
 .card [class*="cardTitle_"] {
   margin-bottom: 4px;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
+  letter-spacing: var(--tracking-14);
   color: var(--text-primary);
 }
 .card [class*="cardDescription_"] {
   font-size: 12px;
   line-height: 18px;
+  letter-spacing: var(--tracking-12);
   color: var(--text-secondary);
 }
 /* Grid gap 12px instead of Infima's margin-bottom--lg (2rem). */
@@ -840,43 +852,43 @@ pre,
 }
 
 /* ==========================================================================
- * 11. Buttons — v2 Button: pill, 40px medium, 14px medium label
+ * 11. Buttons — v3 pill; secondary (sunken + hairline) is the one in use
  * ========================================================================== */
 .button {
-  height: 40px;
+  height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 24px;
-  border-radius: 32px;
-  font-size: 14px;
+  padding: 0 16px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
   transition: background-color var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out),
     transform var(--motion-fast) var(--ease-out);
 }
 .button:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 .button--primary {
-  --ifm-button-background-color: var(--text-primary);
-  --ifm-button-border-color: var(--text-primary);
-  --ifm-button-color: var(--background-shell);
-  color: var(--background-shell);
-}
-.button--primary:hover {
-  --ifm-button-background-color: var(--text-secondary);
-  --ifm-button-border-color: transparent;
+  --ifm-button-background-color: var(--primary-500);
+  --ifm-button-border-color: var(--primary-600);
+  --ifm-button-color: #fff;
+  --ifm-button-hover-overlay: rgb(0 0 0 / 0.08);
+  color: #fff;
 }
 .button--secondary {
   --ifm-button-background-color: var(--background-sunken);
-  --ifm-button-border-color: transparent;
+  --ifm-button-border-color: var(--stroke-default);
   --ifm-button-color: var(--text-primary);
   color: var(--text-primary);
 }
 .button--secondary:hover {
-  --ifm-button-background-color: var(--background-shell);
+  --ifm-button-border-color: var(--stroke-strong);
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
