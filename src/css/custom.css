@@ -24,13 +24,13 @@ html:root {
   --ifm-transition-timing-default: var(--ease-out);
 
   /* Shell geometry — frnd-web SidebarShell: 240px panel, 8px gutter,
-   * 16px card radius. Navbar 56px (frnd-web chrome row).
+   * 16px card radius. Navbar 48px.
    * --doc-sidebar-width is set on `html:root` below: the theme's own CSS
    * module declares it on :root and loads after this file. */
-  --ifm-navbar-height: 56px;
+  --ifm-navbar-height: 48px;
   --ifm-navbar-padding-horizontal: 16px;
   --ifm-navbar-padding-vertical: 0;
-  --ifm-navbar-item-padding-horizontal: 12px;
+  --ifm-navbar-item-padding-horizontal: 4px;
   --ifm-navbar-item-padding-vertical: 0;
   --frnd-shell-gutter: 8px;
   --frnd-shell-radius: 16px;
@@ -119,10 +119,11 @@ body {
 }
 
 /* ==========================================================================
- * 2. Navbar — flush with the shell, like frnd-web's top chrome
+ * 2. Navbar — flat 48px bar: logo left, tabs centred, search and menus right
+ *    (columns come from src/theme/Navbar/Content)
  * ========================================================================== */
 .navbar {
-  border-bottom: none;
+  border-bottom: 1px solid var(--stroke-default);
   box-shadow: none;
 }
 .navbar__brand {
@@ -140,42 +141,94 @@ body {
   width: auto;
   object-fit: contain;
 }
-/* Product name — PageHeader title scale (textSmMedium, -0.14px). */
 .navbar__title {
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  letter-spacing: -0.14px;
+  letter-spacing: var(--tracking-14);
   color: var(--text-primary);
 }
-/* Nav links as 32px pills — SegmentedTabs / sidebar pill geometry. */
-.navbar__item.navbar__link {
+
+/* Tabs — full bar height; the active tab is the only blue in the bar. */
+.navbar__tabs {
+  flex: none;
+  align-self: stretch;
+  gap: 4px;
+}
+.navbar__tabs .navbar__link {
+  display: inline-flex;
   align-items: center;
-  height: 32px;
+  align-self: stretch;
   padding: 0 12px;
-  margin: 0 2px;
-  border-radius: var(--radius-6);
+  border-bottom: 2px solid transparent;
   font-size: 13px;
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.14px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
+  color: var(--text-secondary);
+  transition: color var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out);
+}
+.navbar__tabs .navbar__link:hover {
+  color: var(--text-primary);
+}
+.navbar__tabs .navbar__link--active {
+  border-bottom-color: var(--primary-500);
+  color: var(--text-primary);
+}
+.navbar__tabs .navbar__link:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-8);
+}
+@media (max-width: 996px) {
+  .navbar__tabs {
+    display: none;
+  }
+}
+
+/* Right-hand menu (llms.txt) — quiet text button with a popover. */
+.navbar__items--right .navbar__link {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: var(--radius-8);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
+  color: var(--text-secondary);
   transition: background-color var(--motion-fast) var(--ease-out),
     color var(--motion-fast) var(--ease-out);
 }
-@media (min-width: 997px) {
-  .navbar__item.navbar__link {
-    display: inline-flex;
-  }
-}
-.navbar__item.navbar__link:hover {
+.navbar__items--right .navbar__link:hover {
   background-color: var(--background-sunken);
+  color: var(--text-primary);
 }
-.navbar__item.navbar__link--active {
+.navbar .dropdown__menu {
+  min-width: 200px;
+  padding: 4px;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-12);
+  background-color: var(--background-floating);
+  box-shadow: var(--shadow-floating);
+}
+.navbar .dropdown__link {
+  margin-top: 0;
+  padding: 6px 8px;
+  border-radius: var(--radius-8);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
+  color: var(--text-secondary);
+}
+.navbar .dropdown__link:hover,
+.navbar .dropdown__link--active {
   background-color: var(--background-sunken);
   color: var(--text-primary);
 }
 
-/* Color-mode toggle — 32px icon button (Button `icon` small). */
+/* Color-mode toggle — 32px icon button. */
 [class*="colorModeToggle"] button {
   width: 32px;
   height: 32px;
@@ -191,19 +244,20 @@ body {
   height: 18px;
 }
 
-/* Search — v2 PageSearch: 34px pill, white/4 fill, white/8 hairline. */
+/* Search — 32px pill. */
 .navbar__search-input {
-  height: 34px;
+  height: 32px;
   width: 240px;
   max-width: 100%;
   padding: 0 64px 0 36px;
-  border: 1px solid var(--background-sunken);
+  border: 1px solid var(--stroke-default);
   border-radius: var(--radius-full);
   background-position: 14px center;
   background-size: 15px 15px;
   font-family: var(--font-text);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
   transition: border-color var(--motion-slow) var(--ease-out);
 }
 .navbar__search-input:hover {
@@ -221,15 +275,15 @@ body {
   justify-content: center;
   border: none !important;
   box-shadow: none !important;
-  border-radius: 6px;
-  background-color: var(--background-sunken) !important;
+  border-radius: var(--radius-6);
+  background-color: var(--background-shell) !important;
   color: var(--text-tertiary) !important;
   font-family: var(--font-text);
   font-size: 11px;
   line-height: 1;
 }
 
-/* Search dropdown — frndos popover surface + SidebarMenuItem rows. */
+/* Search dropdown — floating surface. */
 .navbar__search [class*="dropdownMenu_"] {
   --search-local-modal-background: var(--background-floating);
   --search-local-modal-shadow: var(--shadow-floating);
@@ -242,10 +296,10 @@ body {
   --search-local-hit-height: 48px;
   --search-local-spacing: 8px;
   border: 1px solid var(--stroke-default);
-  border-radius: var(--radius-6);
+  border-radius: var(--radius-12);
 }
 .navbar__search [class*="suggestion_"] {
-  border-radius: var(--radius-6);
+  border-radius: var(--radius-8);
   transition: background-color var(--motion-fast) var(--ease-out);
 }
 .navbar__search [class*="suggestion_"][class*="cursor_"] {

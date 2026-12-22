@@ -1,0 +1,15 @@
+/* Three columns: logo, tabs centred on the page, actions. */
+@media (min-width: 997px) {
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+/* Hide color mode toggle in small viewports (the drawer has its own). */
+@media (max-width: 996px) {
+  .colorModeToggle {
+    display: none;
+  }
+}
