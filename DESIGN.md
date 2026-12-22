@@ -124,7 +124,7 @@ Each top-level folder in `docs/` gets one sidebar icon through the `className` k
 
 - Docusaurus puts the class on the category `<li>`. In `src/css/sidebar-icons.css`, `.hc-icon-<folder>` sets `--hc-cat-icon` (a Phosphor glyph masked in the text colour) or, for frndOS apps (Creative Tools, Insights, Radar, Audience, Research, Publish, Growth), `--hc-cat-tile` (the coloured 20px AppIcon tile as an inline SVG).
 - A category without the class (for example one a TinaCMS author just created) falls back to `--hc-cat-icon-default` (book). It never shows an empty gap.
-- Glyphs are Phosphor Regular (MIT); the licence text is at the top of `sidebar-icons.css`. The app tiles come from the approved design frame. This repository is public: confirm the AppIcons may be published before pushing.
+- Glyphs are Phosphor Regular (MIT); the licence text is at the top of `sidebar-icons.css`. The app tiles come from the approved design frame. This repository is public; publishing these AppIcons was approved on 2026-12-22.
 - New module folder checklist: add the folder and `_category_.json`, add the `frndOS Module` option in `tina/config.jsx`, then add `.hc-icon-<folder>` to `sidebar-icons.css` (optional; the default icon works).
 - Changing a `_category_.json` is a `docs/` change and needs a new row in `DOCS_BASELINE.md`.
 

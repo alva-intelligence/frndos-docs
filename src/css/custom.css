@@ -1013,7 +1013,7 @@ time {
 }
 /* Only short labels stay on one line (MDXComponents sets the class), so a long
  * first cell can never push the page sideways. */
-.markdown table td.hc-table-label {
+.markdown table td.hc-table-label:first-child {
   white-space: nowrap;
 }
 .markdown kbd {
@@ -1419,7 +1419,7 @@ pre,
   .breadcrumbs__item:nth-last-child(2)::after {
     content: none;
   }
-  .markdown table td.hc-table-label {
+  .markdown table td.hc-table-label:first-child {
     white-space: normal;
   }
   nav.pagination-nav .pagination-nav__link--next {
@@ -1545,7 +1545,7 @@ article:has(.markdown .theme-doc-toc-mobile) > .theme-doc-toc-mobile {
   font-weight: 500;
   line-height: 18px;
   letter-spacing: var(--tracking-12);
-  color: var(--text-section);
+  color: var(--text-tertiary);
 }
 .hc-blog > aside nav ul {
   display: flex;
@@ -1557,11 +1557,8 @@ article:has(.markdown .theme-doc-toc-mobile) > .theme-doc-toc-mobile {
 }
 .hc-blog > aside nav [class*="sidebarItemLink_"] {
   display: block;
-  height: 32px;
+  min-height: 32px;
   padding: 7px 12px 7px 40px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
   border-radius: var(--radius-12);
   font-size: 12px;
   font-weight: 500;
@@ -1881,4 +1878,9 @@ a[class*="tag_"]:hover {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Only the lead video is cropped to the frame; inline uploads keep their shape. */
+.hc-blog__article .markdown > figure:not(:first-child) video {
+  object-fit: contain;
 }
