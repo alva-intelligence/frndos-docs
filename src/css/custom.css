@@ -281,7 +281,7 @@ body {
   line-height: 1;
 }
 
-/* Search dropdown — floating surface. */
+/* Search dropdown — floating surface. Ink highlight, no fill, no blue. */
 .navbar__search [class*="dropdownMenu_"] {
   --search-local-modal-background: var(--background-floating);
   --search-local-modal-shadow: var(--shadow-floating);
@@ -289,10 +289,11 @@ body {
   --search-local-hit-shadow: none;
   --search-local-hit-color: var(--text-primary);
   --search-local-muted-color: var(--text-tertiary);
-  --search-local-highlight-color: var(--text-primary);
+  --search-local-highlight-color: var(--background-sunken);
   --search-local-hit-active-color: var(--text-primary);
   --search-local-hit-height: 48px;
   --search-local-spacing: 8px;
+  max-width: calc(100vw - 2 * var(--ifm-navbar-padding-horizontal));
   border: 1px solid var(--stroke-default);
   border-radius: var(--radius-12);
 }
@@ -303,9 +304,117 @@ body {
 .navbar__search [class*="suggestion_"][class*="cursor_"] {
   background-color: var(--background-sunken) !important;
 }
-.navbar__search [class*="suggestion_"] mark {
+.navbar__search [class*="hitTitle_"] {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
+}
+.navbar__search [class*="hitPath_"] {
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
+}
+.navbar__search [class*="hitFooter_"],
+.navbar__search [class*="noResults_"] {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
+  color: var(--text-secondary);
+}
+.navbar__search [class*="hitFooter_"] a {
+  color: var(--text-secondary);
+}
+.navbar__search [class*="hitFooter_"] a:hover {
+  color: var(--text-primary);
+}
+.navbar__search [class*="noResults_"] {
+  padding: 16px 0;
+}
+.navbar__search [class*="noResultsIcon_"] {
+  margin-bottom: 8px;
+  color: var(--text-tertiary);
+}
+
+/* Matches: ink and heavier, never filled or blue — dropdown, /search results,
+ * and the target page (mark.js). */
+mark,
+.navbar__search [class*="suggestion_"] mark,
+.navbar__search [class*="suggestion_"][class*="cursor_"] mark {
+  padding: 0;
+  background: none;
   font-weight: 600;
-  text-decoration: none !important;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+/* /search page — .main-wrapper outranks the plugin's CSS module classes. */
+[class*="plugin-@easyops-cn"] .main-wrapper h1 {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: var(--tracking-24);
+}
+.main-wrapper [class*="searchQueryInput_"],
+.main-wrapper [class*="searchContextInput_"] {
+  height: 40px;
+  margin-bottom: 24px;
+  padding: 0 16px;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-full);
+  background-color: var(--background-sunken);
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
+  color: var(--text-primary);
+  transition: border-color var(--motion-slow) var(--ease-out);
+}
+.main-wrapper [class*="searchQueryInput_"]:hover {
+  border-color: var(--stroke-strong);
+}
+.main-wrapper [class*="searchQueryInput_"]:focus-visible {
+  border-color: var(--stroke-focus);
+  outline-offset: 0;
+}
+.main-wrapper [class*="searchQueryInput_"]::placeholder {
+  color: var(--text-tertiary);
+}
+[class*="plugin-@easyops-cn"] .main-wrapper > .container > section {
+  max-width: 720px;
+}
+[class*="plugin-@easyops-cn"] .main-wrapper > .container > p {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
+  color: var(--text-secondary);
+}
+.main-wrapper [class*="searchResultItem_"] {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--stroke-subtle);
+  overflow-wrap: anywhere;
+}
+.main-wrapper [class*="searchResultItem_"] > h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: var(--tracking-16);
+}
+.main-wrapper [class*="searchResultItem_"] > h2 a {
+  color: var(--text-primary);
+}
+.main-wrapper [class*="searchResultItemPath_"] {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
+  color: var(--text-secondary);
+}
+.main-wrapper [class*="searchResultItemSummary_"] {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
+  color: var(--text-secondary);
 }
 
 /* Mobile sidebar drawer (navbar toggle) */
