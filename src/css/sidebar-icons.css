@@ -24,7 +24,7 @@
 /**
  * Sidebar category icons. Docusaurus puts the `className` of a category's
  * _category_.json on its <li>; each hc-icon-<folder> class only sets
- * --hc-cat-icon, and one shared rule in custom.css masks it onto the row.
+ * --hc-cat-icon, and one shared rule below masks it onto the row.
  * A category without a class falls back to --hc-cat-icon-default, so a new
  * module still gets an icon.
  *

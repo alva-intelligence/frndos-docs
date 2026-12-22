@@ -100,7 +100,7 @@ html:root {
   --ifm-global-shadow-lw: none;
   --ifm-global-shadow-md: none;
   --ifm-global-shadow-tl: none;
-  --docusaurus-highlighted-code-line-bg: var(--background-sunken);
+  --docusaurus-highlighted-code-line-bg: var(--stroke-default);
 }
 [data-theme="dark"] {
   --ifm-menu-link-sublist-icon-filter: invert(100%) sepia(0%) saturate(0%)
@@ -185,9 +185,13 @@ body {
 }
 
 /* Right-hand menu (llms.txt) — quiet text button with a popover. */
+@media (min-width: 997px) {
+  .navbar__items--right .navbar__link {
+    display: inline-flex;
+  }
+}
 .navbar__items--right .navbar__link {
   height: 32px;
-  display: inline-flex;
   align-items: center;
   padding: 0 12px;
   border-radius: var(--radius-8);
@@ -945,7 +949,6 @@ pre,
 .token.function,
 .token.class-name {
   color: var(--text-primary) !important;
-  font-weight: 600;
 }
 .token.string,
 .token.char,
@@ -1424,4 +1427,20 @@ a[class*="tag_"]:hover {
   .button:active {
     transform: none;
   }
+}
+
+/* Review fixes: surfaces that would otherwise share one colour. */
+.hero--primary {
+  --ifm-hero-background-color: var(--background-shell);
+  --ifm-hero-text-color: var(--text-primary);
+}
+.markdown blockquote code,
+.markdown th code,
+.alert--info code,
+.alert--secondary code {
+  background-color: var(--background-default);
+}
+.markdown a.hash-link {
+  color: var(--text-tertiary);
+  text-decoration: none;
 }
