@@ -85,6 +85,7 @@ Module folders: `getting-started`, `brand-setup`, `studio`, `insights`, `researc
 
 ## Rules
 
+- **Aktifkan hook sebelum mengubah file.** Di awal kerja, jalankan `git config core.hooksPath`. Kalau hasilnya bukan `.githooks`, jalankan `npm run prepare` (cukup sekali per clone, tidak perlu bertanya ke user). Tanpa itu, hook `pre-push` yang mengecek `DOCS_BASELINE.md` tidak berjalan.
 - **`DOCS_BASELINE.md` wajib dibaca dan dicatat.** Sebelum memperbarui `docs/` atau `blog/`, baca file itu untuk tahu commit awal di `frnd-web`, `frnd-api-php`, dan `frnd-ai-services`. Setiap perubahan `docs/` atau `blog/` wajib menambah satu baris Riwayat: `maju` (SHA ikut diganti) hanya kalau seluruh rentang commit sudah diperiksa, selain itu `tetap` dengan alasan. `verify.mjs`, hook `pre-push`, dan CI menolak perubahan tanpa baris baru. Jangan melewatinya dengan `--no-verify`.
 - No AI attribution in commit messages.
 - Communicate in Bahasa Indonesia (proper nouns / technical terms stay original) — monorepo `.claude/rules/language.md`.
