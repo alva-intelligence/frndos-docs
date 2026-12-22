@@ -1872,3 +1872,13 @@ a[class*="tag_"]:hover {
   color: var(--text-tertiary);
   text-decoration: none;
 }
+
+/* The design shows the lead video without a caption; keep it for screen readers. */
+.hc-blog__article .markdown > figure:first-child figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
