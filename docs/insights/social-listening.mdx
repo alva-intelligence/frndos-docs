@@ -34,6 +34,10 @@ The top of the page sums up every topic: **Active Topics**, **Total Mentions · 
 
 Click a signal to open its topic. The **?** on a card explains the labels.
 
+### Inactive topics
+
+In **Radar → Listening**, inactive topics are hidden until you turn on **Show inactive**. With it on, **Sort** orders the list by **Active first** or **Inactive first**. Searching finds inactive topics either way.
+
 Below the signals, filter the list with **All topics**, **Critical**, **Watch** or **Calm**, or use **Search topics…**.
 
 Each topic card shows its status, how many mentions it had in the last 24 hours and how that changed, the sentiment split with its **Net** score, the time of the last spike, and the topic's keywords. A topic that isn't listening right now also shows **Syncing**, **Paused** or **Sync paused**.
@@ -86,7 +90,7 @@ The **Spikes & Alerts** tab shows a count when there are critical alerts. A noti
 
 ### Date range
 
-By default the war room shows **Live** data. To look back, open the date picker beside the tabs and pick **Today**, **Yesterday**, **Last 7 days**, **Last 30 days**, or **Custom** with your own dates and **Apply**.
+By default the war room shows **Live** data. To look back, open the date picker beside the tabs and pick **Today**, **Yesterday**, **Last 7 days**, **Last 30 days**, or **Custom** with your own dates and **Apply**. A custom range can cover up to 90 days.
 
 While a range is set, a line under the tabs says which days you're looking at, in WIB. Click **Back to live** to return.
 
@@ -99,6 +103,8 @@ Above the tabs, **Since you were last here** lists what changed since your last 
 Next to the topic's name, **Keywords · N** opens **Tracked keywords**: _"Mentions that match any of these keywords are collected."_ It lists each keyword with two counts for the period you picked, **Relevant** and **Low relevance**. A keyword can carry **Exact match** or **Paused**. When every keyword must appear with other terms, or never with some, the popover says so (_"Each keyword must appear with any of:"_ or _"Never with:"_). Keyword changes made at the source show up in frndOS within the hour.
 
 ## Voices and Sources
+
+Use **Search text or account…** on **Voices** to find a post by its words or by who wrote it.
 
 **Voices** shows the posts behind the conversation, curated by FRnD. Switch to **Show all** to see every mention, then narrow by **Platform**, **Sentiment** and **Theme**. Each mention shows a relevance chip (for example **Rel 82%**, or **Low 30%**). Point at it to read how closely the mention matches the topic. Low-relevance mentions, and mentions not scored yet, are hidden unless you tick **Include low relevance**, and they never count in the totals. **Sort** can order by relevance. Each post links to the original.
 
@@ -190,7 +196,14 @@ Click **Save changes**. When categories change, mentions are re-sorted into them
 
 Click **Share & export** in the war room.
 
-**Export file** downloads the topic's mentions as a CSV, for the **Last 24h**, **Last 7d** or **Last 30d**, or for the date range you're looking at. The filename is previewed first. If CSV export is off for the brand, the tab says to turn it on under **Settings › Alerts & sync › Export**.
+**Export file** gives you two formats:
+
+| Format | What's in it |
+|---|---|
+| **PDF report** | Summary, charts, alerts and top voices, ready to send |
+| **CSV data** | Every relevant mention, one per row |
+
+Choose the **Time window**: **Last 24h**, **Last 7d**, **Last 30d**, the date range you're looking at, or a **Custom range**. The filename is previewed first. If CSV export is off for the brand, the tab says to turn it on under **Settings › Alerts & sync › Export**.
 
 **Shareable link** creates a view-only link to this topic only: _"Recipients can't see other topics or Insights tabs."_ You can set:
 
@@ -219,11 +232,8 @@ These are shown in the war room but not available yet:
 |---|---|
 | **Risk Scenarios** and **Playbook** tabs | Coming soon |
 | **Briefing** in the War Room Active ribbon | Coming soon |
-| **Send report** in Share & export | Coming soon |
-| **PDF** and image export | Coming soon. CSV is available |
 | **Duplicate** and **Archive or delete…** on a topic | Coming soon |
 | **AI context** files and instructions on a topic | Coming soon |
-| **Integration**, **Plan & usage**, **Demo mode** and **Data & reset** in settings | Not editable yet |
 
 ## FAQ
 
