@@ -331,13 +331,11 @@ body {
     min-width: 0;
   }
 
-  /* Blog + search + plain pages: whole content row inside the card. */
-  .blog-wrapper .main-wrapper,
+  /* Search + plain pages: content row inside a card. */
   .plugin-pages .main-wrapper,
   [class*="plugin-@easyops-cn"] .main-wrapper {
     padding: 0 var(--frnd-shell-gutter) var(--frnd-shell-gutter);
   }
-  .blog-wrapper .main-wrapper > .container,
   .plugin-pages .main-wrapper > .container,
   [class*="plugin-@easyops-cn"] .main-wrapper > .container {
     max-width: none;
@@ -346,6 +344,42 @@ body {
     background-color: var(--background-default);
     border-radius: var(--frnd-shell-radius);
     min-height: calc(100vh - var(--ifm-navbar-height) - var(--frnd-shell-gutter));
+  }
+
+  /* What's New: same shell as Guides — 272px sidebar, flat 720px column. */
+  .blog-wrapper .main-wrapper > .container {
+    max-width: none;
+    margin: 0 !important;
+    padding: 0;
+  }
+  .blog-wrapper .main-wrapper > .container > .row {
+    flex-wrap: nowrap;
+    margin: 0;
+    min-height: calc(100vh - var(--ifm-navbar-height));
+  }
+  .blog-wrapper .main-wrapper aside.col--3 {
+    flex: 0 0 272px;
+    max-width: 272px;
+    padding: 8px;
+    background-color: var(--background-shell);
+  }
+  .blog-wrapper .main-wrapper main {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    margin-left: 0;
+    padding: 32px 48px 48px;
+    background-color: var(--background-default);
+    border-left: 1px solid var(--stroke-subtle);
+  }
+  .blog-wrapper .main-wrapper main > * {
+    max-width: 720px;
+  }
+  .blog-wrapper .main-wrapper .row > .col--2 {
+    flex: 0 0 calc(200px + 2 * var(--ifm-spacing-horizontal));
+    max-width: calc(200px + 2 * var(--ifm-spacing-horizontal));
+    padding-top: 32px;
+    background-color: var(--background-default);
   }
 }
 
@@ -1038,19 +1072,27 @@ pre,
 /* ==========================================================================
  * 13. Blog (What's New)
  * ========================================================================== */
+.blog-wrapper aside nav {
+  top: calc(var(--ifm-navbar-height) + 8px);
+  max-height: calc(100vh - var(--ifm-navbar-height) - 16px);
+}
 .blog-wrapper aside nav [class*="sidebarItemTitle_"] {
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--text-secondary);
   margin-bottom: 8px !important;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
+  color: var(--text-tertiary);
 }
 .blog-wrapper aside nav [class*="sidebarItemLink_"] {
   display: block;
+  min-height: 32px;
   padding: 6px 8px;
-  border-radius: var(--radius-6);
+  border-radius: var(--radius-8);
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
   color: var(--text-secondary);
   transition: background-color var(--motion-fast) var(--ease-out),
     color var(--motion-fast) var(--ease-out);
@@ -1069,18 +1111,13 @@ pre,
   margin-top: 0 !important;
 }
 .blog-wrapper article header h2,
-.blog-wrapper article header h1 {
+.blog-wrapper article header h1,
+.blog-post-page article header h1 {
   font-size: 24px;
   font-weight: 600;
   line-height: 32px;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-24);
   margin-bottom: 8px;
-}
-.blog-post-page article header h1 {
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 38px;
-  letter-spacing: -0.02em;
 }
 .blog-wrapper article header h2 a {
   color: var(--text-primary);
@@ -1093,6 +1130,7 @@ pre,
 .blog-wrapper article header [class*="container_"] {
   font-size: 12px;
   line-height: 18px;
+  letter-spacing: var(--tracking-12);
   color: var(--text-tertiary);
 }
 .blog-list-page article + article {
@@ -1114,13 +1152,16 @@ pre,
   width: 32px;
   height: 32px;
 }
-/* Tags — Chip */
+/* Tags — neutral Badge */
 a[class*="tag_"] {
+  padding: 2px 8px;
   border: 1px solid var(--stroke-default);
   border-radius: var(--radius-full);
   background-color: var(--background-sunken);
   font-size: 12px;
   font-weight: 500;
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
   color: var(--text-secondary);
 }
 a[class*="tag_"]:hover {
@@ -1128,10 +1169,26 @@ a[class*="tag_"]:hover {
   color: var(--text-primary);
   text-decoration: none;
 }
-/* Blog "Read more" + pagination */
+/* "Read more" — secondary button. The list view renders it only when a post
+ * has a truncate marker, which Tina's parser forbids, so it is styled, not forced. */
 .blog-wrapper footer a[aria-label^="Read more"] {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-full);
+  background-color: var(--background-sunken);
   font-size: 13px;
   font-weight: 500;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
+  color: var(--text-primary);
+  transition: border-color var(--motion-fast) var(--ease-out);
+}
+.blog-wrapper footer a[aria-label^="Read more"]:hover {
+  border-color: var(--stroke-strong);
+  text-decoration: none;
 }
 
 /* ==========================================================================
