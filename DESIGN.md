@@ -38,7 +38,7 @@ Frames used by the implementation plan (Daylight / Midnight where both exist):
 | Mobile search dropdown (Daylight only) | `0RFDLSdH79` |
 | Mobile `/search` (Daylight only) | `DegO3DcJ15` |
 
-The implementation used Library tokens and plan geometry. Direct visual comparison against these frames is still pending.
+Daylight desktop and mobile frames were compared by measured geometry and computed style, and the result was approved in a local review (2026-12-22). Midnight, hover and focus states were not compared frame by frame. After that review the recent-post titles were allowed to wrap, so those rows differ from the frame.
 
 ## Themes
 
@@ -154,6 +154,7 @@ Only swizzle when CSS cannot do it. Current swizzles:
 | `BlogPostItem/Footer` | Tag badges and "Read more" on list and tag pages |
 | `BlogListPaginator` | "Older entries / Next page" card |
 | `Navbar/MobileSidebar/Layout` | One scrolling list in the drawer: links on top, Guides tree below. The stock drawer slides between two panels |
+| `NotFound/Content` | 404 page with the Help Center frnd face |
 | `Icon/*` | Existing Phosphor replacements for stock theme icons |
 
 `src/theme/MDXComponents.js` also wraps `h1` (mobile "On this page" under the title) and `td` (short table labels), both on docs pages only so the blog feeds stay byte-identical.
@@ -181,10 +182,6 @@ Transitions use 150–220ms with `--ease-out`. Under `prefers-reduced-motion: re
 - Don't add a PP Mori file or `@font-face`.
 - Don't change `docusaurus.config.js` feed items, `plugins/llms-txt.js`, `config/docusaurus/index.json` shape, or the search plugin options for styling reasons (`searchBarShortcutHint: false` and `searchBarPosition: "right"` are set for the design).
 - Don't restore the old `--frnd-*` and `--app-*` token names.
-
-## frnd face (Help Center variant)
-
-`src/components/FrndFace` ports frnd-web `FrndFace` (keycap D) and adds a pixel headset with mic (Doop canvas "Identity · frnd face", page "Help Center", variant B; accessory approved for the Help Center only). Used in the topbar (32px, the one animated face), on the Welcome page (72px, happy), on the 404 page (72px, sad) and, as `static/img/frnd-face-help-sad.svg`, in the search empty states. Hidden in the topbar at 576px and below. Do not use it inside the app, in the logo, or recoloured.
 
 ## frnd face (Help Center variant)
 
