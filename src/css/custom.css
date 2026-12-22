@@ -548,8 +548,9 @@ mark,
 .navbar-sidebar__brand .navbar__brand {
   flex: 1;
 }
+/* !important beats the margin-right--md utility on the toggle. */
 .navbar-sidebar__brand [class*="toggle_"] {
-  margin: 0;
+  margin: 0 !important;
 }
 .navbar-sidebar__close {
   display: flex;
