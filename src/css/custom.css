@@ -1641,16 +1641,16 @@ article:has(.markdown .theme-doc-toc-mobile) > .theme-doc-toc-mobile {
   }
 }
 
-/* List page: each post stops at its first divider or section heading. */
-.blog-list-page .markdown > hr,
-.blog-list-page .markdown > hr ~ *,
-.blog-list-page .markdown > h2,
-.blog-list-page .markdown > h2 ~ *,
-.blog-list-page .markdown > h1,
-.blog-list-page .markdown > figure figcaption {
+/* List and tag pages: each post stops at its first divider or section heading. */
+:is(.blog-list-page, .blog-tags-post-list-page) .markdown > hr,
+:is(.blog-list-page, .blog-tags-post-list-page) .markdown > hr ~ *,
+:is(.blog-list-page, .blog-tags-post-list-page) .markdown > h2,
+:is(.blog-list-page, .blog-tags-post-list-page) .markdown > h2 ~ *,
+:is(.blog-list-page, .blog-tags-post-list-page) .markdown > h1,
+:is(.blog-list-page, .blog-tags-post-list-page) .markdown > figure figcaption {
   display: none;
 }
-.blog-list-page .hc-blog__article > article {
+:is(.blog-list-page, .blog-tags-post-list-page) .hc-blog__article > article {
   margin-bottom: 32px !important;
   padding-bottom: 32px;
   border-bottom: 1px solid var(--stroke-subtle);
@@ -1731,7 +1731,7 @@ article:has(.markdown .theme-doc-toc-mobile) > .theme-doc-toc-mobile {
 
 /* The .markdown clearfix stops margin collapsing, so the list page's footer
  * only adds what the last paragraph's 12px leaves of the 16px gap. */
-.blog-list-page .hc-blog__article .hc-post-footer {
+:is(.blog-list-page, .blog-tags-post-list-page) .hc-blog__article .hc-post-footer {
   margin-top: 4px;
 }
 
