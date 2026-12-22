@@ -1,0 +1,10 @@
+.stack {
+  display: block;
+  overflow-y: auto;
+  transform: none;
+  transition: none;
+}
+
+.stack > :global(.navbar-sidebar__item) {
+  width: 100%;
+}
