@@ -166,7 +166,7 @@ Transitions use 150–220ms with `--ease-out`. Under `prefers-reduced-motion: re
 
 ## Translations
 
-`i18n/en/code.json` holds only the two paginator labels ("Older entries", "Newer entries"). The site is English-only. Search text keeps the plugin defaults. The empty-state hint is CSS `content` in `custom.css`, and the two pager labels "Previous page" / "Next page" use the defaults in `BlogListPaginator`. Do not run `write-translations` and commit its other output; it overrides navbar and footer labels that TinaCMS edits through JSON.
+`i18n/en/code.json` holds only the labels the design words differently: the paginator labels ("Older entries", "Newer entries", "Older post", "Newer post"), the search placeholder ("Search guides") and the search results title. The site is English-only. The empty-state hint is CSS `content` in `custom.css`, and the two pager labels "Previous page" / "Next page" use the defaults in `BlogListPaginator`. Do not run `write-translations` and commit its other output; it overrides navbar and footer labels that TinaCMS edits through JSON.
 
 ## Do
 

@@ -73,7 +73,7 @@ Module folders: `getting-started`, `brand-setup`, `studio`, `insights`, `researc
 
 ## Gotchas
 
-- **Not bilingual yet.** README claims ID/EN with default `id`, but config is `locales: ["en"]`, default `en`. `i18n/en/code.json` exists only for two paginator labels ("Older entries" / "Newer entries"); there is no other `i18n/` tree, and no content is translated. Do not commit other `write-translations` output (it overrides navbar/footer labels edited through TinaCMS JSON). Site is English-only today. Adding ID means building the i18n config + tree from scratch.
+- **Not bilingual yet.** README claims ID/EN with default `id`, but config is `locales: ["en"]`, default `en`. `i18n/en/code.json` exists only for a few English UI labels the design words differently (paginators, search placeholder, search results title); there is no other `i18n/` tree, and no content is translated. Do not commit other `write-translations` output (it overrides navbar/footer labels edited through TinaCMS JSON). Site is English-only today. Adding ID means building the i18n config + tree from scratch.
 - **Legacy `config/sidebar/index.json`** references folders that no longer exist (`brand-settings/`, `creative-brief/`, `account-settings/`). Ignore it.
 - **Package manager is npm**, even though `.yarnrc.yml` and `.npmrc` (`engine-strict=true`) are present. Use `npm ci` / `npm run …`.
 - `tina/__generated__` and `static/admin` are generated — never hand-edit, never commit (gitignored).
