@@ -18,6 +18,7 @@ import SearchBar from "@theme/SearchBar";
 import NavbarMobileSidebarToggle from "@theme/Navbar/MobileSidebar/Toggle";
 import NavbarLogo from "@theme/Navbar/Logo";
 import NavbarSearch from "@theme/Navbar/Search";
+import TopbarFace from "@site/src/components/FrndFace/Topbar";
 import styles from "./styles.module.css";
 
 function useNavbarItems() {
@@ -66,6 +67,7 @@ export default function NavbarContent() {
       left={
         <>
           {!mobileSidebar.disabled && <NavbarMobileSidebarToggle />}
+          <TopbarFace />
           <NavbarLogo />
         </>
       }

@@ -4,6 +4,7 @@ import useIsBrowser from "@docusaurus/useIsBrowser";
 import { useDoc } from "@docusaurus/theme-common/internal";
 import DocItemTOCMobile from "@theme-original/DocItem/TOC/Mobile";
 import MDXComponents from "@theme-original/MDXComponents";
+import FrndFace from "@site/src/components/FrndFace";
 import CodeBlock from "@theme-original/CodeBlock";
 import Details from "@theme/Details";
 import Tabs from "@theme-original/Tabs";
@@ -56,11 +57,20 @@ const DocTocUnderTitle = () => {
 // then the theme's own copy above the article stays (custom.css).
 const PageTitle = (props) => {
   const isBrowser = useIsBrowser();
-  const isDocsPage = useLocation().pathname.startsWith("/docs/");
+  const { pathname } = useLocation();
+  const isDocsPage = pathname.startsWith("/docs/");
+  // Rendered here, not in intro.mdx, so TinaCMS authors cannot drop it.
+  const isWelcome = pathname.replace(/\/$/, "") === "/docs/intro";
   const Title = MDXComponents.h1;
 
   return (
     <>
+      {isWelcome && (
+        // Room above for the headset, which sits outside the key.
+        <div style={{ margin: "36px 0 20px" }}>
+          <FrndFace face="happy" size={72} />
+        </div>
+      )}
       <Title {...props} />
       {isBrowser && isDocsPage && <DocTocUnderTitle />}
     </>

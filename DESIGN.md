@@ -181,3 +181,11 @@ Transitions use 150–220ms with `--ease-out`. Under `prefers-reduced-motion: re
 - Don't add a PP Mori file or `@font-face`.
 - Don't change `docusaurus.config.js` feed items, `plugins/llms-txt.js`, `config/docusaurus/index.json` shape, or the search plugin options for styling reasons (`searchBarShortcutHint: false` and `searchBarPosition: "right"` are set for the design).
 - Don't restore the old `--frnd-*` and `--app-*` token names.
+
+## frnd face (Help Center variant)
+
+`src/components/FrndFace` ports frnd-web `FrndFace` (keycap D) and adds a pixel headset with mic (Doop canvas "Identity · frnd face", page "Help Center", variant B; accessory approved for the Help Center only). Used in the topbar (32px, the one animated face), on the Welcome page (72px, happy), on the 404 page (72px, sad) and, as `static/img/frnd-face-help-sad.svg`, in the search empty states. Hidden in the topbar at 576px and below. Do not use it inside the app, in the logo, or recoloured.
+
+## frnd face (Help Center variant)
+
+`src/components/FrndFace` ports frnd-web `FrndFace` (keycap D) and adds a pixel headset with mic (Doop canvas "Identity · frnd face", page "Help Center", variant B; accessory approved for the Help Center only). Used in the topbar (32px, the one animated face), on the Welcome page (72px, happy), on the 404 page (72px, sad) and, as `static/img/frnd-face-help-sad.svg`, in the search empty states. Hidden in the topbar at 576px and below. Do not use it inside the app, in the logo, or recoloured.

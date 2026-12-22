@@ -1,0 +1,17 @@
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 64px;
+  text-align: center;
+}
+.notFound h1 {
+  margin: 16px 0 0;
+  font-size: 24px;
+  line-height: 32px;
+}
+.notFound p {
+  margin: 0;
+  color: var(--text-secondary);
+}

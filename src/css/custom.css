@@ -397,8 +397,13 @@ body {
   color: var(--text-secondary);
 }
 .navbar__search [class*="noResultsIcon_"] {
-  margin-bottom: 8px;
-  color: var(--text-tertiary);
+  width: 76px;
+  height: 81px;
+  margin: 0 auto 8px;
+  background: url("/img/frnd-face-help-sad.svg") center / contain no-repeat;
+}
+.navbar__search [class*="noResultsIcon_"] svg {
+  display: none;
 }
 
 /* Matches: ink and heavier, never filled or blue — dropdown, /search results,
@@ -480,18 +485,10 @@ mark,
 }
 [class*="plugin-@easyops-cn"] .main-wrapper > .container > p:has(+ section:empty)::before {
   content: "";
-  width: 36px;
-  height: 36px;
+  width: 101px;
+  height: 108px;
   margin-bottom: 16px;
-  border-radius: var(--radius-full);
-  background-color: var(--background-sunken);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%235B6070'><path d='M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z'/></svg>");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 20px;
-}
-[data-theme="dark"] [class*="plugin-@easyops-cn"] .main-wrapper > .container > p:has(+ section:empty)::before {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23B4B4B4'><path d='M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z'/></svg>");
+  background: url("/img/frnd-face-help-sad.svg") center / contain no-repeat;
 }
 [class*="plugin-@easyops-cn"] .main-wrapper > .container > p:has(+ section:empty)::after {
   content: "Try another word, or browse the Guides.";
@@ -1893,5 +1890,12 @@ a[class*="tag_"]:hover {
     display: block;
     max-width: 100%;
     overflow-x: auto;
+  }
+}
+
+/* Help Center frnd face: hide the topbar one on phones, where the logo needs the room. */
+@media (max-width: 576px) {
+  .navbar__items a[aria-label="Help Center home"] {
+    display: none;
   }
 }
