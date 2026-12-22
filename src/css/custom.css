@@ -1884,3 +1884,12 @@ a[class*="tag_"]:hover {
 .hc-blog__article .markdown > figure:not(:first-child) video {
   object-fit: contain;
 }
+
+/* Narrow desktop: the article column is under 720px, so wide tables scroll. */
+@media (min-width: 997px) and (max-width: 1319px) {
+  .markdown table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
