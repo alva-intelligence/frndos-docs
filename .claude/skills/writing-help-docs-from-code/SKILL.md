@@ -36,10 +36,23 @@ git -C ../frnd-web ls-tree -r --name-only $P -- "src/app/(dashboard)" | grep -i 
 - A file missing from production (`git cat-file -e "$P:<path>"` fails) is unreleased. Search with `git grep` first, since functions move.
 - A commit not in production (`git merge-base --is-ancestor <sha> $P` fails) is unreleased, whatever a note or commit message says.
 - Production wins over `develop`. Never `checkout`, `switch`, `pull` or `reset` in these repos.
-- A repo with no `production` branch (`frnd-ai-services`, `frnd-clickhouse-api`): list its remote branches, test the commit against each (`git merge-base --is-ancestor <sha> origin/<branch>`), name the branch you used, and say in the report that it is not confirmed as deployed. Write the fix only with that caveat, or ask.
+- `frnd-ai-services` has no `production` branch: read `origin/frndos-main`, which receives the release merges (`main` is stale). Say in the report that it is not confirmed as the deployed branch.
+- Any other repo with no `production` branch (`frnd-clickhouse-api`): list its remote branches, test the commit against each (`git merge-base --is-ancestor <sha> origin/<branch>`), name the branch you used, and say in the report that it is not confirmed as deployed. Write the fix only with that caveat, or ask.
 - Branch is not deploy. `origin/production` is the best evidence, not proof.
 
 If you catch yourself running `grep`/`cat` on `../frnd-web/src`, stop: that reads the checkout.
+
+## Start from the baseline
+
+Read `DOCS_BASELINE.md` (repo root) before anything else. Its **Docs** column gives the last commit already covered per repo. Fetch each branch in the table, write down its tip SHA now, and list the unread range:
+
+```bash
+git -C ../frnd-web log --no-merges --format='%h %cs %s' <docs baseline>..<tip SHA>
+```
+
+- "Update the docs" with no keyword or note: this range is the work list. Classify every user-facing commit in it.
+- Keyword or release note: the range is where to look first. The feature itself may be older, so do not limit the search to it.
+- Baseline is not an ancestor of the branch: stop and report. Do not guess a start point.
 
 ## Reading a release note (Lark)
 
@@ -192,7 +205,7 @@ cd ../frndos-docs
 NODE_OPTIONS=--max-old-space-size=8192 npx docusaurus build   # or npm run build-local when no dev server runs
 grep -rn "TODO" docs/        # must be EMPTY
 grep -rn "{#" docs/          # must be EMPTY
-node verify.mjs              # must report broken=0
+node verify.mjs              # must report broken=0; BASELINE passes after step 10
 ```
 
 Do not kill the user's dev server; use the `npx docusaurus build` form. Re-run after every edit round, including edits that only remove a sentence. Done when the build reaches `Generated static files`, `verify.mjs` reports `broken=0`, and the em dash count is reported per touched file. A green Docusaurus build does not prove the article is editable in Tina; only `verify.mjs` does.
@@ -201,7 +214,18 @@ Do not kill the user's dev server; use the `npx docusaurus build` form. Re-run a
 
 Repo root, never under `docs/`. Reconcile it every run: keep still-open rows with their human wording, remove resolved ones, add new gaps. One section per doc file ordered by category `position` then `sidebar_position`; rows have section heading, type (📸 screenshot, ✍️ confirm-from-live-UI, 🔒 third-party/iframe) and what to do. Update `_Last updated:_` from `date +%F`. With no gaps left keep the file with "_All docs complete — no manual follow-ups._". Done when `grep -rn "TODO" docs/` is empty and the ledger matches the docs.
 
+### 10. Record the baseline (mandatory)
+
+Add one `docs` row at the end of the history table in `DOCS_BASELINE.md`, following the rules in that file:
+
+- `maju` only when every user-facing commit in the range is written, or skipped with a reason in `DOCS_TODO.md`. Set the Docs SHA to the tip you wrote down at the start.
+- `tetap` with a reason for a single feature or part of a note. The SHA stays.
+
+Then run `node verify.mjs` again. It fails without the row, and so do the `pre-push` hook and CI. Never pick `maju` just to pass: `tetap` passes too, and a false `maju` hides unread commits.
+
 ## Report at the end of each turn
+
+Start with one line: `Baseline: maju <old> ke <new>` per repo, or `Baseline: tetap, karena <reason>`.
 
 Give: the production commits read (web and api, with dates), a table of items written (file, what), items skipped with the reason, claims you could not verify (flag rollout unknown, branch not confirmed deployed, item not found), pre-existing em dash overshoot, and the build and `verify.mjs` results. Offer the next batch.
 

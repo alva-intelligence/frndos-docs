@@ -21,11 +21,15 @@ Two contracts make a post shippable, and both are checked by a script, not by ey
 
 ## Workflow
 
+### 0. Read the baseline
+
+Read `DOCS_BASELINE.md` (repo root). Its **News** column gives the last commit already covered per repo. Fetch each branch in the table, write down its tip SHA now, and use `<news baseline>..<tip SHA>` as the range for "derive from git log". With a brief, the range shows what the brief may have missed. If the baseline is not an ancestor of the branch, stop and report.
+
 ### 1. Read the brief
 
 - **Lark URL** → read it via the `lark` MCP server exactly as in `writing-help-docs-from-code` step 0. Auth wall or empty → stop and ask the user to paste it.
 - **Track file / pasted text** → read it in full.
-- **Keyword only** → ask the user (via `ask_user_question`) for the release brief or the date range; offer "derive from frnd-web git log" as an option (the log of `origin/production`, not `develop`).
+- **Keyword only** → ask the user (via `ask_user_question`) for the release brief or the date range; offer "derive from frnd-web git log" as an option (the step 0 range on `origin/production`, not `develop`).
 
 Done when: you hold a numbered **claim list**, one line per feature the post would announce.
 
@@ -195,7 +199,7 @@ Links are absolute site paths (`/docs/...`, `/blog/<slug>`), never relative. Pun
 ```bash
 cd ../frndos-docs
 node .claude/skills/writing-news-posts/check-post.mjs blog/<file>.mdx   # errors=0
-node verify.mjs                                                          # broken=0
+node verify.mjs                                                          # broken=0; BASELINE passes after step 7
 npm run build-local          # or, if a dev server holds the Tina ports:
 NODE_OPTIONS=--max-old-space-size=8192 npx docusaurus build
 ```
@@ -204,8 +208,9 @@ NODE_OPTIONS=--max-old-space-size=8192 npx docusaurus build
 
 Done when: all three commands are green on the final file.
 
-### 7. Ledger and report
+### 7. Baseline, ledger and report
 
+- **Baseline (mandatory):** add one `news` row at the end of the history table in `DOCS_BASELINE.md`, following the rules in that file. `maju` only when the whole range was checked for news; set the News SHA to the tip from step 0. Otherwise `tetap` with a reason. A false `maju` hides unread commits. Rerun `node verify.mjs`: it fails without the row, and so do the `pre-push` hook and CI. Report `Baseline: maju <old> ke <new>` or `Baseline: tetap, karena <reason>`.
 - Placeholder thumbnail, missing screenshot, or a claim that needs live-UI confirmation → add a row to `DOCS_TODO.md` under a `## What's New (blog)` section at the end (`### blog/<file>.mdx — <title>`, same table columns, refresh `_Last updated:_`).
 - Report to the user: the file path, the URL `/blog/<slug>`, which claims were dropped and why, and which features have no help article yet.
 - No git operations unless asked. The user publishes with `npm run publish`.
