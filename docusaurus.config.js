@@ -176,6 +176,7 @@ const config = {
         highlightSearchTermsOnTargetPage: true,
         explicitSearchResultPath: true,
         searchBarShortcutHint: false,
+        searchBarPosition: "right",
       },
     ],
   ],

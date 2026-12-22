@@ -30,8 +30,6 @@ html:root {
   --ifm-navbar-padding-vertical: 0;
   --ifm-navbar-item-padding-horizontal: 4px;
   --ifm-navbar-item-padding-vertical: 0;
-  --frnd-shell-gutter: 8px;
-  --frnd-shell-radius: 16px;
 
   /* Menu — SidebarMenuItem: 32px row, 8px inset and radius */
   --ifm-menu-link-padding-horizontal: 8px;
@@ -292,54 +290,111 @@ body {
   outline-offset: 2px;
 }
 
-/* Search dropdown — floating surface. Ink highlight, no fill, no blue. */
-.navbar__search [class*="dropdownMenu_"] {
-  --search-local-modal-background: var(--background-floating);
-  --search-local-modal-shadow: var(--shadow-floating);
+/* Search dropdown — 420px floating panel, 52px rows. */
+.navbar__search [class*="dropdownMenu_"][class*="dropdownMenu_"] {
+  --search-local-modal-width: 420px;
+  --search-local-modal-width-sm: 340px;
+  --search-local-modal-background: var(--background-raised);
+  --search-local-modal-shadow: 0 0 0 1px var(--stroke-default),
+    0 2px 4px -2px rgb(11 11 15 / 0.12), 0 12px 28px -12px rgb(11 11 15 / 0.24);
   --search-local-hit-background: transparent;
   --search-local-hit-shadow: none;
   --search-local-hit-color: var(--text-primary);
   --search-local-muted-color: var(--text-tertiary);
   --search-local-highlight-color: var(--background-sunken);
   --search-local-hit-active-color: var(--text-primary);
-  --search-local-hit-height: 48px;
-  --search-local-spacing: 8px;
-  max-width: calc(100vw - 2 * var(--ifm-navbar-padding-horizontal));
-  border: 1px solid var(--stroke-default);
+  --search-local-hit-height: 52px;
+  --search-local-spacing: 6px;
+  max-width: calc(100vw - 16px);
+  margin-top: 4px;
   border-radius: var(--radius-12);
 }
-.navbar__search [class*="suggestion_"] {
+.navbar__search [class*="suggestion_"][class*="suggestion_"][class*="suggestion_"][class*="suggestion_"] {
+  gap: 10px;
+  margin-bottom: 0;
+  padding: 0 10px;
   border-radius: var(--radius-8);
-  transition: background-color var(--motion-fast) var(--ease-out);
 }
 .navbar__search [class*="suggestion_"][class*="cursor_"] {
   background-color: var(--background-sunken) !important;
 }
+.navbar__search [class*="hitTree_"] {
+  display: none;
+}
+/* One file glyph for every hit. */
+.navbar__search [class*="hitIcon_"] {
+  width: 16px;
+  height: 16px;
+  color: var(--text-tertiary);
+  background-color: currentColor;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><path d='M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z'/></svg>") center / contain no-repeat;
+}
+.navbar__search [class*="hitIcon_"] svg {
+  display: none;
+}
+.navbar__search [class*="hitWrapper_"] {
+  margin: 0;
+  font-weight: 400;
+}
 .navbar__search [class*="hitTitle_"] {
-  font-size: 13px;
-  line-height: 18px;
-  letter-spacing: var(--tracking-13);
+  font-size: 14px;
+  line-height: 20px;
 }
 .navbar__search [class*="hitPath_"] {
   font-size: 12px;
   line-height: 18px;
-  letter-spacing: var(--tracking-12);
+  color: var(--text-secondary) !important;
 }
-.navbar__search [class*="hitFooter_"],
-.navbar__search [class*="noResults_"] {
-  font-size: 13px;
-  line-height: 18px;
-  letter-spacing: var(--tracking-13);
+/* Return key on the highlighted row. */
+.navbar__search [class*="hitAction_"] {
+  display: none;
+}
+.navbar__search [class*="cursor_"] [class*="hitAction_"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 20px;
+  border-radius: var(--radius-6);
+  background: var(--background-default);
+  box-shadow: inset 0 0 0 1px var(--stroke-default),
+    inset 0 -1px 0 var(--stroke-strong);
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-secondary);
+}
+.navbar__search [class*="cursor_"] [class*="hitAction_"]::before {
+  content: "↵";
+}
+.navbar__search [class*="hitAction_"] svg {
+  display: none;
+}
+.navbar__search [class*="hitFooter_"] {
+  margin-top: 6px;
+  border-top: 1px solid var(--stroke-subtle);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
 }
 .navbar__search [class*="hitFooter_"] a {
-  color: var(--text-secondary);
-}
-.navbar__search [class*="hitFooter_"] a:hover {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 4px;
   color: var(--text-primary);
+  text-decoration: none;
+}
+.navbar__search [class*="hitFooter_"] a::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><path d='M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z'/></svg>") center / contain no-repeat;
 }
 .navbar__search [class*="noResults_"] {
   padding: 16px 0;
+  color: var(--text-secondary);
 }
 .navbar__search [class*="noResultsIcon_"] {
   margin-bottom: 8px;
@@ -358,44 +413,92 @@ mark,
   text-decoration: none;
 }
 
-/* /search page — .main-wrapper outranks the plugin's CSS module classes. */
+/* /search page — no card: a centred 720px column. */
+[class*="plugin-@easyops-cn"] .main-wrapper > .container {
+  width: 100%;
+  max-width: 752px;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 16px 16px 48px;
+}
+@media (min-width: 997px) {
+  [class*="plugin-@easyops-cn"] .main-wrapper > .container {
+    padding-top: 32px;
+  }
+}
 [class*="plugin-@easyops-cn"] .main-wrapper h1 {
+  margin: 0;
   font-size: 24px;
+  font-weight: 600;
   line-height: 32px;
   letter-spacing: var(--tracking-24);
 }
+[class*="plugin-@easyops-cn"] .main-wrapper .row {
+  margin: 16px 0 20px;
+}
+[class*="plugin-@easyops-cn"] .main-wrapper .row > .col {
+  padding: 0;
+}
 .main-wrapper [class*="searchQueryInput_"],
 .main-wrapper [class*="searchContextInput_"] {
+  display: block;
   height: 40px;
-  margin-bottom: 24px;
-  padding: 0 16px;
-  border: 1px solid var(--stroke-default);
-  border-radius: var(--radius-full);
-  background-color: var(--background-sunken);
+  margin: 0;
+  padding: 0 12px 0 44px;
+  border: 0;
+  border-radius: var(--radius-16);
+  background: var(--background-sunken) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%235B6070'><path d='M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z'/></svg>") 12px center / 20px no-repeat;
   font-family: var(--font-text);
   font-size: 14px;
   line-height: 20px;
   letter-spacing: var(--tracking-14);
   color: var(--text-primary);
-  transition: border-color var(--motion-slow) var(--ease-out);
 }
-.main-wrapper [class*="searchQueryInput_"]:hover {
-  border-color: var(--stroke-strong);
-}
-.main-wrapper [class*="searchQueryInput_"]:focus-visible {
-  border-color: var(--stroke-focus);
-  outline-offset: 0;
+[data-theme="dark"] .main-wrapper [class*="searchQueryInput_"] {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23B4B4B4'><path d='M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z'/></svg>");
 }
 .main-wrapper [class*="searchQueryInput_"]::placeholder {
   color: var(--text-tertiary);
 }
-[class*="plugin-@easyops-cn"] .main-wrapper > .container > section {
-  max-width: 720px;
-}
 [class*="plugin-@easyops-cn"] .main-wrapper > .container > p {
-  font-size: 14px;
+  margin: 0 0 4px;
+  font-size: 12px;
   line-height: 20px;
-  letter-spacing: var(--tracking-14);
+  color: var(--text-secondary);
+}
+/* Empty state: the plugin renders the message, then an empty section. */
+[class*="plugin-@easyops-cn"] .main-wrapper > .container > p:has(+ section:empty) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: center;
+  color: var(--text-primary);
+}
+[class*="plugin-@easyops-cn"] .main-wrapper > .container > p:has(+ section:empty)::before {
+  content: "";
+  width: 36px;
+  height: 36px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--background-sunken);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%235B6070'><path d='M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z'/></svg>");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 20px;
+}
+[data-theme="dark"] [class*="plugin-@easyops-cn"] .main-wrapper > .container > p:has(+ section:empty)::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23B4B4B4'><path d='M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z'/></svg>");
+}
+[class*="plugin-@easyops-cn"] .main-wrapper > .container > p:has(+ section:empty)::after {
+  content: "Try another word, or browse the Guides.";
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
   color: var(--text-secondary);
 }
 .main-wrapper [class*="searchResultItem_"] {
@@ -404,8 +507,9 @@ mark,
   overflow-wrap: anywhere;
 }
 .main-wrapper [class*="searchResultItem_"] > h2 {
+  margin: 0 0 2px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 24px;
   letter-spacing: var(--tracking-16);
 }
@@ -413,18 +517,17 @@ mark,
   color: var(--text-primary);
 }
 .main-wrapper [class*="searchResultItemPath_"] {
-  margin: 4px 0 0;
+  margin: 0;
   font-size: 12px;
   line-height: 18px;
   letter-spacing: var(--tracking-12);
   color: var(--text-secondary);
 }
 .main-wrapper [class*="searchResultItemSummary_"] {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   font-size: 14px;
   font-style: normal;
-  line-height: 20px;
-  letter-spacing: var(--tracking-14);
+  line-height: 22px;
   color: var(--text-secondary);
 }
 
@@ -451,7 +554,7 @@ mark,
  * 3. Shell — flat Guides surface beside the sidebar
  * ========================================================================== */
 .main-wrapper {
-  background-color: var(--background-shell);
+  background-color: var(--background-default);
 }
 
 @media (min-width: 997px) {
@@ -462,21 +565,6 @@ mark,
   [class*="docMainContainer_"] {
     background-color: var(--background-default);
     min-width: 0;
-  }
-
-  /* Search + plain pages: content row inside a card. */
-  .plugin-pages .main-wrapper,
-  [class*="plugin-@easyops-cn"] .main-wrapper {
-    padding: 0 var(--frnd-shell-gutter) var(--frnd-shell-gutter);
-  }
-  .plugin-pages .main-wrapper > .container,
-  [class*="plugin-@easyops-cn"] .main-wrapper > .container {
-    max-width: none;
-    margin: 0 !important;
-    padding: 40px 48px;
-    background-color: var(--background-default);
-    border-radius: var(--frnd-shell-radius);
-    min-height: calc(100vh - var(--ifm-navbar-height) - var(--frnd-shell-gutter));
   }
 }
 
