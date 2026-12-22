@@ -794,6 +794,8 @@ nav.theme-doc-breadcrumbs {
 }
 .breadcrumbs__item:not(:last-child):after {
   content: "/";
+  width: auto;
+  height: auto;
   margin: 0;
   padding: 0;
   background: none;
