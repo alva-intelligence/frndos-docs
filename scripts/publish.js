@@ -5,7 +5,9 @@
  * 1. Shows what has changed since the last push.
  * 2. Asks for a one-line commit message (default falls back to a generic
  *    "Content update <ISO date>").
- * 3. Stages everything, commits, pushes to `origin/<current branch>`.
+ * 3. If docs/ or blog/ changed without a DOCS_BASELINE.md history row, asks for
+ *    a reason and adds a "tetap" row.
+ * 4. Stages everything, commits, pushes to `origin/<current branch>`.
  *
  * Vercel (or whatever host is wired to the GitHub repo) picks the push up
  * and rebuilds the live site.
@@ -18,6 +20,8 @@
  */
 
 const { execSync, spawnSync } = require("node:child_process");
+const fs = require("node:fs");
+const path = require("node:path");
 const readline = require("node:readline/promises");
 const { stdin, stdout } = require("node:process");
 
@@ -67,8 +71,28 @@ async function main() {
   const rl = readline.createInterface({ input: stdin, output: stdout });
   const defaultMsg = `Content update ${new Date().toISOString().slice(0, 10)}`;
   let msg = (await rl.question(`Commit message (Enter for "${defaultMsg}"): `)).trim();
-  rl.close();
   if (!msg) msg = defaultMsg;
+
+  // Baseline history row (rules in DOCS_BASELINE.md)
+  const { BASELINE_FILE, checkBaseline, report } = await import("./check-baseline.mjs");
+  const { missing } = checkBaseline();
+  if (missing.length) {
+    const file = path.join(__dirname, "..", BASELINE_FILE);
+    const today = new Date().toLocaleDateString("sv");
+    for (const kind of missing) {
+      const folder = kind === "docs" ? "docs/" : "blog/";
+      const answer = await rl.question(`Short reason for the ${folder} change (saved in ${BASELINE_FILE}): `);
+      const reason = answer.replace(/\|/g, "/").trim();
+      if (!reason) {
+        rl.close();
+        fail("A reason is required. Nothing was committed.");
+      }
+      const text = fs.readFileSync(file, "utf8").trimEnd();
+      fs.writeFileSync(file, `${text}\n| ${today} | ${kind} | tetap | ${reason} |\n`);
+    }
+  }
+  rl.close();
+  if (!report(checkBaseline())) fail("Baseline check failed. Nothing was committed.");
 
   // Stage + commit + push
   console.log("\n→ Staging all changes...");

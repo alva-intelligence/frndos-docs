@@ -1,0 +1,4 @@
+#!/bin/sh
+# Rejects a push that changes docs/ or blog/ without a new DOCS_BASELINE.md row.
+# Installed by the `prepare` script in package.json (git config core.hooksPath .githooks).
+exec node "$(git rev-parse --show-toplevel)/scripts/check-baseline.mjs" --pre-push

@@ -12,11 +12,15 @@
  *   - MDX expressions      {/* ... *​/}      and  ## Heading {#anchor}
  *   - A list nested inside a blockquote:  > - item
  *
- * Run: node verify.mjs      (exits 1 if any body is broken)
+ * It also runs the baseline guard (scripts/check-baseline.mjs): a change in docs/ or
+ * blog/ needs a new history row in DOCS_BASELINE.md.
+ *
+ * Run: node verify.mjs      (exits 1 if any body is broken or the baseline row is missing)
  */
 import { parseMDX } from "@tinacms/mdx";
 import fs from "fs";
 import path from "path";
+import { checkBaseline, report } from "./scripts/check-baseline.mjs";
 
 const ROOTS = ["docs", "blog", "newsletter", "src/pages"];
 const FIELD = { type: "rich-text", name: "body", templates: [] };
@@ -49,4 +53,5 @@ for (const file of ROOTS.flatMap((r) => walk(r)).sort()) {
 }
 
 console.log(`\nTINA PARSE: ok=${ok} broken=${broken}`);
-process.exit(broken ? 1 : 0);
+const baselineOk = report(checkBaseline());
+process.exit(broken || !baselineOk ? 1 : 0);

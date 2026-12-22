@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "frndOS Help Center — built with Docusaurus + TinaCMS",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "docusaurus": "docusaurus",
     "normalize-assets": "node scripts/normalize-assets.js",
     "predev": "npm run normalize-assets",
