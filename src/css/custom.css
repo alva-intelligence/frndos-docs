@@ -890,6 +890,7 @@ header > h1,
 /* First paragraph after the H1 reads as the page description. */
 .markdown > header + p,
 .markdown > h1 + p,
+.markdown > h1 + .theme-doc-toc-mobile + p,
 [class*="generatedIndexPage_"] header > p {
   color: var(--text-secondary);
 }
