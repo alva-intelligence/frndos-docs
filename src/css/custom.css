@@ -23,10 +23,7 @@ html:root {
   --ifm-transition-slow: var(--motion-slow);
   --ifm-transition-timing-default: var(--ease-out);
 
-  /* Shell geometry — frnd-web SidebarShell: 240px panel, 8px gutter,
-   * 16px card radius. Navbar 48px.
-   * --doc-sidebar-width is set on `html:root` below: the theme's own CSS
-   * module declares it on :root and loads after this file. */
+  /* html:root overrides the doc sidebar width set by the classic theme. */
   --ifm-navbar-height: 48px;
   --ifm-navbar-padding-horizontal: 16px;
   --ifm-navbar-padding-vertical: 0;
@@ -35,14 +32,14 @@ html:root {
   --frnd-shell-gutter: 8px;
   --frnd-shell-radius: 16px;
 
-  /* Menu — SidebarMenuItem: 32px row, px-2, 12px radius */
+  /* Menu — SidebarMenuItem: 32px row, 8px inset and radius */
   --ifm-menu-link-padding-horizontal: 8px;
   --ifm-menu-link-padding-vertical: 6px;
 
   --ifm-toc-padding-vertical: 0;
   --ifm-toc-padding-horizontal: 0;
 
-  --ifm-pagination-nav-border-radius: var(--radius-16);
+  --ifm-pagination-nav-border-radius: var(--radius-12);
   --ifm-card-border-radius: var(--radius-16);
   --ifm-alert-border-radius: var(--radius-6);
   --ifm-code-border-radius: 6px;
@@ -54,7 +51,7 @@ html:root {
   /* Search magnifier — Phosphor MagnifyingGlass (regular, MIT). */
   --ifm-navbar-search-input-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16px" height="16px" fill="%23767676"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>');
 
-  --doc-sidebar-width: 240px;
+  --doc-sidebar-width: 272px;
 
   /* Semantic colors resolve against the active theme. */
   --ifm-color-primary: var(--text-primary);
@@ -316,26 +313,21 @@ body {
 }
 
 /* ==========================================================================
- * 3. Shell — sidebar on the frame, content in an elevated card
- *    (frnd-web SidebarShell, sidebar-open state)
+ * 3. Shell — flat Guides surface beside the sidebar
  * ========================================================================== */
 .main-wrapper {
   background-color: var(--background-shell);
 }
 
 @media (min-width: 997px) {
-  /* Docs pages: card sits right of the sidebar with an 8px gutter. */
-  [class*="docRoot_"] {
-    padding: 0 var(--frnd-shell-gutter) var(--frnd-shell-gutter) 0;
-  }
   .theme-doc-sidebar-container {
     border-right: none !important;
     background-color: var(--background-shell);
   }
   [class*="docMainContainer_"] {
     background-color: var(--background-default);
-    border-radius: var(--frnd-shell-radius);
-    min-height: calc(100vh - var(--ifm-navbar-height) - var(--frnd-shell-gutter));
+    border-left: 1px solid var(--stroke-subtle);
+    min-width: 0;
   }
 
   /* Blog + search + plain pages: whole content row inside the card. */
@@ -356,7 +348,7 @@ body {
   }
 }
 
-/* Content column padding inside the card — frnd-web page inset. */
+/* Article inset, then adjacent article and TOC columns. */
 [class*="docMainContainer_"] > .container {
   padding-top: 32px !important;
   padding-bottom: 48px !important;
@@ -365,6 +357,14 @@ body {
   [class*="docMainContainer_"] > .container {
     padding-left: 48px;
     padding-right: 48px;
+  }
+  [class*="docMainContainer_"] [class*="docItemCol_"] {
+    min-width: 0;
+    max-width: calc(720px + 2 * var(--ifm-spacing-horizontal)) !important;
+  }
+  [class*="docItemCol_"] + .col--3 {
+    flex: 0 0 calc(200px + 2 * var(--ifm-spacing-horizontal));
+    max-width: calc(200px + 2 * var(--ifm-spacing-horizontal));
   }
 }
 
@@ -388,45 +388,38 @@ body {
 }
 .menu__list .menu__list {
   margin-top: 0;
-  /* Nested label lands under parent label (pl-10 minus row's own px-2). */
-  padding-left: 12px;
+  padding-left: 24px;
 }
 
 .menu__link,
 .menu__caret {
-  border-radius: var(--radius-6);
+  border-radius: var(--radius-8);
   transition: background-color var(--motion-fast) var(--ease-out),
     color var(--motion-fast) var(--ease-out);
 }
 .menu__link {
   min-height: 32px;
+  min-width: 0;
   font-size: 13px;
-  line-height: 1.4;
-  letter-spacing: -0.14px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-13);
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
 }
 .menu__link:hover {
   color: var(--text-primary);
-}
-.menu__link:active {
-  transform: scale(0.99);
 }
 .menu__link--active,
 .menu__link--active:hover {
   color: var(--text-primary);
   font-weight: 500;
 }
-/* Category header row whose child is active: "open" — white label, no fill
- * (SidebarMenuItem parentActive). */
-.menu__link--sublist.menu__link--active {
-  background: none;
-}
+/* The current category gets a full-row fill; an active descendant only sets ink. */
 .menu__list-item-collapsible {
-  border-radius: var(--radius-6);
+  flex-wrap: nowrap;
+  border-radius: var(--radius-8);
 }
-.menu__list-item-collapsible--active {
-  background: none;
-}
+.menu__list-item-collapsible--active,
 .menu__list-item-collapsible:hover {
   background: var(--background-sunken);
 }
@@ -436,13 +429,13 @@ body {
 }
 .menu__caret:before,
 .menu__link--sublist-caret:after {
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
   background-size: 12px 12px;
   background-position: center;
   opacity: 0.6;
-  transition: transform var(--motion-slow) var(--ease-out);
+  transition: transform var(--motion-fast) var(--ease-out);
 }
 .menu__caret:hover {
   background: none;
@@ -467,6 +460,7 @@ body {
  * ========================================================================== */
 .theme-doc-breadcrumbs {
   margin-bottom: 16px;
+  letter-spacing: var(--tracking-12);
 }
 .breadcrumbs__item:not(:last-child):after {
   opacity: 0.4;
@@ -721,9 +715,9 @@ time {
 .table-of-contents {
   font-size: 12px;
   line-height: 18px;
+  letter-spacing: var(--tracking-12);
   padding-left: 12px;
   border-left: 1px solid var(--stroke-subtle);
-  /* rail separator in SidebarShell: bg-white/[0.05] */
 }
 .table-of-contents li {
   margin: 6px 0;
@@ -741,6 +735,8 @@ time {
 }
 .theme-doc-toc-desktop {
   top: calc(var(--ifm-navbar-height) + 32px);
+  width: 200px;
+  max-width: 100%;
 }
 
 /* ==========================================================================
@@ -946,7 +942,7 @@ pre,
 }
 
 /* ==========================================================================
- * 12. Doc paginator (prev/next) — content card
+ * 12. Doc paginator (prev/next)
  * ========================================================================== */
 .pagination-nav {
   margin-top: 48px;
@@ -955,7 +951,7 @@ pre,
 .pagination-nav__link {
   padding: 14px 16px;
   border: 1px solid var(--stroke-default);
-  border-radius: var(--radius-16);
+  border-radius: var(--radius-12);
   background-color: var(--background-default);
   transition: background-color var(--motion-fast) var(--ease-out),
     border-color var(--motion-fast) var(--ease-out);
@@ -982,13 +978,16 @@ pre,
 .theme-doc-footer {
   margin-top: 32px;
   font-size: 12px;
-  color: var(--text-tertiary);
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
+  color: var(--text-secondary);
 }
 
 /* Back-to-top — floating icon button */
 .theme-back-to-top-button {
   width: 40px;
   height: 40px;
+  border: 1px solid var(--stroke-default);
   border-radius: var(--radius-full);
   background-color: var(--background-sunken);
 }
@@ -1137,15 +1136,16 @@ a[class*="tag_"]:hover {
 /* ==========================================================================
  * 14. Footer — flush with the shell, quiet
  * ========================================================================== */
-.footer {
+.footer.footer--dark {
   --ifm-footer-color: var(--text-secondary);
   --ifm-footer-link-color: var(--text-secondary);
   --ifm-footer-link-hover-color: var(--text-primary);
   --ifm-footer-title-color: var(--text-primary);
   --ifm-footer-padding-vertical: 32px;
-  background-color: var(--background-shell) !important;
-  border-top: none;
+  background-color: var(--background-shell);
+  border-top: 1px solid var(--stroke-subtle);
   font-size: 13px;
+  letter-spacing: var(--tracking-13);
 }
 .footer__title {
   font-size: 12px;
@@ -1190,7 +1190,10 @@ a[class*="tag_"]:hover {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .menu__link:active,
+  .menu__caret::before,
+  .menu__link--sublist-caret::after {
+    transition-duration: 0ms !important;
+  }
   .button:active {
     transform: none;
   }
