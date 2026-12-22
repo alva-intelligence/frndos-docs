@@ -77,7 +77,7 @@ html:root {
   --ifm-hr-background-color: var(--stroke-default);
   --ifm-table-border-color: var(--stroke-default);
   --ifm-table-stripe-background: transparent;
-  --ifm-table-head-background: var(--background-sunken);
+  --ifm-table-head-background: transparent;
 
   --ifm-navbar-background-color: var(--background-default);
   --ifm-navbar-link-color: var(--text-secondary);
@@ -516,23 +516,40 @@ mark,
   }
 }
 
-/* Article inset, then adjacent article and TOC columns. */
+/* Article (720) and TOC (200), 48px apart, centred as one group. */
 [class*="docMainContainer_"] > .container {
-  padding-top: 32px !important;
-  padding-bottom: 48px !important;
+  max-width: none;
+  padding: 16px 16px 48px !important;
+}
+[class*="docMainContainer_"] [class*="docItemCol_"] {
+  min-width: 0;
 }
 @media (min-width: 997px) {
   [class*="docMainContainer_"] > .container {
-    padding-left: 48px;
-    padding-right: 48px;
+    padding: 32px 40px 48px !important;
+  }
+  [class*="docMainContainer_"] > .container > .row {
+    flex-wrap: nowrap;
+    justify-content: center;
+    column-gap: 48px;
+    margin: 0;
   }
   [class*="docMainContainer_"] [class*="docItemCol_"] {
-    min-width: 0;
-    max-width: calc(720px + 2 * var(--ifm-spacing-horizontal)) !important;
+    flex: 0 1 720px;
+    max-width: 720px !important;
+    padding: 0;
   }
   [class*="docItemCol_"] + .col--3 {
-    flex: 0 0 calc(200px + 2 * var(--ifm-spacing-horizontal));
-    max-width: calc(200px + 2 * var(--ifm-spacing-horizontal));
+    flex: 0 0 200px;
+    max-width: 200px;
+    padding: 0;
+  }
+  [class*="generatedIndexPage_"] {
+    max-width: 968px;
+    margin: 0 auto;
+  }
+  [class*="generatedIndexPage_"] > * {
+    max-width: 720px;
   }
 }
 
@@ -642,42 +659,54 @@ mark,
 }
 
 /* ==========================================================================
- * 5. Breadcrumbs — quiet, text-only (PageHeader chrome)
+ * 5. Breadcrumbs — plain text: house, then "/" between levels
  * ========================================================================== */
-.theme-doc-breadcrumbs {
+nav.theme-doc-breadcrumbs {
   margin-bottom: 16px;
-  letter-spacing: var(--tracking-12);
+}
+.theme-doc-breadcrumbs .breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+.breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
 }
 .breadcrumbs__item:not(:last-child):after {
-  opacity: 0.4;
-  margin: 0 2px;
+  content: "/";
+  margin: 0;
+  padding: 0;
+  background: none;
+  filter: none;
+  opacity: 1;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-secondary);
 }
 .breadcrumbs__link {
-  padding: 4px 8px;
-  border-radius: var(--radius-8);
+  padding: 0;
+  border-radius: var(--radius-4);
   font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
   color: var(--text-secondary);
   background: none !important;
-  transition: background-color var(--motion-fast) var(--ease-out),
-    color var(--motion-fast) var(--ease-out);
 }
 a.breadcrumbs__link:hover {
   color: var(--text-primary);
-  background-color: var(--background-sunken) !important;
 }
 .breadcrumbs__item--active .breadcrumbs__link {
   color: var(--text-primary);
 }
-.breadcrumbs__item:first-child .breadcrumbs__link {
-  padding: 4px 6px;
-}
-[class*="breadcrumbHomeIcon_"] {
+.theme-doc-breadcrumbs [class*="breadcrumbHomeIcon_"] {
+  display: block;
   width: 14px;
   height: 14px;
   top: 0;
-  vertical-align: -2px;
 }
 
 /* ==========================================================================
@@ -711,7 +740,7 @@ header > h1,
 [class*="generatedIndexPage_"] h1 {
   --ifm-h1-font-size: 24px;
   font-size: 24px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 32px;
   letter-spacing: var(--tracking-24);
   margin: 0 0 12px;
@@ -722,7 +751,7 @@ header > h1,
   font-weight: 500;
   line-height: 30px;
   letter-spacing: var(--tracking-20);
-  margin: 40px 0 12px;
+  margin: 32px 0 12px;
 }
 .markdown > h3 {
   --ifm-h3-font-size: 16px;
@@ -730,7 +759,7 @@ header > h1,
   font-weight: 500;
   line-height: 24px;
   letter-spacing: var(--tracking-16);
-  margin: 28px 0 8px;
+  margin: 24px 0 8px;
 }
 .markdown > h4,
 .markdown > h5,
@@ -745,25 +774,23 @@ header > h1,
 .markdown > header + p,
 .markdown > h1 + p,
 [class*="generatedIndexPage_"] header > p {
-  font-size: 16px;
-  line-height: 24px;
-  letter-spacing: var(--tracking-16);
   color: var(--text-secondary);
 }
 .markdown > p,
 .markdown > ul,
 .markdown > ol,
 .markdown > pre,
-.markdown > table,
-.markdown > blockquote,
 .markdown > .theme-admonition,
 .markdown > div[class*="codeBlockContainer"] {
   margin-top: 0;
   margin-bottom: 16px;
 }
+.markdown > p {
+  margin-bottom: 12px;
+}
 .markdown strong {
-  font-weight: 600;
-  color: var(--text-primary);
+  font-weight: 500;
+  color: inherit;
 }
 .markdown ul,
 .markdown ol {
@@ -785,7 +812,7 @@ header > h1,
   color: var(--text-primary);
   text-decoration: underline;
   text-decoration-color: var(--stroke-strong);
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
   transition: text-decoration-color var(--motion-fast) var(--ease-out);
 }
 .markdown a:hover {
@@ -814,9 +841,10 @@ time {
 
 /* Blockquote — sunken block, no left rule */
 .markdown blockquote {
+  margin: 16px 0;
   padding: 12px 16px;
   border: none;
-  border-radius: var(--radius-12);
+  border-radius: var(--radius-16);
   background-color: var(--background-sunken);
   color: var(--text-primary);
 }
@@ -829,48 +857,64 @@ time {
   border-radius: var(--radius-8);
 }
 
-/* Tables — header on sunken, row hairlines */
+/* Tables — no frame, no header fill, one hairline per row */
 .markdown table {
   display: table;
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--stroke-default);
-  border-radius: var(--radius-12);
-  overflow: hidden;
+  margin: 8px 0 16px;
+  border: 0;
+  border-collapse: collapse;
   font-size: 14px;
   line-height: 20px;
-  letter-spacing: var(--tracking-14);
   font-variant-numeric: tabular-nums;
 }
+.markdown table tr,
 .markdown table thead tr {
-  border-bottom: none;
+  border: 0;
+  background-color: transparent;
 }
 .markdown table th,
 .markdown table td {
-  padding: 10px 14px;
-  border: none;
-  border-bottom: 1px solid var(--stroke-default);
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--stroke-subtle);
   text-align: left;
   vertical-align: top;
 }
 .markdown table th {
-  background-color: var(--background-sunken);
+  padding: 8px 12px;
+  border-bottom-color: var(--stroke-default);
   font-size: 12px;
   font-weight: 500;
-  line-height: 18px;
-  letter-spacing: var(--tracking-12);
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
   color: var(--text-secondary);
 }
-.markdown table tr {
-  background-color: transparent;
-  border-top: none;
+.markdown table td:first-child {
+  font-weight: 500;
 }
-.markdown table tbody tr:last-child td {
-  border-bottom: none;
+/* Only short labels stay on one line (MDXComponents sets the class), so a long
+ * first cell can never push the page sideways. */
+.markdown table td.hc-table-label {
+  white-space: nowrap;
 }
-.markdown table tbody tr:hover td {
-  background-color: var(--background-shell);
+.markdown kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: var(--radius-6);
+  background: var(--background-default);
+  box-shadow: inset 0 0 0 1px var(--stroke-default),
+    inset 0 -1px 0 var(--stroke-strong);
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-secondary);
 }
 
 /* Details / collapsible */
@@ -902,14 +946,20 @@ time {
   font-size: 12px;
   line-height: 18px;
   letter-spacing: var(--tracking-12);
-  padding-left: 12px;
+  padding: 0 0 0 16px;
   border-left: 1px solid var(--stroke-subtle);
 }
+.table-of-contents ul {
+  padding-left: 12px;
+}
 .table-of-contents li {
-  margin: 6px 0;
+  margin: 10px 0 0;
+}
+.table-of-contents > li:first-child {
+  margin-top: 0;
 }
 .table-of-contents__link {
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   transition: color var(--motion-fast) var(--ease-out);
 }
 .table-of-contents__link:hover,
@@ -921,8 +971,7 @@ time {
 }
 .theme-doc-toc-desktop {
   top: calc(var(--ifm-navbar-height) + 32px);
-  width: 200px;
-  max-width: 100%;
+  max-height: calc(100vh - var(--ifm-navbar-height) - 32px);
 }
 
 /* ==========================================================================
@@ -1130,14 +1179,15 @@ pre,
  * 12. Doc paginator (prev/next)
  * ========================================================================== */
 .pagination-nav {
-  margin-top: 48px;
-  gap: 12px;
+  margin-top: 32px;
+  gap: 16px;
 }
 .pagination-nav__link {
-  padding: 14px 16px;
-  border: 1px solid var(--stroke-default);
-  border-radius: var(--radius-12);
+  padding: 12px 16px;
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--radius-16);
   background-color: var(--background-default);
+  line-height: 20px;
   transition: background-color var(--motion-fast) var(--ease-out),
     border-color var(--motion-fast) var(--ease-out);
 }
@@ -1146,11 +1196,11 @@ pre,
   border-color: var(--stroke-strong);
 }
 .pagination-nav__sublabel {
-  margin-bottom: 4px;
+  margin-bottom: 0;
   font-size: 12px;
   font-weight: 400;
-  line-height: 18px;
-  color: var(--text-tertiary);
+  line-height: 20px;
+  color: var(--text-secondary);
 }
 .pagination-nav__label {
   font-size: 14px;
