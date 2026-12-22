@@ -16,8 +16,8 @@ html:root {
   --ifm-heading-font-weight: 600;
   --ifm-font-weight-bold: 600;
   --ifm-font-weight-semibold: 500;
-  --ifm-font-size-base: 15px;
-  --ifm-line-height-base: 1.6;
+  --ifm-font-size-base: 14px;
+  --ifm-line-height-base: 1.4286;
   --ifm-global-radius: var(--radius-6);
   --ifm-code-font-size: 0.875em;
   --ifm-transition-fast: var(--motion-fast);
@@ -79,7 +79,7 @@ html:root {
   --ifm-table-stripe-background: transparent;
   --ifm-table-head-background: var(--background-sunken);
 
-  --ifm-navbar-background-color: var(--background-shell);
+  --ifm-navbar-background-color: var(--background-default);
   --ifm-navbar-link-color: var(--text-secondary);
   --ifm-navbar-link-hover-color: var(--text-primary);
   --ifm-navbar-shadow: none;
@@ -112,6 +112,7 @@ html {
 }
 body {
   color: var(--text-primary);
+  letter-spacing: var(--tracking-14);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -121,16 +122,21 @@ body {
  *    (columns come from src/theme/Navbar/Content)
  * ========================================================================== */
 .navbar {
-  border-bottom: 1px solid var(--stroke-default);
+  border-bottom: 1px solid var(--stroke-subtle);
   box-shadow: none;
+}
+@media (min-width: 997px) {
+  .navbar {
+    padding-left: 52px;
+  }
 }
 .navbar__brand {
   align-items: center;
-  margin-right: 16px;
+  margin-right: 0;
 }
 .navbar__logo {
   height: 20px;
-  margin-right: 8px;
+  margin-right: 10px;
   display: flex;
   align-items: center;
 }
@@ -147,22 +153,23 @@ body {
   color: var(--text-primary);
 }
 
-/* Tabs — full bar height; the active tab is the only blue in the bar. */
+/* Tabs — full bar height; the underline is as wide as the label. */
 .navbar__tabs {
   flex: none;
   align-self: stretch;
-  gap: 4px;
+  gap: 16px;
 }
 .navbar__tabs .navbar__link {
   display: inline-flex;
   align-items: center;
   align-self: stretch;
-  padding: 0 12px;
+  padding: 0;
+  border-top: 2px solid transparent;
   border-bottom: 2px solid transparent;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 400;
   line-height: 18px;
-  letter-spacing: var(--tracking-13);
+  letter-spacing: var(--tracking-12);
   color: var(--text-secondary);
   transition: color var(--motion-fast) var(--ease-out),
     border-color var(--motion-fast) var(--ease-out);
@@ -171,8 +178,9 @@ body {
   color: var(--text-primary);
 }
 .navbar__tabs .navbar__link--active {
-  border-bottom-color: var(--primary-500);
-  color: var(--text-primary);
+  border-bottom-color: var(--stroke-focus);
+  color: var(--stroke-focus);
+  font-weight: 500;
 }
 .navbar__tabs .navbar__link:focus-visible {
   outline-offset: -4px;
@@ -184,26 +192,44 @@ body {
   }
 }
 
-/* Right-hand menu (llms.txt) — quiet text button with a popover. */
+/* Right-hand actions: search, llms.txt, theme toggle — 8px apart. */
+.navbar__items--right {
+  gap: 8px;
+}
+.navbar__items--right > .navbar__item {
+  padding: 0;
+}
 @media (min-width: 997px) {
-  .navbar__items--right .navbar__link {
+  .navbar__items--right .dropdown > .navbar__link {
     display: inline-flex;
   }
 }
-.navbar__items--right .navbar__link {
+.navbar__items--right .dropdown > .navbar__link {
   height: 32px;
   align-items: center;
-  padding: 0 12px;
-  border-radius: var(--radius-8);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
-  letter-spacing: var(--tracking-13);
+  gap: 6px;
+  padding: 0 12px 0 14px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
   color: var(--text-secondary);
   transition: background-color var(--motion-fast) var(--ease-out),
     color var(--motion-fast) var(--ease-out);
 }
-.navbar__items--right .navbar__link:hover {
+/* Caret — Phosphor CaretDown in place of Infima's CSS triangle. */
+.navbar__items--right .dropdown > .navbar__link::after {
+  position: static;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 0;
+  transform: none;
+  background-color: currentColor;
+  mask: var(--ifm-menu-link-sublist-icon) center / 16px no-repeat;
+}
+.navbar__items--right .dropdown > .navbar__link:hover {
   background-color: var(--background-sunken);
   color: var(--text-primary);
 }
@@ -230,59 +256,45 @@ body {
   color: var(--text-primary);
 }
 
-/* Color-mode toggle — 32px icon button. */
+/* Color-mode toggle — 28px icon button, 16px glyph. */
 [class*="colorModeToggle"] button {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-8);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
   color: var(--text-secondary);
   transition: background-color var(--motion-fast) var(--ease-out);
 }
 [class*="colorModeToggle"] button:hover {
   background-color: var(--background-sunken);
+  color: var(--text-primary);
 }
 [class*="colorModeToggle"] svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
-/* Search — 32px pill. */
+/* Search — 240x32 sunken pill, no shortcut hint. */
+.navbar__items--right [class*="navbarSearchContainer_"],
+.navbar__items--right .navbar__search {
+  margin: 0;
+  padding: 0;
+}
 .navbar__search-input {
   height: 32px;
   width: 240px;
   max-width: 100%;
-  padding: 0 64px 0 36px;
-  border: 1px solid var(--stroke-default);
+  padding: 0 12px 0 32px;
+  border: 0;
   border-radius: var(--radius-full);
-  background-position: 14px center;
-  background-size: 15px 15px;
+  background-position: 12px center;
+  background-size: 14px 14px;
   font-family: var(--font-text);
   font-size: 13px;
   line-height: 18px;
   letter-spacing: var(--tracking-13);
-  transition: border-color var(--motion-slow) var(--ease-out);
 }
-.navbar__search-input:hover {
-  border-color: var(--stroke-strong);
-}
-.navbar__search-input:focus {
-  border-color: var(--stroke-focus);
-}
-[class*="searchHint_"] {
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: none !important;
-  box-shadow: none !important;
-  border-radius: var(--radius-6);
-  background-color: var(--background-shell) !important;
-  color: var(--text-tertiary) !important;
-  font-family: var(--font-text);
-  font-size: 11px;
-  line-height: 1;
+.navbar__search-input:focus-visible {
+  outline-offset: 2px;
 }
 
 /* Search dropdown — floating surface. Ink highlight, no fill, no blue. */
@@ -1160,12 +1172,22 @@ pre,
 }
 
 @media (max-width: 996px) {
+  .navbar {
+    padding: 0 8px;
+  }
+  .navbar__toggle {
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    padding: 6px;
+    color: var(--text-secondary);
+  }
+  .navbar__toggle svg {
+    width: 16px;
+    height: 16px;
+  }
   .navbar__search-input {
     width: 180px;
-    padding-right: 12px;
-  }
-  [class*="searchHintContainer_"] {
-    display: none;
   }
   .navbar [class*="navbarSearchContainer_"]:focus-within {
     inset: var(--ifm-navbar-height) 0 auto;
@@ -1201,9 +1223,12 @@ pre,
 }
 @media (max-width: 576px) {
   .navbar__search-input:not(:focus) {
-    width: 34px;
+    width: 28px;
+    height: 28px;
     padding: 0;
+    background-color: transparent;
     background-position: center;
+    background-size: 16px 16px;
     color: transparent;
   }
   .navbar__search-input:not(:focus)::placeholder {

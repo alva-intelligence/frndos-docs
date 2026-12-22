@@ -1,7 +1,8 @@
 /**
  * Swizzled (eject) from @docusaurus/theme-classic 3.3.2 Navbar/Content.
  * Layout is three columns so the `position: left` items (Guides, What's New)
- * sit as tabs in the centre. The navbar items still come from
+ * sit as tabs in the centre. The right side reads search, llms.txt, theme
+ * toggle. The navbar items still come from
  * themeConfig.navbar.items, so config/docusaurus/index.json is unchanged.
  */
 import React from "react";
@@ -71,13 +72,13 @@ export default function NavbarContent() {
       center={<NavbarItems items={leftItems} />}
       right={
         <>
-          <NavbarItems items={rightItems} />
-          <NavbarColorModeToggle className={styles.colorModeToggle} />
           {!searchBarItem && (
             <NavbarSearch>
               <SearchBar />
             </NavbarSearch>
           )}
+          <NavbarItems items={rightItems} />
+          <NavbarColorModeToggle className={styles.colorModeToggle} />
         </>
       }
     />

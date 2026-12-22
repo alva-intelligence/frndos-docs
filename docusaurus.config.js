@@ -175,6 +175,7 @@ const config = {
         indexBlog: true,
         highlightSearchTermsOnTargetPage: true,
         explicitSearchResultPath: true,
+        searchBarShortcutHint: false,
       },
     ],
   ],
