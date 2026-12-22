@@ -47,7 +47,7 @@ html:root {
 
   /* Sidebar caret — Phosphor CaretDown (regular, MIT). Dark-filled; Infima
    * inverts it via --ifm-menu-link-sublist-icon-filter in dark mode. */
-  --ifm-menu-link-sublist-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16px" height="16px" fill="rgba(0,0,0,0.5)"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>');
+  --ifm-menu-link-sublist-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16px" height="16px" fill="black"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>');
 
   /* Search magnifier — Phosphor MagnifyingGlass (regular, MIT). */
   --ifm-navbar-search-input-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16px" height="16px" fill="%23767676"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>');
@@ -102,11 +102,6 @@ html:root {
   --ifm-global-shadow-tl: none;
   --docusaurus-highlighted-code-line-bg: var(--stroke-default);
 }
-[data-theme="dark"] {
-  --ifm-menu-link-sublist-icon-filter: invert(100%) sepia(0%) saturate(0%)
-    brightness(140%);
-}
-
 html {
   background-color: var(--background-shell);
 }
@@ -461,12 +456,11 @@ mark,
 
 @media (min-width: 997px) {
   .theme-doc-sidebar-container {
-    border-right: none !important;
+    border-right: 1px solid var(--stroke-subtle) !important;
     background-color: var(--background-shell);
   }
   [class*="docMainContainer_"] {
     background-color: var(--background-default);
-    border-left: 1px solid var(--stroke-subtle);
     min-width: 0;
   }
 
@@ -543,84 +537,102 @@ mark,
 }
 
 /* ==========================================================================
- * 4. Sidebar — SidebarSection + SidebarMenuItem
+ * 4. Sidebar — 32px rows, 2px apart, one line each
  * ========================================================================== */
-.theme-doc-sidebar-menu {
-  font-weight: 400;
-}
 @media (min-width: 997px) {
-  /* Section padding p-2 (8px all round). */
+  /* !important: the theme module pads the scrolling menu with !important. */
   .theme-doc-sidebar-container .menu.thin-scrollbar {
-    padding: 8px !important;
+    padding: 12px 9px 12px 8px !important;
+    scrollbar-gutter: auto;
   }
 }
 .menu {
-  font-weight: 400;
+  font-weight: 500;
 }
-.menu__list-item:not(:first-child) {
-  margin-top: 0;
+.menu__list-item:not(:first-child),
+.menu__list .menu__list {
+  margin-top: 2px;
 }
 .menu__list .menu__list {
-  margin-top: 0;
-  padding-left: 24px;
+  padding-left: 0;
 }
 
-.menu__link,
-.menu__caret {
-  border-radius: var(--radius-8);
+.menu__link {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 32px;
+  padding: 7px 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-radius: var(--radius-12);
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: var(--tracking-12);
+  color: var(--text-secondary);
   transition: background-color var(--motion-fast) var(--ease-out),
     color var(--motion-fast) var(--ease-out);
 }
-.menu__link {
-  min-height: 32px;
-  min-width: 0;
-  font-size: 13px;
-  line-height: 18px;
-  letter-spacing: var(--tracking-13);
+.menu__list .menu__list .menu__link {
+  padding-left: 48px;
+}
+.menu__link:hover,
+.menu__list-item-collapsible .menu__link:hover {
+  background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+  color: var(--text-primary);
+}
+/* A category that only holds the current page keeps the idle look. */
+.menu__link--active:not([aria-current="page"]) {
   color: var(--text-secondary);
-  overflow-wrap: anywhere;
 }
-.menu__link:hover {
+.menu__link[aria-current="page"],
+.menu__list-item-collapsible .menu__link[aria-current="page"] {
+  background: var(--background-default);
+  box-shadow: 0 0 0 1px var(--stroke-subtle), 0 1px 2px rgb(28 40 66 / 0.08);
   color: var(--text-primary);
 }
-.menu__link--active,
-.menu__link--active:hover {
-  color: var(--text-primary);
-  font-weight: 500;
-}
-/* The current category gets a full-row fill; an active descendant only sets ink. */
-.menu__list-item-collapsible {
-  flex-wrap: nowrap;
-  border-radius: var(--radius-8);
-}
+.menu__list-item-collapsible,
 .menu__list-item-collapsible--active,
 .menu__list-item-collapsible:hover {
-  background: var(--background-sunken);
+  position: relative;
+  background: none;
 }
-/* Caret: 12px, subtle, rotates — SidebarSection header caret. */
+
+/* Caret: 12px at the right edge, right when closed and down when open. */
+.menu__list-item-collapsible > .menu__link {
+  padding-right: 28px;
+}
 .menu__caret {
-  padding: 0 8px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  justify-content: flex-end;
+  width: 32px;
+  height: 32px;
+  padding: 0 12px 0 0;
+  border-radius: var(--radius-12);
 }
 .menu__caret:before,
 .menu__link--sublist-caret:after {
   width: 12px;
   height: 12px;
   min-width: 12px;
-  background-size: 12px 12px;
-  background-position: center;
-  opacity: 0.6;
+  background: var(--text-tertiary);
+  mask: var(--ifm-menu-link-sublist-icon) center / 12px no-repeat;
+  filter: none;
   transition: transform var(--motion-fast) var(--ease-out);
 }
 .menu__caret:hover {
   background: none;
 }
-.menu__list-item--collapsed .menu__link--sublist:after,
-.menu__list-item--collapsed .menu__caret:before {
-  transform: rotateZ(0deg);
-}
 .menu__caret:before,
 .menu__link--sublist-caret:after {
-  transform: rotate(180deg);
+  transform: rotate(0deg);
+}
+.menu__list-item--collapsed .menu__link--sublist:after,
+.menu__list-item--collapsed .menu__caret:before {
+  transform: rotate(-90deg);
 }
 
 /* Sidebar collapse button at the bottom */
