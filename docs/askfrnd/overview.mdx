@@ -111,6 +111,10 @@ AskFrnd builds it while you watch. See [Building a workflow in chat](../early-ac
 
 While AskFrnd works, the answer shows _"Answering your questions…"_ and then the step it's on. When it's done, the top of the answer says how long it took, for example **Answered in 8s**. Click it to open the steps behind the answer, such as reading a page, retrieving Brand IQ or asking an agent.
 
+### Seeing frnd Think
+
+With models that share their reasoning, the steps include a thinking row. It reads **Thinking…** with a running timer while it streams, then **Thought for** the time it took. Open it to read the reasoning as it arrives. It folds away again when the answer is done.
+
 Point at an answer for its actions:
 
 * **Reply** quotes that answer in the composer, so your next message answers it specifically. Click the quote to jump back to the answer, or remove it to cancel
@@ -208,6 +212,12 @@ If AskFrnd can't read an attachment, it tells you so in its reply and names the 
 
 PDF text also reads more cleanly now. A PDF with an odd character in its text used to fail as a whole; that character is now repaired, so the rest of the document comes through.
 
+## When a Model Declines
+
+Sometimes the model turns a request down. AskFrnd then says: _"The model declined this request and will give the same answer again in this conversation. Start a new thread or ask it another way."_ Sending the same message again in that chat won't change the answer, so start a new chat or rephrase what you're asking.
+
+A turn that fails without giving you an answer, including a declined one, isn't charged. A reply you stop part way is still charged for what it used.
+
 ## Stopping a Response
 
 Asked the wrong thing, or seen enough? Click the **stop** button — it replaces **Send** in the same spot while a reply is streaming.
@@ -218,13 +228,23 @@ What's already been written stays on screen. You don't lose the useful half of a
 
 > **Note:** you can have more than one conversation working at a time. Starting a second thread doesn't discard the first one's answer.
 
-## Queueing Follow-Ups While AskFrnd Is Answering
+## Steering an Answer While It's Being Written
 
-You don't have to wait for a reply to finish before typing the next thing. Type your follow-up and press Enter while a turn is still streaming, and instead of being dropped it's **parked as a chip** above the composer:
+You don't have to wait for a reply to finish. Type while AskFrnd is still answering and press **Enter** (or click **Send now**). The message goes into the answer that's running, and frnd reads it before its next step. Use it to correct course, for example "only Instagram" or "make it shorter".
+
+* Until frnd has read it, your message waits above the composer, marked _"Steering — frnd reads it before its next step"_
+* After that it appears in the conversation, marked as sent while frnd was answering
+* If the answer ends or you stop it before frnd reads the message, it's sent as your next message instead
+
+### Queueing It for Afterwards
+
+To leave the current answer alone, press **Alt/Option+Enter**, or choose **Queue instead** on the waiting message. It's parked as a chip above the composer:
 
 > _"Queued — sends when this turn finishes. Double-click to edit."_
 
 When the current answer completes, everything you parked is **sent automatically**, in order, as one message.
+
+Some messages are always queued rather than steered: ones that @mention an agent or brand data, reply to an earlier answer or point at parts of a page. The first answer of a brand new chat and chats you don't own also don't take steering.
 
 ### What you can do with a queued chip
 
@@ -239,9 +259,7 @@ When the current answer completes, everything you parked is **sent automatically
 - **Queues are per conversation.** A follow-up parked on one thread never drains into another one.
 - **They survive closing the panel.** Parked chips are kept for the browser session, so closing AskFrnd doesn't lose them. Logging out clears them.
 
-> **Rolling out:** the follow-up queue rides its own flag (`show-askfrnd-message-queue`) and is off until it's enabled for you. If it's switched off after you've already parked something, those chips still render and still send — nothing gets stranded.
-
-You can also queue a follow-up **by voice** — see [Talking to AskFRND with Voice](./voice-input#speaking-while-askfrnd-is-still-answering).
+You can also steer or queue a follow-up **by voice** — see [Talking to AskFRND with Voice](./voice-input#speaking-while-askfrnd-is-still-answering).
 
 ## Seeing Which Conversation Is Working
 
@@ -264,7 +282,7 @@ That's the whole indicator: no spinner, no badge. The title itself carries the s
 The file couldn't be read, so its contents aren't available to AskFrnd. Try another copy (for example, re-export the PDF), or paste the relevant text into the message.
 
 **Q: Links in AskFrnd's answers were hard to read in the light theme.**
-That's fixed. Link chips in chat now read clearly in **Daylight**, as they do in Midnight and Aurora.
+That's fixed. Link chips in chat now read clearly in **Daylight**, as they do in Midnight.
 
 **Q: Is AskFrnd the same as the old chat in frndOS v1?**
 It evolved from that, yes — but it's redesigned. The biggest changes: it's now a persistent panel (not a separate page), and it's context-aware based on which pillar you're using.
