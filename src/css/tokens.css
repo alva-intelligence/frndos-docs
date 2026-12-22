@@ -1,185 +1,77 @@
-/* frndOS Command Studio — raw design tokens (literal dari DESIGN.md).
- * Jangan map ke Infima di sini; itu tugas custom.css. */
+/* frndUI v3 Library (Doop xx0jybmRzy). Daylight is the default. */
 :root {
-  /* Colors — core */
-  --frnd-primary: #3a7ff7;
-  --frnd-primary-hover: #4e9ef8;
-  --frnd-primary-active: #224eb0;
-  --frnd-primary-inverse: #ffffff;
+  --background-shell: #F4F6FB;
+  --background-default: #FFFFFF;
+  --background-sunken: #ECEFF5;
+  --background-floating: #FFFFFF;
+  --background-overlay: rgba(11,11,15,0.32);
+  --text-primary: #0B0B0F;
+  --text-secondary: #5B6070;
+  --text-tertiary: #666B79;
+  --text-on-solid: #FFFFFF;
+  --stroke-subtle: #E6E8EE;
+  --stroke-default: #E3E6EE;
+  --stroke-strong: #C9CDD7;
+  --primary-500: #0A6CFF;
+  --primary-600: #0050E0;
+  --primary-700: #0047D1;
+  --stroke-focus: #0A6CFF;
+  --text-positive: #12804A;
+  --text-negative: #B42318;
+  --text-warning: #B54708;
+  --background-positive-subtle: #E7F5EC;
+  --background-negative-subtle: #FDECEA;
+  --background-warning-subtle: #FEF3E2;
+  --status-needs: #6E3BD9;
+  --status-neutral-tint: #ECEFF5;
 
-  --frnd-tertiary: #00ffdd;
-  --frnd-on-tertiary: #004655;
-  --frnd-tertiary-muted: #008090;
-  --frnd-tertiary-soft: #c2fff7;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-full: 999px;
 
-  --frnd-background: #111111;
-  --frnd-surface: #141414;
-  --frnd-surface-lowest: #0a0a0a;
-  --frnd-surface-low: #1a1a1a;
-  --frnd-surface-container: #252525;
-  --frnd-surface-high: #3d3d3d;
-  --frnd-surface-highest: #454545;
+  --tracking-12: 0.02em;
+  --tracking-13: 0.01em;
+  --tracking-14: 0.01em;
+  --tracking-16: 0em;
+  --tracking-18: -0.005em;
+  --tracking-20: -0.005em;
+  --tracking-24: -0.02em;
+  --font-text: "PP Mori", "Geist", system-ui, -apple-system, sans-serif;
+  --font-numeric: "Geist", system-ui, -apple-system, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, Menlo, monospace;
 
-  --frnd-on-surface: #f6f6f6;
-  --frnd-on-surface-subtle: #d1d1d1;
-  --frnd-on-surface-muted: #b0b0b0;
-  --frnd-on-surface-dim: #888888;
-
-  --frnd-outline: #2b2b2b;
-  --frnd-outline-strong: #777777;
-
-  --frnd-inverse-surface: #f6f6f6;
-  --frnd-inverse-on-surface: #111111;
-  --frnd-overlay: #000000;
-
-  /* Semantic */
-  --frnd-positive: #0ebb8b;
-  --frnd-on-positive: #ecfdf6;
-  --frnd-positive-container: #054f3f;
-  --frnd-warning: #fbcd28;
-  --frnd-on-warning: #421f06;
-  --frnd-warning-container: #713d12;
-  --frnd-negative: #e74136;
-  --frnd-on-negative: #fff1f1;
-  --frnd-negative-container: #861616;
-
-  /* Atmospheric / brand */
-  --frnd-brand-gradient-start: #761d3b;
-  --frnd-brand-gradient-end: #002c33;
-
-  /* Radius */
-  --frnd-radius-none: 0px;
-  --frnd-radius-xs: 8px;
-  --frnd-radius-sm: 12px;
-  --frnd-radius-md: 16px;
-  --frnd-radius-lg: 24px;
-  --frnd-radius-xl: 32px;
-  --frnd-radius-full: 9999px;
-
-  /* Spacing */
-  --frnd-space-xs: 4px;
-  --frnd-space-sm: 8px;
-  --frnd-space-md: 12px;
-  --frnd-space-lg: 16px;
-  --frnd-space-xl: 24px;
-  --frnd-space-2xl: 32px;
-  --frnd-space-3xl: 40px;
-  --frnd-space-4xl: 48px;
-
-  /* Shadows */
-  --frnd-shadow-panel: 0px 16px 24px 0px #000000cc;
-  --frnd-shadow-dropdown: 0px 16px 24px 0px #000000cc;
-  --frnd-shadow-artboard: 0px 24px 48px 0px #00000099;
-  --frnd-shadow-content-card: 0px 32px 32px 0px #00000066;
-
-  /* Motion */
-  --frnd-duration-fast: 100ms;
-  --frnd-duration-base: 150ms;
-  --frnd-duration-smooth: 300ms;
-  --frnd-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --frnd-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* Font families — Geist untuk semua peran */
-  --frnd-font-body: "Geist", system-ui, -apple-system, sans-serif;
-  --frnd-font-display: var(--frnd-font-body);
-  --frnd-font-support: var(--frnd-font-body);
-  --frnd-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
-
-  /* Motion — frnd-web `ease-swift` (tailwind.config.ts) */
-  --frnd-ease-swift: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Floating elevation: frnd-web DESIGN.md. Motion: Doop motion guideline. */
+  --shadow-floating: 0 16px 32px rgb(0 0 0 / 0.12);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-fast: 150ms;
+  --motion-slow: 220ms;
 }
 
-/* ==========================================================================
- * App semantic tokens — mirror frnd-web after-login (src/app/globals.css +
- * src/app/theme-light.css). Docusaurus `dark` = Midnight, `light` = Daylight.
- * Keep these values in sync with frnd-web when the app palette changes.
- *
- * `--theme-white-rgb` follows the frnd-web trick: a "white film"
- * (rgb(var(--theme-white-rgb) / α)) is white-on-dark in Midnight and flips
- * to ink-on-light in Daylight, so one rule covers both modes.
- * ========================================================================== */
-[data-theme="dark"] {
-  --theme-white-rgb: 255 255 255;
-
-  /* Shell — SIDEBAR_SHELL_BG_FLUSH / _ELEVATED (sidebarShellMotion.ts) */
-  --app-shell-bg: #0a0a0a;
-  --app-card-bg: #121212;
-  --app-card-shadow: none;
-
-  /* Text — --text-inverse-* */
-  --app-text: #ffffff;
-  --app-text-subtle: #b0b0b0;
-  --app-text-subtlest: #6d6d6d;
-
-  /* Icon — --icon-inverse-* */
-  --app-icon-subtle: #d1d1d1;
-  --app-icon-subtlest: #888888;
-
-  /* Surface — --surface-* (solid) */
-  --app-surface-default: #1d1d1d;
-  --app-surface-raised: #292929;
-  --app-surface-overlay: #353535;
-  --app-row-active-bg: var(--app-surface-raised);
-
-  /* Border — what frnd-web components actually render (white film, flips
-   * to ink in Daylight via --theme-white-rgb), not the rarer
-   * --border-* tokens:
-   *   subtle  = border-white/5   (dividers, modal header/footer, rail edge)
-   *   default = border-white/10  (cards, popovers, chips, table rows — 300+ uses)
-   *   strong  = border-white/20  (hover:border-white/[0.2], emphasis) */
-  --app-border-subtle: rgb(var(--theme-white-rgb) / 0.05);
-  --app-border-default: rgb(var(--theme-white-rgb) / 0.1);
-  --app-border-strong: rgb(var(--theme-white-rgb) / 0.2);
-  /* Daylight-only card lift; none in Midnight */
-  --app-card-elevation: none;
-
-  /* Link accent (docs needs a visible link affordance) */
-  --app-link: #4e9ef8;
-  --app-link-hover: #6db0f9;
-
-  /* Inline code — .bubble-chat inline-code (text-pink-300) */
-  --app-code-inline: #f472b6;
-
-  /* Popover / dropdown */
-  --app-popover-bg: #1d1d1d;
-  --app-popover-shadow: 0 16px 24px 0 rgb(0 0 0 / 0.8);
-}
-
-[data-theme="light"] {
-  --theme-white-rgb: 17 17 17;
-
-  --app-shell-bg: #f9f9f9;
-  --app-card-bg: #ffffff;
-  /* [data-shell-content-card] ring (theme-light.css) */
-  --app-card-shadow: 0 0 0 1px rgb(17 17 17 / 0.06),
-    0 1px 3px 0 rgb(17 17 17 / 0.04);
-
-  --app-text: #111111;
-  --app-text-subtle: #666666;
-  --app-text-subtlest: #767676;
-
-  --app-icon-subtle: #5c5c5c;
-  --app-icon-subtlest: #8a8a8a;
-
-  --app-surface-default: #f2f2f2;
-  --app-surface-raised: #eaeaea;
-  --app-surface-overlay: #e2e2e2;
-  --app-row-active-bg: var(--app-surface-overlay);
-
-  --app-border-subtle: rgb(var(--theme-white-rgb) / 0.05);
-  --app-border-default: rgb(var(--theme-white-rgb) / 0.1);
-  --app-border-strong: rgb(var(--theme-white-rgb) / 0.2);
-  /* theme-light.css --card-elevation */
-  --app-card-elevation: 0 1px 2px 0 rgb(17 17 17 / 0.04),
-    0 1px 3px 0 rgb(17 17 17 / 0.03);
-
-  --app-link: #1c6ef5;
-  --app-link-hover: #0d54c4;
-
-  --app-code-inline: #be185d;
-
-  --app-popover-bg: #ffffff;
-  --app-popover-shadow: 0 0 0 1px rgb(17 17 17 / 0.06),
-    0 8px 20px -6px rgb(17 17 17 / 0.12);
+html[data-theme="dark"] {
+  --background-shell: #111111;
+  --background-default: #161616;
+  --background-sunken: #0E0E0E;
+  --background-floating: #262626;
+  --background-overlay: rgba(0,0,0,0.6);
+  --text-primary: #FAFAFA;
+  --text-secondary: #B4B4B4;
+  --text-tertiary: #919191;
+  --text-on-solid: #FAFAFA;
+  --stroke-subtle: rgba(255,255,255,0.06);
+  --stroke-default: rgba(255,255,255,0.09);
+  --stroke-strong: rgba(255,255,255,0.16);
+  --stroke-focus: #1E8BFF;
+  --text-positive: #6CC79E;
+  --text-negative: #F97066;
+  --text-warning: #F2BD2D;
+  --background-positive-subtle: #123026;
+  --background-negative-subtle: #3D1714;
+  --background-warning-subtle: #4A2A0A;
+  --status-needs: #B89BFF;
+  --status-neutral-tint: #0E0E0E;
+  --shadow-floating: 0 16px 32px rgb(0 0 0 / 0.6);
 }

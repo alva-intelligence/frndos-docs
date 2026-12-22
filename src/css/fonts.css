@@ -1,14 +1,5 @@
-/* Self-hosted fonts — frndOS Command Studio
- * Paths resolve from site root (Docusaurus serves static/ at /). */
+/* Docusaurus serves self-hosted fonts from static/fonts/. */
 
-/* Geist — satu-satunya typeface: display, body/UI, dan support text */
-@font-face {
-  font-family: "Geist";
-  src: url("/fonts/geist/Geist-Light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
 @font-face {
   font-family: "Geist";
   src: url("/fonts/geist/Geist-Regular.ttf") format("truetype");
@@ -30,10 +21,11 @@
   font-style: normal;
   font-display: swap;
 }
+/* JetBrains Mono 2.304, SIL Open Font License (see static/fonts/jetbrains-mono/OFL.txt). */
 @font-face {
-  font-family: "Geist";
-  src: url("/fonts/geist/Geist-Bold.ttf") format("truetype");
-  font-weight: 700;
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }

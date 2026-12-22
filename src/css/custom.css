@@ -1,13 +1,6 @@
 /**
- * Global CSS. Infima base + frndOS design system, aligned with frnd-web
- * after-login (SidebarShell, SidebarMenuItem, PageHeading, PageSearch,
- * MarkdownRenderer).
- *
- * Raw + semantic tokens live in tokens.css; @font-face in fonts.css.
- * Theme mapping: Docusaurus `dark` = Midnight, `light` = Daylight.
- * Most rules below are theme-agnostic: they read --app-* tokens, which flip
- * per mode in tokens.css. Only add a [data-theme] branch when a value cannot
- * be expressed as a token.
+ * Help Center skin on top of Infima. Theme-aware frndUI v3 tokens live in
+ * tokens.css; @font-face declarations live in fonts.css.
  */
 @import "./tokens.css";
 @import "./fonts.css";
@@ -15,20 +8,20 @@
 /* ==========================================================================
  * 1. Infima variable mapping
  * ========================================================================== */
-:root {
-  --ifm-font-family-base: var(--frnd-font-body);
-  --ifm-heading-font-family: var(--frnd-font-display);
-  --ifm-font-family-monospace: var(--frnd-font-mono);
+html:root {
+  --ifm-font-family-base: var(--font-text);
+  --ifm-heading-font-family: var(--font-text);
+  --ifm-font-family-monospace: var(--font-code);
   --ifm-heading-font-weight: 600;
   --ifm-font-weight-bold: 600;
   --ifm-font-weight-semibold: 500;
   --ifm-font-size-base: 15px;
   --ifm-line-height-base: 1.6;
-  --ifm-global-radius: var(--frnd-radius-sm);
+  --ifm-global-radius: var(--radius-6);
   --ifm-code-font-size: 0.875em;
-  --ifm-transition-fast: 150ms;
-  --ifm-transition-slow: var(--frnd-duration-smooth);
-  --ifm-transition-timing-default: var(--frnd-ease-swift);
+  --ifm-transition-fast: var(--motion-fast);
+  --ifm-transition-slow: var(--motion-slow);
+  --ifm-transition-timing-default: var(--ease-out);
 
   /* Shell geometry — frnd-web SidebarShell: 240px panel, 8px gutter,
    * 16px card radius. Navbar 56px (frnd-web chrome row).
@@ -49,9 +42,9 @@
   --ifm-toc-padding-vertical: 0;
   --ifm-toc-padding-horizontal: 0;
 
-  --ifm-pagination-nav-border-radius: var(--frnd-radius-md);
-  --ifm-card-border-radius: var(--frnd-radius-md);
-  --ifm-alert-border-radius: var(--frnd-radius-sm);
+  --ifm-pagination-nav-border-radius: var(--radius-16);
+  --ifm-card-border-radius: var(--radius-16);
+  --ifm-alert-border-radius: var(--radius-6);
   --ifm-code-border-radius: 6px;
 
   /* Sidebar caret — Phosphor CaretDown (regular, MIT). Dark-filled; Infima
@@ -60,59 +53,56 @@
 
   /* Search magnifier — Phosphor MagnifyingGlass (regular, MIT). */
   --ifm-navbar-search-input-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="16px" height="16px" fill="%23767676"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>');
-}
 
-html:root {
   --doc-sidebar-width: 240px;
-}
 
-/* Per-mode Infima colors, all sourced from --app-* tokens. */
-[data-theme="dark"],
-[data-theme="light"] {
-  --ifm-color-primary: var(--app-link);
-  --ifm-link-color: var(--app-link);
-  --ifm-link-hover-color: var(--app-link-hover);
+  /* Semantic colors resolve against the active theme. */
+  --ifm-color-primary: var(--text-primary);
+  --ifm-color-primary-contrast-background: var(--background-sunken);
+  --ifm-color-primary-contrast-foreground: var(--text-primary);
+  --ifm-link-color: var(--text-primary);
+  --ifm-link-hover-color: var(--text-primary);
   --ifm-link-hover-decoration: none;
 
-  --ifm-background-color: var(--app-shell-bg);
-  --ifm-background-surface-color: var(--app-shell-bg);
-  --ifm-font-color-base: var(--app-text);
-  --ifm-heading-color: var(--app-text);
-  --ifm-color-content: var(--app-text);
-  --ifm-color-content-secondary: var(--app-text-subtle);
+  --ifm-background-color: var(--background-shell);
+  --ifm-background-surface-color: var(--background-shell);
+  --ifm-font-color-base: var(--text-primary);
+  --ifm-heading-color: var(--text-primary);
+  --ifm-color-content: var(--text-primary);
+  --ifm-color-content-secondary: var(--text-secondary);
 
-  --ifm-color-emphasis-100: var(--app-surface-default);
-  --ifm-color-emphasis-200: var(--app-surface-raised);
-  --ifm-color-emphasis-300: var(--app-border-default);
-  --ifm-color-emphasis-500: var(--app-border-strong);
-  --ifm-toc-border-color: var(--app-border-subtle);
-  --ifm-hr-background-color: var(--app-border-default);
-  --ifm-table-border-color: var(--app-border-default);
+  --ifm-color-emphasis-100: var(--background-sunken);
+  --ifm-color-emphasis-200: var(--background-sunken);
+  --ifm-color-emphasis-300: var(--stroke-default);
+  --ifm-color-emphasis-500: var(--stroke-strong);
+  --ifm-toc-border-color: var(--stroke-subtle);
+  --ifm-hr-background-color: var(--stroke-default);
+  --ifm-table-border-color: var(--stroke-default);
   --ifm-table-stripe-background: transparent;
-  --ifm-table-head-background: var(--app-surface-default);
+  --ifm-table-head-background: var(--background-sunken);
 
-  --ifm-navbar-background-color: var(--app-shell-bg);
-  --ifm-navbar-link-color: var(--app-text-subtle);
-  --ifm-navbar-link-hover-color: var(--app-text);
+  --ifm-navbar-background-color: var(--background-shell);
+  --ifm-navbar-link-color: var(--text-secondary);
+  --ifm-navbar-link-hover-color: var(--text-primary);
   --ifm-navbar-shadow: none;
-  --ifm-navbar-search-input-background-color: rgb(var(--theme-white-rgb) / 0.04);
-  --ifm-navbar-search-input-color: var(--app-text);
-  --ifm-navbar-search-input-placeholder-color: var(--app-text-subtlest);
+  --ifm-navbar-search-input-background-color: var(--background-sunken);
+  --ifm-navbar-search-input-color: var(--text-primary);
+  --ifm-navbar-search-input-placeholder-color: var(--text-tertiary);
 
-  --ifm-menu-color: var(--app-text-subtle);
-  --ifm-menu-color-active: var(--app-text);
-  --ifm-menu-color-background-hover: rgb(var(--theme-white-rgb) / 0.05);
-  --ifm-menu-color-background-active: var(--app-row-active-bg);
+  --ifm-menu-color: var(--text-secondary);
+  --ifm-menu-color-active: var(--text-primary);
+  --ifm-menu-color-background-hover: var(--background-sunken);
+  --ifm-menu-color-background-active: var(--background-sunken);
 
-  --ifm-toc-link-color: var(--app-text-subtle);
-  --ifm-footer-background-color: var(--app-shell-bg);
+  --ifm-toc-link-color: var(--text-secondary);
+  --ifm-footer-background-color: var(--background-shell);
 
-  --ifm-code-background: rgb(var(--theme-white-rgb) / 0.08);
-  --ifm-hover-overlay: rgb(var(--theme-white-rgb) / 0.05);
+  --ifm-code-background: var(--background-sunken);
+  --ifm-hover-overlay: var(--background-sunken);
   --ifm-global-shadow-lw: none;
-  --ifm-global-shadow-md: var(--app-popover-shadow);
-  --ifm-global-shadow-tl: var(--app-popover-shadow);
-  --docusaurus-highlighted-code-line-bg: rgb(var(--theme-white-rgb) / 0.08);
+  --ifm-global-shadow-md: none;
+  --ifm-global-shadow-tl: none;
+  --docusaurus-highlighted-code-line-bg: var(--background-sunken);
 }
 [data-theme="dark"] {
   --ifm-menu-link-sublist-icon-filter: invert(100%) sepia(0%) saturate(0%)
@@ -120,10 +110,10 @@ html:root {
 }
 
 html {
-  background-color: var(--app-shell-bg);
+  background-color: var(--background-shell);
 }
 body {
-  color: var(--app-text);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -156,7 +146,7 @@ body {
   font-weight: 500;
   line-height: 20px;
   letter-spacing: -0.14px;
-  color: var(--app-text);
+  color: var(--text-primary);
 }
 /* Nav links as 32px pills — SegmentedTabs / sidebar pill geometry. */
 .navbar__item.navbar__link {
@@ -164,13 +154,13 @@ body {
   height: 32px;
   padding: 0 12px;
   margin: 0 2px;
-  border-radius: var(--frnd-radius-sm);
+  border-radius: var(--radius-6);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: -0.14px;
-  transition: background-color 150ms var(--frnd-ease-swift),
-    color 150ms var(--frnd-ease-swift);
+  transition: background-color var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out);
 }
 @media (min-width: 997px) {
   .navbar__item.navbar__link {
@@ -178,23 +168,23 @@ body {
   }
 }
 .navbar__item.navbar__link:hover {
-  background-color: rgb(var(--theme-white-rgb) / 0.05);
+  background-color: var(--background-sunken);
 }
 .navbar__item.navbar__link--active {
-  background-color: var(--app-row-active-bg);
-  color: var(--app-text);
+  background-color: var(--background-sunken);
+  color: var(--text-primary);
 }
 
 /* Color-mode toggle — 32px icon button (Button `icon` small). */
 [class*="colorModeToggle"] button {
   width: 32px;
   height: 32px;
-  border-radius: var(--frnd-radius-xs);
-  color: var(--app-icon-subtle);
-  transition: background-color 150ms var(--frnd-ease-swift);
+  border-radius: var(--radius-8);
+  color: var(--text-secondary);
+  transition: background-color var(--motion-fast) var(--ease-out);
 }
 [class*="colorModeToggle"] button:hover {
-  background-color: rgb(var(--theme-white-rgb) / 0.08);
+  background-color: var(--background-sunken);
 }
 [class*="colorModeToggle"] svg {
   width: 18px;
@@ -207,21 +197,20 @@ body {
   width: 240px;
   max-width: 100%;
   padding: 0 64px 0 36px;
-  border: 1px solid rgb(var(--theme-white-rgb) / 0.08);
-  border-radius: var(--frnd-radius-full);
+  border: 1px solid var(--background-sunken);
+  border-radius: var(--radius-full);
   background-position: 14px center;
   background-size: 15px 15px;
-  font-family: var(--frnd-font-body);
+  font-family: var(--font-text);
   font-size: 14px;
   line-height: 20px;
-  transition: border-color 200ms ease-out;
+  transition: border-color var(--motion-slow) var(--ease-out);
 }
 .navbar__search-input:hover {
-  border-color: rgb(var(--theme-white-rgb) / 0.12);
+  border-color: var(--stroke-strong);
 }
 .navbar__search-input:focus {
-  outline: none;
-  border-color: rgb(var(--theme-white-rgb) / 0.2);
+  border-color: var(--stroke-focus);
 }
 [class*="searchHint_"] {
   min-width: 18px;
@@ -233,34 +222,34 @@ body {
   border: none !important;
   box-shadow: none !important;
   border-radius: 6px;
-  background-color: rgb(var(--theme-white-rgb) / 0.06) !important;
-  color: var(--app-text-subtlest) !important;
-  font-family: var(--frnd-font-body);
+  background-color: var(--background-sunken) !important;
+  color: var(--text-tertiary) !important;
+  font-family: var(--font-text);
   font-size: 11px;
   line-height: 1;
 }
 
 /* Search dropdown — frndos popover surface + SidebarMenuItem rows. */
 .navbar__search [class*="dropdownMenu_"] {
-  --search-local-modal-background: var(--app-popover-bg);
-  --search-local-modal-shadow: var(--app-popover-shadow);
+  --search-local-modal-background: var(--background-floating);
+  --search-local-modal-shadow: var(--shadow-floating);
   --search-local-hit-background: transparent;
   --search-local-hit-shadow: none;
-  --search-local-hit-color: var(--app-text);
-  --search-local-muted-color: var(--app-text-subtlest);
-  --search-local-highlight-color: var(--app-text);
-  --search-local-hit-active-color: var(--app-text);
+  --search-local-hit-color: var(--text-primary);
+  --search-local-muted-color: var(--text-tertiary);
+  --search-local-highlight-color: var(--text-primary);
+  --search-local-hit-active-color: var(--text-primary);
   --search-local-hit-height: 48px;
   --search-local-spacing: 8px;
-  border: 1px solid var(--app-border-default);
-  border-radius: var(--frnd-radius-sm);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-6);
 }
 .navbar__search [class*="suggestion_"] {
-  border-radius: var(--frnd-radius-sm);
-  transition: background-color 150ms var(--frnd-ease-swift);
+  border-radius: var(--radius-6);
+  transition: background-color var(--motion-fast) var(--ease-out);
 }
 .navbar__search [class*="suggestion_"][class*="cursor_"] {
-  background-color: var(--app-row-active-bg) !important;
+  background-color: var(--background-sunken) !important;
 }
 .navbar__search [class*="suggestion_"] mark {
   font-weight: 600;
@@ -269,7 +258,7 @@ body {
 
 /* Mobile sidebar drawer (navbar toggle) */
 .navbar-sidebar {
-  background-color: var(--app-shell-bg);
+  background-color: var(--background-shell);
 }
 
 /* ==========================================================================
@@ -277,7 +266,7 @@ body {
  *    (frnd-web SidebarShell, sidebar-open state)
  * ========================================================================== */
 .main-wrapper {
-  background-color: var(--app-shell-bg);
+  background-color: var(--background-shell);
 }
 
 @media (min-width: 997px) {
@@ -287,12 +276,11 @@ body {
   }
   .theme-doc-sidebar-container {
     border-right: none !important;
-    background-color: var(--app-shell-bg);
+    background-color: var(--background-shell);
   }
   [class*="docMainContainer_"] {
-    background-color: var(--app-card-bg);
+    background-color: var(--background-default);
     border-radius: var(--frnd-shell-radius);
-    box-shadow: var(--app-card-shadow);
     min-height: calc(100vh - var(--ifm-navbar-height) - var(--frnd-shell-gutter));
   }
 
@@ -308,9 +296,8 @@ body {
     max-width: none;
     margin: 0 !important;
     padding: 40px 48px;
-    background-color: var(--app-card-bg);
+    background-color: var(--background-default);
     border-radius: var(--frnd-shell-radius);
-    box-shadow: var(--app-card-shadow);
     min-height: calc(100vh - var(--ifm-navbar-height) - var(--frnd-shell-gutter));
   }
 }
@@ -353,26 +340,26 @@ body {
 
 .menu__link,
 .menu__caret {
-  border-radius: var(--frnd-radius-sm);
-  transition: background-color 150ms var(--frnd-ease-swift),
-    color 150ms var(--frnd-ease-swift);
+  border-radius: var(--radius-6);
+  transition: background-color var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out);
 }
 .menu__link {
   min-height: 32px;
   font-size: 13px;
   line-height: 1.4;
   letter-spacing: -0.14px;
-  color: var(--app-text-subtle);
+  color: var(--text-secondary);
 }
 .menu__link:hover {
-  color: var(--app-text);
+  color: var(--text-primary);
 }
 .menu__link:active {
   transform: scale(0.99);
 }
 .menu__link--active,
 .menu__link--active:hover {
-  color: var(--app-text);
+  color: var(--text-primary);
   font-weight: 500;
 }
 /* Category header row whose child is active: "open" — white label, no fill
@@ -381,13 +368,13 @@ body {
   background: none;
 }
 .menu__list-item-collapsible {
-  border-radius: var(--frnd-radius-sm);
+  border-radius: var(--radius-6);
 }
 .menu__list-item-collapsible--active {
   background: none;
 }
 .menu__list-item-collapsible:hover {
-  background: rgb(var(--theme-white-rgb) / 0.05);
+  background: var(--background-sunken);
 }
 /* Caret: 12px, subtle, rotates — SidebarSection header caret. */
 .menu__caret {
@@ -401,7 +388,7 @@ body {
   background-size: 12px 12px;
   background-position: center;
   opacity: 0.6;
-  transition: transform 200ms var(--frnd-ease-swift);
+  transition: transform var(--motion-slow) var(--ease-out);
 }
 .menu__caret:hover {
   background: none;
@@ -418,7 +405,7 @@ body {
 /* Sidebar collapse button at the bottom */
 .theme-doc-sidebar-container button[class*="collapseSidebarButton"] {
   background-color: transparent;
-  border-top: 1px solid var(--app-border-subtle);
+  border-top: 1px solid var(--stroke-subtle);
 }
 
 /* ==========================================================================
@@ -433,21 +420,21 @@ body {
 }
 .breadcrumbs__link {
   padding: 4px 8px;
-  border-radius: var(--frnd-radius-xs);
+  border-radius: var(--radius-8);
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
-  color: var(--app-text-subtle);
+  color: var(--text-secondary);
   background: none !important;
-  transition: background-color 150ms var(--frnd-ease-swift),
-    color 150ms var(--frnd-ease-swift);
+  transition: background-color var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out);
 }
 a.breadcrumbs__link:hover {
-  color: var(--app-text);
-  background-color: rgb(var(--theme-white-rgb) / 0.05) !important;
+  color: var(--text-primary);
+  background-color: var(--background-sunken) !important;
 }
 .breadcrumbs__item--active .breadcrumbs__link {
-  color: var(--app-text);
+  color: var(--text-primary);
 }
 .breadcrumbs__item:first-child .breadcrumbs__link {
   padding: 4px 6px;
@@ -474,7 +461,7 @@ a.breadcrumbs__link:hover {
   font-size: 15px;
   line-height: 24px;
   letter-spacing: 0.012em;
-  color: var(--app-text);
+  color: var(--text-primary);
 }
 h1,
 h2,
@@ -482,8 +469,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--frnd-font-display);
-  color: var(--app-text);
+  font-family: var(--font-text);
+  color: var(--text-primary);
 }
 .markdown h1,
 .markdown h1:first-child,
@@ -528,7 +515,7 @@ header > h1,
 [class*="generatedIndexPage_"] header > p {
   font-size: 16px;
   line-height: 24px;
-  color: var(--app-text-subtle);
+  color: var(--text-secondary);
 }
 .markdown > p,
 .markdown > ul,
@@ -543,7 +530,7 @@ header > h1,
 }
 .markdown strong {
   font-weight: 600;
-  color: var(--app-text);
+  color: var(--text-primary);
 }
 .markdown ul,
 .markdown ol {
@@ -557,25 +544,25 @@ header > h1,
   margin-top: 6px;
 }
 .markdown li::marker {
-  color: var(--app-text-subtlest);
+  color: var(--text-tertiary);
 }
 
 /* Links in prose — accent + soft underline on hover */
 .markdown a {
-  color: var(--app-link);
+  color: var(--text-primary);
   text-decoration: none;
   text-underline-offset: 3px;
-  transition: color 150ms var(--frnd-ease-swift);
+  transition: color var(--motion-fast) var(--ease-out);
 }
 .markdown a:hover {
-  color: var(--app-link-hover);
+  color: var(--text-primary);
   text-decoration: underline;
-  text-decoration-color: rgb(var(--theme-white-rgb) / 0.3);
+  text-decoration-color: var(--stroke-strong);
 }
 
 /* Heading anchor hash */
 .hash-link {
-  color: var(--app-text-subtlest);
+  color: var(--text-tertiary);
 }
 
 /* Horizontal rule — one hairline */
@@ -583,7 +570,7 @@ header > h1,
   height: 1px;
   border: 0;
   margin: 32px 0;
-  background-color: var(--app-border-default);
+  background-color: var(--stroke-default);
 }
 
 /* Blockquote */
@@ -592,9 +579,9 @@ header > h1,
 .markdown blockquote {
   padding: 12px 16px;
   border: none;
-  border-radius: var(--frnd-radius-md);
-  background-color: rgb(var(--theme-white-rgb) / 0.05);
-  color: var(--app-text);
+  border-radius: var(--radius-16);
+  background-color: var(--background-sunken);
+  color: var(--text-primary);
 }
 .markdown blockquote > :last-child {
   margin-bottom: 0;
@@ -602,7 +589,7 @@ header > h1,
 
 /* Images — rounded like frnd-web cards */
 .markdown img {
-  border-radius: var(--frnd-radius-sm);
+  border-radius: var(--radius-6);
 }
 
 /* Tables — frnd-web data table: header on surface, row hairlines */
@@ -611,8 +598,8 @@ header > h1,
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid var(--app-border-default);
-  border-radius: var(--frnd-radius-sm);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-6);
   overflow: hidden;
   font-size: 14px;
   line-height: 20px;
@@ -624,16 +611,16 @@ header > h1,
 .markdown table td {
   padding: 10px 14px;
   border: none;
-  border-bottom: 1px solid var(--app-border-default);
+  border-bottom: 1px solid var(--stroke-default);
   text-align: left;
   vertical-align: top;
 }
 .markdown table th {
-  background-color: rgb(var(--theme-white-rgb) / 0.05);
+  background-color: var(--background-sunken);
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
-  color: var(--app-text-subtle);
+  color: var(--text-secondary);
 }
 .markdown table tr {
   background-color: transparent;
@@ -643,15 +630,15 @@ header > h1,
   border-bottom: none;
 }
 .markdown table tbody tr:hover td {
-  background-color: rgb(var(--theme-white-rgb) / 0.02);
+  background-color: var(--background-shell);
 }
 
 /* Details / collapsible */
 .markdown details {
-  --ifm-alert-background-color: rgb(var(--theme-white-rgb) / 0.03);
-  --ifm-alert-border-color: var(--app-border-default);
-  border: 1px solid var(--app-border-default);
-  border-radius: var(--frnd-radius-sm);
+  --ifm-alert-background-color: var(--background-default);
+  --ifm-alert-border-color: var(--stroke-default);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-6);
   box-shadow: none;
 }
 
@@ -662,19 +649,19 @@ header > h1,
   font-size: 12px;
   line-height: 18px;
   padding-left: 12px;
-  border-left: 1px solid var(--app-border-subtle);
+  border-left: 1px solid var(--stroke-subtle);
   /* rail separator in SidebarShell: bg-white/[0.05] */
 }
 .table-of-contents li {
   margin: 6px 0;
 }
 .table-of-contents__link {
-  color: var(--app-text-subtlest);
-  transition: color 150ms var(--frnd-ease-swift);
+  color: var(--text-tertiary);
+  transition: color var(--motion-fast) var(--ease-out);
 }
 .table-of-contents__link:hover,
 .table-of-contents__link--active {
-  color: var(--app-text);
+  color: var(--text-primary);
 }
 .table-of-contents__link--active {
   font-weight: 500;
@@ -691,9 +678,9 @@ header > h1,
   padding: 2px 6px;
   border: none;
   border-radius: 6px;
-  background-color: rgb(var(--theme-white-rgb) / 0.08);
-  color: var(--app-code-inline);
-  font-family: var(--frnd-font-mono);
+  background-color: var(--background-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-code);
   font-size: 0.875em;
   word-break: break-word;
   vertical-align: baseline;
@@ -701,17 +688,17 @@ header > h1,
 /* Block — .bubble-chat code-block: white/5 film, border none */
 div[class*="codeBlockContainer"] {
   border: none;
-  border-radius: var(--frnd-radius-sm);
+  border-radius: var(--radius-6);
   box-shadow: none;
 }
 pre,
 .prism-code,
 div[class*="codeBlockContainer"] {
-  background-color: rgb(var(--theme-white-rgb) / 0.05) !important;
+  background-color: var(--background-sunken) !important;
 }
 pre,
 .prism-code {
-  font-family: var(--frnd-font-mono);
+  font-family: var(--font-code);
   font-size: 13px;
   line-height: 20px;
 }
@@ -721,27 +708,27 @@ pre,
 [data-theme="dark"] .token.prolog,
 [data-theme="dark"] .token.doctype,
 [data-theme="dark"] .token.cdata {
-  color: var(--frnd-on-surface-dim);
+  color: var(--text-tertiary);
 }
 [data-theme="dark"] .token.keyword,
 [data-theme="dark"] .token.tag,
 [data-theme="dark"] .token.operator {
-  color: var(--frnd-primary-hover);
+  color: var(--text-primary);
 }
 [data-theme="dark"] .token.string,
 [data-theme="dark"] .token.char,
 [data-theme="dark"] .token.attr-value,
 [data-theme="dark"] .token.inserted {
-  color: var(--frnd-positive);
+  color: var(--text-positive);
 }
 [data-theme="dark"] .token.function,
 [data-theme="dark"] .token.class-name {
-  color: var(--frnd-tertiary-soft);
+  color: var(--text-primary);
 }
 [data-theme="dark"] .token.number,
 [data-theme="dark"] .token.boolean,
 [data-theme="dark"] .token.constant {
-  color: var(--frnd-warning);
+  color: var(--text-warning);
 }
 
 /* ==========================================================================
@@ -750,14 +737,14 @@ pre,
  * ========================================================================== */
 .theme-admonition {
   border: none;
-  border-radius: var(--frnd-radius-sm);
+  border-radius: var(--radius-6);
   padding: 12px 16px;
   /* AlertBanner calm: ring-1 ring-inset ring-white/10. Tint carries the
    * semantic; the ring stays neutral like the app. */
-  box-shadow: inset 0 0 0 1px var(--app-border-default);
+  box-shadow: inset 0 0 0 1px var(--stroke-default);
   font-size: 14px;
   line-height: 20px;
-  color: var(--app-text);
+  color: var(--text-primary);
 }
 .theme-admonition [class*="admonitionHeading_"] {
   margin-bottom: 4px;
@@ -775,41 +762,41 @@ pre,
   margin-bottom: 0;
 }
 .alert--secondary {
-  --ifm-alert-background-color: rgb(var(--theme-white-rgb) / 0.04);
-  --ifm-alert-foreground-color: var(--app-text);
+  --ifm-alert-background-color: var(--background-sunken);
+  --ifm-alert-foreground-color: var(--text-primary);
 }
 .alert--info {
   --ifm-alert-background-color: rgb(58 127 247 / 0.1);
-  --ifm-alert-foreground-color: var(--app-text);
+  --ifm-alert-foreground-color: var(--text-primary);
 }
 .alert--success {
   --ifm-alert-background-color: rgb(14 187 139 / 0.1);
-  --ifm-alert-foreground-color: var(--app-text);
+  --ifm-alert-foreground-color: var(--text-primary);
 }
 .alert--warning {
   --ifm-alert-background-color: rgb(251 205 40 / 0.1);
-  --ifm-alert-foreground-color: var(--app-text);
+  --ifm-alert-foreground-color: var(--text-primary);
 }
 .alert--danger {
   --ifm-alert-background-color: rgb(231 65 54 / 0.1);
-  --ifm-alert-foreground-color: var(--app-text);
+  --ifm-alert-foreground-color: var(--text-primary);
 }
 .alert--info [class*="admonitionIcon_"] svg { fill: #4e9ef8; }
-.alert--success [class*="admonitionIcon_"] svg { fill: var(--frnd-positive); }
+.alert--success [class*="admonitionIcon_"] svg { fill: var(--text-positive); }
 .alert--warning [class*="admonitionIcon_"] svg { fill: #e0a800; }
-.alert--danger [class*="admonitionIcon_"] svg { fill: var(--frnd-negative); }
+.alert--danger [class*="admonitionIcon_"] svg { fill: var(--text-negative); }
 
 /* ==========================================================================
  * 10. Cards (category index) — in-page content card: white film + hairline
  * ========================================================================== */
 .card,
 [class*="cardContainer_"] {
-  background-color: rgb(var(--theme-white-rgb) / 0.03);
-  border: 1px solid var(--app-border-default);
-  border-radius: var(--frnd-radius-md);
+  background-color: var(--background-default);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-16);
   box-shadow: none;
-  transition: background-color 150ms var(--frnd-ease-swift),
-    border-color 150ms var(--frnd-ease-swift);
+  transition: background-color var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out);
 }
 [class*="cardContainer_"].padding--lg {
   padding: 16px !important;
@@ -817,9 +804,8 @@ pre,
 /* `.card` prefix: beats the theme module's `.cardContainer_x:hover`
  * (border-color: primary), which loads after this file. */
 .card[class*="cardContainer_"]:hover {
-  background-color: rgb(var(--theme-white-rgb) / 0.06);
-  border-color: var(--app-border-strong);
-  box-shadow: var(--app-card-elevation);
+  background-color: var(--background-sunken);
+  border-color: var(--stroke-strong);
 }
 /* Daylight: white card + ink hairline + barely-there lift (theme-light.css
  * "Elevated cards"). Hover keeps white and only firms the edge. */
@@ -827,7 +813,6 @@ pre,
 [data-theme="light"] [class*="cardContainer_"],
 [data-theme="light"] .pagination-nav__link {
   background-color: #ffffff;
-  box-shadow: var(--app-card-elevation);
 }
 [data-theme="light"] .card[class*="cardContainer_"]:hover,
 [data-theme="light"] .pagination-nav__link:hover {
@@ -838,12 +823,12 @@ pre,
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: var(--app-text);
+  color: var(--text-primary);
 }
 .card [class*="cardDescription_"] {
   font-size: 12px;
   line-height: 18px;
-  color: var(--app-text-subtle);
+  color: var(--text-secondary);
 }
 /* Grid gap 12px instead of Infima's margin-bottom--lg (2rem). */
 [class*="generatedIndexPage_"] section.row {
@@ -868,30 +853,30 @@ pre,
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
-  transition: background-color 150ms var(--frnd-ease-swift),
-    transform 150ms var(--frnd-ease-swift);
+  transition: background-color var(--motion-fast) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out);
 }
 .button:active {
   transform: scale(0.98);
 }
 .button--primary {
-  --ifm-button-background-color: rgb(var(--theme-white-rgb));
-  --ifm-button-border-color: rgb(var(--theme-white-rgb));
-  --ifm-button-color: var(--app-shell-bg);
-  color: var(--app-shell-bg);
+  --ifm-button-background-color: var(--text-primary);
+  --ifm-button-border-color: var(--text-primary);
+  --ifm-button-color: var(--background-shell);
+  color: var(--background-shell);
 }
 .button--primary:hover {
-  --ifm-button-background-color: rgb(var(--theme-white-rgb) / 0.8);
+  --ifm-button-background-color: var(--text-secondary);
   --ifm-button-border-color: transparent;
 }
 .button--secondary {
-  --ifm-button-background-color: rgb(var(--theme-white-rgb) / 0.1);
+  --ifm-button-background-color: var(--background-sunken);
   --ifm-button-border-color: transparent;
-  --ifm-button-color: var(--app-text);
-  color: var(--app-text);
+  --ifm-button-color: var(--text-primary);
+  color: var(--text-primary);
 }
 .button--secondary:hover {
-  --ifm-button-background-color: rgb(var(--theme-white-rgb) / 0.15);
+  --ifm-button-background-color: var(--background-shell);
 }
 
 /* ==========================================================================
@@ -903,50 +888,49 @@ pre,
 }
 .pagination-nav__link {
   padding: 14px 16px;
-  border: 1px solid var(--app-border-default);
-  border-radius: var(--frnd-radius-md);
-  background-color: rgb(var(--theme-white-rgb) / 0.03);
-  transition: background-color 150ms var(--frnd-ease-swift),
-    border-color 150ms var(--frnd-ease-swift);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-16);
+  background-color: var(--background-default);
+  transition: background-color var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out);
 }
 .pagination-nav__link:hover {
-  background-color: rgb(var(--theme-white-rgb) / 0.06);
-  border-color: var(--app-border-strong);
+  background-color: var(--background-sunken);
+  border-color: var(--stroke-strong);
 }
 .pagination-nav__sublabel {
   margin-bottom: 4px;
   font-size: 12px;
   font-weight: 400;
   line-height: 18px;
-  color: var(--app-text-subtlest);
+  color: var(--text-tertiary);
 }
 .pagination-nav__label {
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: var(--app-text);
+  color: var(--text-primary);
 }
 
 /* Doc footer meta (edit link, last updated) */
 .theme-doc-footer {
   margin-top: 32px;
   font-size: 12px;
-  color: var(--app-text-subtlest);
+  color: var(--text-tertiary);
 }
 
 /* Back-to-top — floating icon button */
 .theme-back-to-top-button {
   width: 40px;
   height: 40px;
-  border-radius: var(--frnd-radius-full);
-  background-color: var(--app-surface-raised);
-  box-shadow: var(--app-popover-shadow);
+  border-radius: var(--radius-full);
+  background-color: var(--background-sunken);
 }
 .theme-back-to-top-button:hover {
-  background-color: var(--app-surface-overlay);
+  background-color: var(--background-shell);
 }
 .theme-back-to-top-button:after {
-  background-color: var(--app-text);
+  background-color: var(--text-primary);
 }
 
 @media (max-width: 996px) {
@@ -980,9 +964,9 @@ pre,
   opacity: 0.6;
 }
 .theme-doc-toc-mobile {
-  border-radius: var(--frnd-radius-sm);
-  background-color: rgb(var(--theme-white-rgb) / 0.03);
-  border: 1px solid var(--app-border-default);
+  border-radius: var(--radius-6);
+  background-color: var(--background-default);
+  border: 1px solid var(--stroke-default);
 }
 
 /* ==========================================================================
@@ -992,27 +976,27 @@ pre,
   font-size: 11px;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--app-text-subtle);
+  color: var(--text-secondary);
   margin-bottom: 8px !important;
 }
 .blog-wrapper aside nav [class*="sidebarItemLink_"] {
   display: block;
   padding: 6px 8px;
-  border-radius: var(--frnd-radius-sm);
+  border-radius: var(--radius-6);
   font-size: 13px;
   line-height: 1.4;
-  color: var(--app-text-subtle);
-  transition: background-color 150ms var(--frnd-ease-swift),
-    color 150ms var(--frnd-ease-swift);
+  color: var(--text-secondary);
+  transition: background-color var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out);
 }
 .blog-wrapper aside nav [class*="sidebarItemLink_"]:hover {
-  background-color: rgb(var(--theme-white-rgb) / 0.05);
-  color: var(--app-text);
+  background-color: var(--background-sunken);
+  color: var(--text-primary);
   text-decoration: none;
 }
 .blog-wrapper aside nav [class*="sidebarItemLinkActive_"] {
-  background-color: var(--app-row-active-bg);
-  color: var(--app-text) !important;
+  background-color: var(--background-sunken);
+  color: var(--text-primary) !important;
   font-weight: 500;
 }
 .blog-wrapper aside nav [class*="sidebarItem_"] {
@@ -1033,32 +1017,32 @@ pre,
   letter-spacing: -0.02em;
 }
 .blog-wrapper article header h2 a {
-  color: var(--app-text);
+  color: var(--text-primary);
 }
 .blog-wrapper article header h2 a:hover {
-  color: var(--app-text-subtle);
+  color: var(--text-secondary);
   text-decoration: none;
 }
 .blog-wrapper article header time,
 .blog-wrapper article header [class*="container_"] {
   font-size: 12px;
   line-height: 18px;
-  color: var(--app-text-subtlest);
+  color: var(--text-tertiary);
 }
 .blog-list-page article + article {
   padding-top: 32px;
-  border-top: 1px solid var(--app-border-subtle);
+  border-top: 1px solid var(--stroke-subtle);
 }
 .avatar__name {
   font-size: 13px;
   font-weight: 500;
 }
 .avatar__name a {
-  color: var(--app-text);
+  color: var(--text-primary);
 }
 .avatar__subtitle {
   font-size: 12px;
-  color: var(--app-text-subtlest);
+  color: var(--text-tertiary);
 }
 .avatar__photo {
   width: 32px;
@@ -1066,16 +1050,16 @@ pre,
 }
 /* Tags — Chip */
 a[class*="tag_"] {
-  border: 1px solid var(--app-border-default);
-  border-radius: var(--frnd-radius-full);
-  background-color: rgb(var(--theme-white-rgb) / 0.04);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-full);
+  background-color: var(--background-sunken);
   font-size: 12px;
   font-weight: 500;
-  color: var(--app-text-subtle);
+  color: var(--text-secondary);
 }
 a[class*="tag_"]:hover {
-  border-color: var(--app-border-strong);
-  color: var(--app-text);
+  border-color: var(--stroke-strong);
+  color: var(--text-primary);
   text-decoration: none;
 }
 /* Blog "Read more" + pagination */
@@ -1088,12 +1072,12 @@ a[class*="tag_"]:hover {
  * 14. Footer — flush with the shell, quiet
  * ========================================================================== */
 .footer {
-  --ifm-footer-color: var(--app-text-subtle);
-  --ifm-footer-link-color: var(--app-text-subtle);
-  --ifm-footer-link-hover-color: var(--app-text);
-  --ifm-footer-title-color: var(--app-text);
+  --ifm-footer-color: var(--text-secondary);
+  --ifm-footer-link-color: var(--text-secondary);
+  --ifm-footer-link-hover-color: var(--text-primary);
+  --ifm-footer-title-color: var(--text-primary);
   --ifm-footer-padding-vertical: 32px;
-  background-color: var(--app-shell-bg) !important;
+  background-color: var(--background-shell) !important;
   border-top: none;
   font-size: 13px;
 }
@@ -1109,28 +1093,37 @@ a[class*="tag_"]:hover {
 .footer__link-item {
   font-size: 13px;
   line-height: 1.4;
-  transition: color 150ms var(--frnd-ease-swift);
+  transition: color var(--motion-fast) var(--ease-out);
 }
 .footer__link-item:hover {
   text-decoration: none;
 }
 .footer__copyright {
   font-size: 12px;
-  color: var(--app-text-subtlest);
+  color: var(--text-tertiary);
 }
 
 /* ==========================================================================
- * 15. Focus ring — frnd-web outline-white/40
+ * 15. Focus and reduced motion
  * ========================================================================== */
-a:focus-visible,
-button:focus-visible,
-.menu__link:focus-visible,
-.navbar__search-input:focus-visible {
-  outline: 2px solid rgb(var(--theme-white-rgb) / 0.4);
+:focus-visible {
+  outline: 2px solid var(--stroke-focus);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html:root {
+    --motion-fast: 0ms;
+    --motion-slow: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
   .menu__link:active,
   .button:active {
     transform: none;
