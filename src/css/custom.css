@@ -478,42 +478,6 @@ mark,
     border-radius: var(--frnd-shell-radius);
     min-height: calc(100vh - var(--ifm-navbar-height) - var(--frnd-shell-gutter));
   }
-
-  /* What's New: same shell as Guides — 272px sidebar, flat 720px column. */
-  .blog-wrapper .main-wrapper > .container {
-    max-width: none;
-    margin: 0 !important;
-    padding: 0;
-  }
-  .blog-wrapper .main-wrapper > .container > .row {
-    flex-wrap: nowrap;
-    margin: 0;
-    min-height: calc(100vh - var(--ifm-navbar-height));
-  }
-  .blog-wrapper .main-wrapper aside.col--3 {
-    flex: 0 0 272px;
-    max-width: 272px;
-    padding: 8px;
-    background-color: var(--background-shell);
-  }
-  .blog-wrapper .main-wrapper main {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: none;
-    margin-left: 0;
-    padding: 32px 48px 48px;
-    background-color: var(--background-default);
-    border-left: 1px solid var(--stroke-subtle);
-  }
-  .blog-wrapper .main-wrapper main > * {
-    max-width: 720px;
-  }
-  .blog-wrapper .main-wrapper .row > .col--2 {
-    flex: 0 0 calc(200px + 2 * var(--ifm-spacing-horizontal));
-    max-width: calc(200px + 2 * var(--ifm-spacing-horizontal));
-    padding-top: 32px;
-    background-color: var(--background-default);
-  }
 }
 
 /* Article (720) and TOC (200), 48px apart, centred as one group. */
@@ -1326,94 +1290,278 @@ pre,
 }
 
 /* ==========================================================================
- * 13. Blog (What's New)
+ * 13. Blog (What's New) — layout from src/theme/BlogLayout
  * ========================================================================== */
-.blog-wrapper aside nav {
-  top: calc(var(--ifm-navbar-height) + 8px);
-  max-height: calc(100vh - var(--ifm-navbar-height) - 16px);
+.hc-blog {
+  display: flex;
+  flex: 1 0 auto;
+  min-height: calc(100vh - var(--ifm-navbar-height));
+  background-color: var(--background-default);
 }
-.blog-wrapper aside nav [class*="sidebarItemTitle_"] {
-  margin-bottom: 8px !important;
-  padding: 0 8px;
+.hc-blog__content {
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  gap: 48px;
+  min-width: 0;
+  padding: 16px 16px 48px;
+}
+.hc-blog__article {
+  flex: 0 1 720px;
+  min-width: 0;
+}
+.hc-blog__toc {
+  flex: 0 0 200px;
+}
+@media (min-width: 997px) {
+  .hc-blog__content {
+    padding: 32px 40px 48px;
+  }
+}
+@media (max-width: 996px) {
+  .hc-blog__toc {
+    display: none;
+  }
+}
+
+/* Recent posts — same rows as the Guides sidebar. */
+.hc-blog > aside.col--3 {
+  flex: 0 0 272px;
+  max-width: 272px;
+  padding: 0;
+  background-color: var(--background-shell);
+  border-right: 1px solid var(--stroke-subtle);
+}
+@media (max-width: 996px) {
+  .hc-blog > aside.col--3 {
+    display: none;
+  }
+}
+.hc-blog > aside nav {
+  top: var(--ifm-navbar-height);
+  max-height: calc(100vh - var(--ifm-navbar-height));
+  padding: 12px 8px;
+}
+.hc-blog > aside nav [class*="sidebarItemTitle_"] {
+  height: 24px;
+  margin-bottom: 2px !important;
+  padding: 3px 12px;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
   letter-spacing: var(--tracking-12);
-  color: var(--text-tertiary);
+  color: var(--text-section);
 }
-.blog-wrapper aside nav [class*="sidebarItemLink_"] {
+.hc-blog > aside nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hc-blog > aside nav [class*="sidebarItem_"] {
+  margin: 0;
+}
+.hc-blog > aside nav [class*="sidebarItemLink_"] {
   display: block;
-  min-height: 32px;
-  padding: 6px 8px;
-  border-radius: var(--radius-8);
-  font-size: 13px;
+  height: 32px;
+  padding: 7px 12px 7px 40px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-radius: var(--radius-12);
+  font-size: 12px;
+  font-weight: 500;
   line-height: 18px;
-  letter-spacing: var(--tracking-13);
+  letter-spacing: var(--tracking-12);
   color: var(--text-secondary);
-  transition: background-color var(--motion-fast) var(--ease-out),
-    color var(--motion-fast) var(--ease-out);
 }
-.blog-wrapper aside nav [class*="sidebarItemLink_"]:hover {
-  background-color: var(--background-sunken);
+.hc-blog > aside nav [class*="sidebarItemLink_"]:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 4%, transparent);
   color: var(--text-primary);
   text-decoration: none;
 }
-.blog-wrapper aside nav [class*="sidebarItemLinkActive_"] {
-  background-color: var(--background-sunken);
+.hc-blog > aside nav [class*="sidebarItemLinkActive_"] {
+  background-color: var(--background-default);
+  box-shadow: 0 0 0 1px var(--stroke-subtle), 0 1px 2px rgb(28 40 66 / 0.08);
   color: var(--text-primary) !important;
-  font-weight: 500;
 }
-.blog-wrapper aside nav [class*="sidebarItem_"] {
-  margin-top: 0 !important;
-}
-.blog-wrapper article header h2,
-.blog-wrapper article header h1,
-.blog-post-page article header h1 {
+
+/* Post header: title, then one meta row. */
+.hc-blog__article article header h2,
+.hc-blog__article article header h1 {
+  margin: 0 0 12px;
   font-size: 24px;
   font-weight: 600;
   line-height: 32px;
   letter-spacing: var(--tracking-24);
-  margin-bottom: 8px;
 }
-.blog-wrapper article header h2 a {
+.hc-blog__article article header h2 a {
   color: var(--text-primary);
 }
-.blog-wrapper article header h2 a:hover {
+.hc-blog__article article header h2 a:hover {
   color: var(--text-secondary);
   text-decoration: none;
 }
-.blog-wrapper article header time,
-.blog-wrapper article header [class*="container_"] {
+.hc-post-meta,
+.hc-post-meta__author,
+.hc-post-meta__author-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hc-post-meta {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
   font-size: 12px;
-  line-height: 18px;
-  letter-spacing: var(--tracking-12);
-  color: var(--text-tertiary);
+  line-height: 20px;
+  color: var(--text-secondary);
 }
-.blog-list-page article + article {
-  padding-top: 32px;
-  border-top: 1px solid var(--stroke-subtle);
+.hc-post-meta time,
+.hc-post-meta__reading-time {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
 }
-.avatar__name {
-  font-size: 13px;
+.hc-post-meta__author-link,
+.hc-post-meta__author-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.hc-post-meta__avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+@media (max-width: 576px) {
+  .hc-post-meta__author {
+    display: none;
+  }
+}
+
+/* The lead media: video, or an image when the post opens with one. */
+.hc-blog__article .markdown > figure:first-child,
+.hc-blog__article .markdown > p:first-child > img:only-child {
+  display: block;
+  width: 100%;
+  margin: 0 0 20px;
+}
+.hc-blog__article .markdown > figure video,
+.hc-blog__article .markdown > figure iframe,
+.hc-blog__article .markdown > p:first-child > img:only-child {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--stroke-subtle);
+  border-radius: var(--radius-16);
+  object-fit: cover;
+}
+.hc-blog__article .markdown > hr {
+  margin: 44px 0 32px;
+}
+@media (max-width: 576px) {
+  .hc-blog__article .markdown > figure:first-child,
+  .hc-blog__article .markdown > p:first-child > img:only-child {
+    margin-bottom: 12px;
+  }
+}
+
+/* List page: each post stops at its first divider or section heading. */
+.blog-list-page .markdown > hr,
+.blog-list-page .markdown > hr ~ *,
+.blog-list-page .markdown > h2,
+.blog-list-page .markdown > h2 ~ *,
+.blog-list-page .markdown > h1,
+.blog-list-page .markdown > figure figcaption {
+  display: none;
+}
+.blog-list-page .hc-blog__article > article {
+  margin-bottom: 32px !important;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--stroke-subtle);
+}
+
+/* Footer: tag Badges left, "Read more" right. */
+.hc-post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+}
+.hc-post-footer__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hc-post-footer__tags li {
+  margin: 0;
+}
+.hc-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--background-subtle);
+  box-shadow: inset 0 0 0 1px var(--stroke-default);
+  font-size: 12px;
   font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-12);
+  white-space: nowrap;
+  color: var(--text-secondary);
 }
-.avatar__name a {
+.hc-badge:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.hc-button-secondary {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 14px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    180deg,
+    var(--background-raised) 48%,
+    var(--background-surface)
+  );
+  box-shadow: inset 0 1px 0 var(--background-raised),
+    0 0 0 1px var(--stroke-strong), 0 3px 4px -1px rgb(11 11 15 / 0.1);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: var(--tracking-14);
+  white-space: nowrap;
   color: var(--text-primary);
 }
-.avatar__subtitle {
-  font-size: 12px;
-  color: var(--text-tertiary);
+.hc-button-secondary::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><path d='M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z'/></svg>")
+    center / contain no-repeat;
 }
-.avatar__photo {
-  width: 32px;
-  height: 32px;
+.hc-button-secondary:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+  filter: brightness(1.03);
 }
-/* Tags — neutral Badge */
+
+/* The .markdown clearfix stops margin collapsing, so the list page's footer
+ * only adds what the last paragraph's 12px leaves of the 16px gap. */
+.blog-list-page .hc-blog__article .hc-post-footer {
+  margin-top: 4px;
+}
+
+/* Tag index pages. */
 a[class*="tag_"] {
   padding: 2px 8px;
   border: 1px solid var(--stroke-default);
   border-radius: var(--radius-full);
-  background-color: var(--background-sunken);
+  background-color: var(--background-subtle);
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
@@ -1421,29 +1569,7 @@ a[class*="tag_"] {
   color: var(--text-secondary);
 }
 a[class*="tag_"]:hover {
-  border-color: var(--stroke-strong);
   color: var(--text-primary);
-  text-decoration: none;
-}
-/* "Read more" — secondary button. The list view renders it only when a post
- * has a truncate marker, which Tina's parser forbids, so it is styled, not forced. */
-.blog-wrapper footer a[aria-label^="Read more"] {
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 16px;
-  border: 1px solid var(--stroke-default);
-  border-radius: var(--radius-full);
-  background-color: var(--background-sunken);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
-  letter-spacing: var(--tracking-13);
-  color: var(--text-primary);
-  transition: border-color var(--motion-fast) var(--ease-out);
-}
-.blog-wrapper footer a[aria-label^="Read more"]:hover {
-  border-color: var(--stroke-strong);
   text-decoration: none;
 }
 
