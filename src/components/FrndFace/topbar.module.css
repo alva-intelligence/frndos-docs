@@ -1,7 +1,8 @@
 .link {
   display: inline-flex;
   flex: none;
-  margin: 4px 0 0 2px;
+  /* The headset sits 4px outside the key on each side: keep it off the logo. */
+  margin: 4px 14px 0 2px;
   border-radius: 28%;
 }
 .link:hover > span > span:first-child {
