@@ -1,5 +1,6 @@
 {
   "label": "Brand Setup & Brand IQ",
+  "className": "hc-icon-brand-setup",
   "position": 3,
   "link": { "type": "generated-index", "description": "Set up and manage brands in frndOS — Brand IQ (Strategy, Identity, Tone), sources, templates, assets, and talents." }
 }

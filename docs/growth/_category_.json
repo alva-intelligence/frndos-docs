@@ -1,5 +1,6 @@
 {
   "label": "Growth (Coming Soon)",
+  "className": "hc-icon-growth",
   "position": 10,
   "link": {
     "type": "generated-index",

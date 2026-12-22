@@ -1,5 +1,6 @@
 {
   "label": "Integrations",
+  "className": "hc-icon-integrations",
   "position": 16,
   "link": {
     "type": "generated-index",

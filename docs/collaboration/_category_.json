@@ -1,5 +1,6 @@
 {
   "label": "Collaboration",
+  "className": "hc-icon-collaboration",
   "position": 11,
   "link": {
     "type": "generated-index",

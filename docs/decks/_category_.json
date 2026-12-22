@@ -1,5 +1,6 @@
 {
   "label": "Decks",
+  "className": "hc-icon-decks",
   "position": 13,
   "link": {
     "type": "generated-index",

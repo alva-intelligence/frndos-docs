@@ -1,5 +1,6 @@
 {
   "label": "Research",
+  "className": "hc-icon-research",
   "position": 7,
   "link": {
     "type": "generated-index",

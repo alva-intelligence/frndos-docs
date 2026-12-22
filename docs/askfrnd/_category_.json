@@ -1,5 +1,6 @@
 {
   "label": "AskFrnd",
+  "className": "hc-icon-askfrnd",
   "position": 9,
   "link": {
     "type": "generated-index",
